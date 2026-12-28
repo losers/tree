@@ -4,3 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+[[headers]]
+  for = "/.well-known/muse-challenge/*"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
