@@ -1,3 +1,9 @@
 /   /index.html   200
 /app/*   /app.html   200!
+/.well-known/oauth-protected-resource  http://140.245.253.82:5173/.well-known/oauth-protected-resource  200
+/.well-known/oauth-protected-resource/mcp  http://140.245.253.82:5173/.well-known/oauth-protected-resource/mcp  200
+/.well-known/oauth-authorization-server  http://140.245.253.82:5173/.well-known/oauth-authorization-server  200
+/oauth/*  http://140.245.253.82:5173/oauth/:splat  200
+/mcp  http://140.245.253.82:5173/mcp  200
+/mcp/*  http://140.245.253.82:5173/mcp/:splat  200
 /api/* http://140.245.253.82:5173/:splat 200
