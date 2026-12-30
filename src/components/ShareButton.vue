@@ -37,36 +37,20 @@
         </div>
 
         <div class="share-modal-body">
-          <div class="share-field">
-            <label class="share-field-label">Link expires</label>
-            <div class="expiry-row">
-              <button
-                v-for="opt in expiryOptions"
-                :key="String(opt.value)"
-                type="button"
-                class="expiry-btn"
-                :class="{ active: expiresInDays === opt.value }"
-                @click="changeExpiry(opt.value)"
-              >
-                {{ opt.label }}
-              </button>
-            </div>
-          </div>
-
-          <div v-if="creating" class="share-status">
+          <div v-if="loading" class="share-status">
             <span class="spinner-border spinner-border-sm"></span>
-            <span>Creating link...</span>
+            <span>Preparing link...</span>
           </div>
 
           <div v-else-if="errorMsg" class="share-error">
             {{ errorMsg }}
           </div>
 
-          <div v-else-if="generatedUrl" class="share-link-box">
+          <div v-else-if="shareUrl" class="share-link-box">
             <input
               type="text"
               class="share-url-input"
-              :value="generatedUrl"
+              :value="shareUrl"
               readonly
               @click="$event.target.select()"
             />
@@ -77,7 +61,7 @@
           </div>
         </div>
 
-        <div class="share-modal-footer" v-if="generatedUrl && !creating">
+        <div class="share-modal-footer" v-if="shareUrl && !loading">
           <button type="button" class="share-footer-btn" @click="handleWhatsApp">
             <i class="icofont-brand-whatsapp"></i> WhatsApp
           </button>
@@ -96,7 +80,7 @@
 </template>
 
 <script>
-import { createShareLink, copyText } from "@/util/share";
+import { getShareToken, buildShareUrl, copyText } from "@/util/share";
 
 export default {
   name: "ShareButton",
@@ -114,16 +98,10 @@ export default {
   data() {
     return {
       isOpen: false,
-      creating: false,
+      loading: false,
       errorMsg: "",
-      generatedUrl: "",
+      shareUrl: "",
       copied: false,
-      expiresInDays: null,
-      expiryOptions: [
-        { label: "Never", value: null },
-        { label: "7 days", value: 7 },
-        { label: "30 days", value: 30 },
-      ],
     };
   },
   computed: {
@@ -142,51 +120,43 @@ export default {
       this.isOpen = true;
       this.copied = false;
       this.errorMsg = "";
-      await this.generate();
+      this.shareUrl = "";
+
+      if (!this.surname) {
+        this.errorMsg = "Open a family tree first to share.";
+        return;
+      }
+
+      this.loading = true;
+      try {
+        const token = await getShareToken(this.surname);
+        this.shareUrl = buildShareUrl(this.surname, token, {
+          type: this.type,
+          params: this.params,
+        });
+      } catch (err) {
+        if (err.response && err.response.status === 403) {
+          this.errorMsg = "Please unlock this family with a PIN or share link first.";
+        } else {
+          this.errorMsg =
+            (err.response && err.response.data && err.response.data.message) ||
+            "Could not get share link. Please try again.";
+        }
+      } finally {
+        this.loading = false;
+      }
     },
     closeModal() {
       this.isOpen = false;
     },
-    async changeExpiry(val) {
-      if (this.expiresInDays === val) return;
-      this.expiresInDays = val;
-      await this.generate();
-    },
-    async generate() {
-      if (!this.surname) {
-        this.errorMsg = "Open a family tree first to create a share link.";
-        return;
-      }
-      this.creating = true;
-      this.errorMsg = "";
-      this.copied = false;
-      try {
-        const link = await createShareLink(this.surname, {
-          type: this.type,
-          params: this.params,
-          label: this.label,
-          expiresInDays: this.expiresInDays,
-        });
-        this.generatedUrl = link.url;
-      } catch (err) {
-        const msg = err.response && err.response.data && err.response.data.message;
-        if (err.response && err.response.status === 403) {
-          this.errorMsg = "Please unlock this family with a PIN or share link first.";
-        } else {
-          this.errorMsg = msg || "Could not create share link. Please try again.";
-        }
-      } finally {
-        this.creating = false;
-      }
-    },
     async handleCopy() {
-      if (!this.generatedUrl) return;
-      await copyText(this.generatedUrl);
+      if (!this.shareUrl) return;
+      await copyText(this.shareUrl);
       this.copied = true;
       setTimeout(() => (this.copied = false), 2000);
     },
     handleWhatsApp() {
-      const text = encodeURIComponent(`${this.message || this.shareLabel}\n${this.generatedUrl}`);
+      const text = encodeURIComponent(`${this.message || this.shareLabel}\n${this.shareUrl}`);
       window.open(`https://api.whatsapp.com/send?text=${text}`, "_blank");
     },
     async handleNativeShare() {
@@ -194,7 +164,7 @@ export default {
         await navigator.share({
           title: this.shareLabel,
           text: this.message || this.shareLabel,
-          url: this.generatedUrl,
+          url: this.shareUrl,
         });
       } catch (e) {
         // user canceled
@@ -282,7 +252,7 @@ export default {
 .share-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(0, 0, 0, 0.72);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -347,49 +317,13 @@ export default {
   padding: 16px 18px;
 }
 
-.share-field {
-  margin-bottom: 14px;
-}
-
-.share-field-label {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-muted);
-  margin-bottom: 6px;
-}
-
-.expiry-row {
-  display: flex;
-  gap: 6px;
-}
-
-.expiry-btn {
-  flex: 1;
-  padding: 6px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text-muted);
-  font-size: 12.5px;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.expiry-btn.active {
-  background: var(--primary-soft);
-  border-color: var(--primary);
-  color: var(--primary);
-  font-weight: 600;
-}
-
 .share-status {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 13px;
   color: var(--text-muted);
-  padding: 10px 0;
+  padding: 6px 0;
 }
 
 .share-error {

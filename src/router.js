@@ -27,7 +27,12 @@ const myrouter = new VueRouter({
             component: () => import("./views/Error.vue")
         },
         {
-            path: "/s/:token",
+            path: "/s/:surname/:token/*",
+            name: "ShareAccessPath",
+            component: () => import("./views/ShareAccess.vue")
+        },
+        {
+            path: "/s/:surname/:token",
             name: "ShareAccess",
             component: () => import("./views/ShareAccess.vue")
         },

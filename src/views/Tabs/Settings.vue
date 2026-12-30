@@ -162,84 +162,73 @@
               <div class="mb-2">Admin PIN and View-Only PIN cannot be same</div>
             </div>
 
-            <!-- Family Share Links (View-Only, Scoped) -->
+            <!-- Family Share Link (View-Only) -->
             <div class="mt-4 pt-3 border-top-dark">
-              <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-2">
+              <div class="d-flex align-items-center justify-content-between mb-2">
                 <label class="form-label m-0" style="font-weight: 600; color: var(--primary); font-size: 16px;">
-                  <i class="icofont-share mr-1"></i> Share Links
+                  <i class="icofont-share mr-1"></i> Family Share Link
                 </label>
-              </div>
-
-              <p class="mb-3" style="font-size: 13.5px; color: var(--text-muted);">
-                Create view-only links for your family tree or any feature. Relatives can open them without a PIN.
-              </p>
-
-              <!-- Create New Share Link Row -->
-              <div class="share-create-row mb-3">
-                <select v-model="share.newType" class="form-control dark-input share-type-select">
-                  <option v-for="t in shareTargets" :key="t.value" :value="t.value">{{ t.label }}</option>
-                </select>
-                <select v-model="share.newExpiry" class="form-control dark-input share-expiry-select">
-                  <option :value="null">Never expires</option>
-                  <option :value="7">7 days</option>
-                  <option :value="30">30 days</option>
-                </select>
                 <button
+                  v-if="share.token"
                   type="button"
-                  class="btn-generate-simple"
-                  @click="createNewShareLink"
-                  :disabled="share.isGenerating"
+                  class="btn-revoke-text"
+                  :disabled="share.busy"
+                  @click="turnOffShareLink"
                 >
-                  <span v-if="share.isGenerating" class="spinner-border spinner-border-sm mr-1"></span>
-                  <i v-else class="icofont-plus mr-1"></i> Create Link
+                  <i class="icofont-trash mr-1"></i> Turn off
                 </button>
               </div>
 
-              <!-- Error Alert -->
-              <div v-if="share.error" class="mb-3" style="color: var(--danger); font-size: 13px;">
-                <i class="icofont-warning mr-1"></i> {{ share.error }}
-              </div>
+              <p class="mb-3" style="font-size: 13.5px; color: var(--text-muted);">
+                One view-only link for your family. You can also share any page (Timeline, Relation, Small Tree, Events, Quiz) using its Share button — no PIN needed.
+              </p>
 
-              <!-- Loading -->
               <div v-if="share.loading" class="text-center py-2">
                 <div class="spinner-border spinner-border-sm"></div>
               </div>
 
-              <!-- Active Links List -->
-              <div v-else-if="share.links.length > 0" class="share-links-list">
-                <div v-for="link in share.links" :key="link.id" class="share-link-item">
-                  <div class="share-link-meta">
-                    <div class="share-link-top">
-                      <span class="share-link-badge">{{ targetLabel(link.target && link.target.type) }}</span>
-                      <span class="share-link-label">{{ link.label }}</span>
-                    </div>
-                    <div class="share-link-sub">
-                      <span>{{ link.access_count || 0 }} views</span>
-                      <span>•</span>
-                      <span>{{ link.expires_at ? 'Expires ' + formatShareDate(link.expires_at) : 'Never expires' }}</span>
-                    </div>
-                  </div>
-                  <div class="share-link-actions">
-                    <button type="button" class="share-mini-btn primary" @click="copyLinkItem(link)">
-                      <i :class="share.copiedId === link.id ? 'icofont-check' : 'icofont-ui-copy'"></i>
-                      <span>{{ share.copiedId === link.id ? 'Copied' : 'Copy' }}</span>
-                    </button>
-                    <button
-                      type="button"
-                      class="share-mini-btn danger"
-                      :disabled="share.deletingId === link.id"
-                      @click="revokeLinkItem(link)"
-                      title="Turn off link"
-                    >
-                      <i class="icofont-trash"></i>
-                    </button>
-                  </div>
+              <div v-else-if="share.token">
+                <div class="share-simple-row">
+                  <input
+                    type="text"
+                    class="form-control dark-input"
+                    style="font-family: monospace; font-size: 13px;"
+                    :value="shareUrl"
+                    readonly
+                    @click="$event.target.select()"
+                  />
+                  <button type="button" class="share-mini-btn primary" @click="copyFamilyLink">
+                    <i :class="share.copied ? 'icofont-check' : 'icofont-ui-copy'"></i>
+                    <span>{{ share.copied ? 'Copied' : 'Copy' }}</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="share-mini-btn"
+                    :disabled="share.busy"
+                    @click="rotateFamilyLink"
+                    title="Replace with a new link (old links stop working)"
+                  >
+                    <i class="icofont-refresh"></i>
+                    <span>New Link</span>
+                  </button>
                 </div>
               </div>
 
-              <p v-else style="font-size: 13px; color: var(--text-subtle); margin: 0;">
-                No active share links yet.
-              </p>
+              <div v-else>
+                <button
+                  type="button"
+                  class="btn-generate-simple"
+                  :disabled="share.busy"
+                  @click="enableFamilyLink"
+                >
+                  <span v-if="share.busy" class="spinner-border spinner-border-sm mr-1"></span>
+                  <i v-else class="icofont-link mr-1"></i> Create Share Link
+                </button>
+              </div>
+
+              <div v-if="share.error" class="mt-2" style="color: var(--danger); font-size: 13px;">
+                {{ share.error }}
+              </div>
             </div>
 
             <h4 class="contact-details" style="color: var(--primary); font-weight: 600;">
@@ -354,7 +343,7 @@
 import Axios from "axios";
 import ProdData from "@/data.js";
 import Store from "@/store/index";
-import { SHARE_TARGETS, SHARE_TARGET_LABELS, createShareLink, listShareLinks, revokeShareLink, copyText } from "@/util/share";
+import { getShareInfo, getShareToken, resetShareToken, revokeShareToken, buildShareUrl, copyText } from "@/util/share";
 
 export default {
   data() {
@@ -374,15 +363,11 @@ export default {
       },
       deletingFamily: false,
       deleteSurname: "",
-      shareTargets: SHARE_TARGETS,
       share: {
-        links: [],
-        newType: "tree",
-        newExpiry: null,
+        token: null,
         loading: false,
-        isGenerating: false,
-        deletingId: null,
-        copiedId: null,
+        busy: false,
+        copied: false,
         error: null,
       },
     };
@@ -390,9 +375,7 @@ export default {
   computed: {
     shareUrl() {
       if (!this.share.token) return "";
-      const origin = window.location.origin;
-      const surname = this.$route.params.id || this.data.surname;
-      return `${origin}/app/share/${surname}/${this.share.token}`;
+      return buildShareUrl(this.$route.params.id, this.share.token, { type: "tree" });
     },
   },
   mounted() {
@@ -409,56 +392,57 @@ export default {
     this.fetchShareInfo();
   },
   methods: {
-    targetLabel(type) {
-      return SHARE_TARGET_LABELS[type] || "Shared View";
-    },
     async fetchShareInfo() {
       this.share.loading = true;
       this.share.error = null;
       try {
-        this.share.links = await listShareLinks(this.$route.params.id);
+        this.share.token = await getShareInfo(this.$route.params.id);
       } catch (err) {
-        this.share.links = [];
+        this.share.token = null;
       } finally {
         this.share.loading = false;
       }
     },
-    async createNewShareLink() {
-      this.share.isGenerating = true;
+    async enableFamilyLink() {
+      this.share.busy = true;
       this.share.error = null;
       try {
-        const label = `${this.data.title || this.$route.params.id} — ${this.targetLabel(this.share.newType)}`;
-        const link = await createShareLink(this.$route.params.id, {
-          type: this.share.newType,
-          label,
-          expiresInDays: this.share.newExpiry,
-        });
-        this.share.links.unshift(link);
-        await copyText(link.url);
-        this.share.copiedId = link.id;
-        setTimeout(() => { if (this.share.copiedId === link.id) this.share.copiedId = null; }, 2000);
+        this.share.token = await getShareToken(this.$route.params.id);
       } catch (err) {
         this.share.error = (err.response && err.response.data && err.response.data.message) || "Could not create share link";
       } finally {
-        this.share.isGenerating = false;
+        this.share.busy = false;
       }
     },
-    async revokeLinkItem(link) {
-      this.share.deletingId = link.id;
+    async rotateFamilyLink() {
+      this.share.busy = true;
       this.share.error = null;
       try {
-        await revokeShareLink(this.$route.params.id, link.id);
-        this.share.links = this.share.links.filter((l) => l.id !== link.id);
+        this.share.token = await resetShareToken(this.$route.params.id);
+        this.share.copied = false;
       } catch (err) {
-        this.share.error = (err.response && err.response.data && err.response.data.message) || "Could not turn off link";
+        this.share.error = (err.response && err.response.data && err.response.data.message) || "Could not reset share link";
       } finally {
-        this.share.deletingId = null;
+        this.share.busy = false;
       }
     },
-    async copyLinkItem(link) {
-      await copyText(link.url);
-      this.share.copiedId = link.id;
-      setTimeout(() => { if (this.share.copiedId === link.id) this.share.copiedId = null; }, 2000);
+    async turnOffShareLink() {
+      this.share.busy = true;
+      this.share.error = null;
+      try {
+        await revokeShareToken(this.$route.params.id);
+        this.share.token = null;
+      } catch (err) {
+        this.share.error = (err.response && err.response.data && err.response.data.message) || "Could not turn off share link";
+      } finally {
+        this.share.busy = false;
+      }
+    },
+    async copyFamilyLink() {
+      if (!this.shareUrl) return;
+      await copyText(this.shareUrl);
+      this.share.copied = true;
+      setTimeout(() => { this.share.copied = false; }, 2000);
     },
     formatShareDate(val) {
       if (!val) return "";
@@ -770,5 +754,15 @@ export default {
   color: var(--danger);
   border-color: var(--danger-border);
   background: var(--danger-soft);
+}
+
+.share-simple-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.share-simple-row .form-control {
+  flex: 1 1 240px;
 }
 </style>

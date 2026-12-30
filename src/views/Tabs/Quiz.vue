@@ -395,7 +395,7 @@ import * as htmlToImage from 'html-to-image';
 import jsPDF from 'jspdf';
 import Store from '@/store/index';
 import ProdData from '@/data.js';
-import { createShareLink, buildShareUrl } from '@/util/share.js';
+import { getShareToken, buildShareUrl } from '@/util/share.js';
 import { KinshipGraph } from '@/util/quiz-kinship.js';
 import { QuizGenerator } from '@/util/quiz-generator.js';
 import { demoFamilyTree, demoMemberDetails } from '@/util/quiz-demo-data.js';
@@ -452,11 +452,15 @@ export default {
       return Store.getters.getTheme === 'dark';
     },
     challengeShareUrl() {
+      const surname = this.$route.params.id;
       if (this.shareToken) {
-        return buildShareUrl(this.shareToken);
+        return buildShareUrl(surname, this.shareToken, {
+          type: 'quiz',
+          params: { mode: this.selectedDifficulty, count: this.selectedCount }
+        });
       }
       const origin = typeof window !== 'undefined' ? window.location.origin : 'https://bloodline.losers.org.in';
-      return `${origin}/app/${this.$route.params.id}/quiz?mode=${this.selectedDifficulty}&count=${this.selectedCount}`;
+      return `${origin}/app/${surname}/quiz?mode=${this.selectedDifficulty}&count=${this.selectedCount}`;
     },
     canPlay() {
       return this.memberCount >= 10;
@@ -877,17 +881,11 @@ export default {
       if (this.useDemo) return null;
       const surname = this.$route.params.id;
       if (!surname) return null;
-
       try {
-        const link = await createShareLink(surname, {
-          type: 'quiz',
-          params: { mode: this.selectedDifficulty, count: this.selectedCount },
-          label: `${this.activeTreeTitle} Quiz`
-        });
-        this.shareToken = link.token;
+        this.shareToken = await getShareToken(surname);
         return this.shareToken;
       } catch (err) {
-        console.warn('Could not create quiz share link:', err);
+        console.warn('Could not get share link:', err);
       }
       return null;
     },

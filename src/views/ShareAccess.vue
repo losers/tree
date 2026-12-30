@@ -1,38 +1,32 @@
 <template>
   <div class="share-access-page">
     <div class="share-card">
-      <!-- Loading State -->
       <div class="state-container" v-if="loading">
         <div class="spinner-border spinner-border-lg"></div>
         <h3 class="mt-4 mb-2 card-title">Opening shared view...</h3>
         <p class="subtitle">Checking your view-only link.</p>
       </div>
 
-      <!-- Error State -->
       <div class="state-container" v-else-if="error">
         <div class="status-badge badge-danger">
           <i class="icofont-link-broken"></i>
         </div>
         <h3 class="mt-3 mb-2 card-title" style="color: var(--danger);">Link not working</h3>
         <p class="subtitle mb-4">
-          {{ errorMessage || "This share link is invalid, expired, or was turned off." }}
+          {{ errorMessage || "This share link is invalid or was turned off." }}
         </p>
-
-        <div class="action-buttons">
-          <button class="btn-outline-flat" @click="goToHome">
-            All Families
-          </button>
-        </div>
+        <button class="btn-outline-flat" @click="goToHome">
+          All Families
+        </button>
       </div>
 
-      <!-- Success State -->
       <div class="state-container" v-else>
         <div class="status-badge badge-primary">
           <i class="icofont-check"></i>
         </div>
         <h3 class="mt-3 mb-2 card-title">Ready</h3>
         <p class="subtitle">
-          Opening <strong>{{ label || familyTitle || targetSurname }}</strong> (view only)...
+          Opening <strong>{{ familyTitle || targetSurname }}</strong> (view only)...
         </p>
       </div>
     </div>
@@ -43,6 +37,33 @@
 import { redeemShareToken } from "@/util/share";
 import Store from "@/store/index";
 
+const ALLOWED_PREFIXES = new Set([
+  "",
+  "events",
+  "timeline",
+  "relation-finder",
+  "partial-tree",
+  "quiz",
+]);
+
+function buildSafeDestination(surname, pathMatch, query) {
+  const cleanSub = String(pathMatch || "").replace(/^\/+|\/+$/g, "");
+  const segments = cleanSub ? cleanSub.split("/") : [];
+  const first = segments[0] || "";
+
+  let finalPath = `/${encodeURIComponent(surname)}`;
+  if (ALLOWED_PREFIXES.has(first)) {
+    if (cleanSub) {
+      finalPath = `/${encodeURIComponent(surname)}/${segments.map(encodeURIComponent).join("/")}`;
+    }
+  } else if (segments.length === 1 && first && first !== "settings") {
+    // Direct member profile link: /:surname/:memberId
+    finalPath = `/${encodeURIComponent(surname)}/${encodeURIComponent(first)}`;
+  }
+
+  return { path: finalPath, query: query || {} };
+}
+
 export default {
   name: "ShareAccess",
   data() {
@@ -52,7 +73,6 @@ export default {
       errorMessage: "",
       targetSurname: "",
       familyTitle: "",
-      label: "",
     };
   },
   methods: {
@@ -60,21 +80,19 @@ export default {
       this.$router.push({ name: "Home" });
     },
     async redeem() {
-      const token = this.$route.params.token;
-      if (!token) {
+      const { surname, token, pathMatch } = this.$route.params;
+      if (!surname || !token) {
         this.loading = false;
         this.error = true;
-        this.errorMessage = "No share link code was found.";
+        this.errorMessage = "Invalid share link.";
         return;
       }
 
       try {
-        const res = await redeemShareToken(token);
-
-        if (res && res.success && res.surname && res.target && res.target.path) {
+        const res = await redeemShareToken(surname, token);
+        if (res && res.success) {
           this.targetSurname = res.surname;
           this.familyTitle = res.title || res.surname;
-          this.label = res.label || "";
 
           Store.commit("setSession", {
             status: true,
@@ -82,7 +100,6 @@ export default {
             view_only: true,
           });
 
-          // Cache surname so home directory knows this user has a valid session
           try {
             const cached = JSON.parse(localStorage.getItem("bl_pin_cache") || "[]");
             if (!cached.includes(res.surname)) {
@@ -91,19 +108,17 @@ export default {
             }
           } catch { /* ignore */ }
 
-          // Redirect immediately to the exact shared page/feature
-          this.$router.replace(res.target.path).catch(() => {});
+          const dest = buildSafeDestination(res.surname, pathMatch, this.$route.query);
+          this.$router.replace(dest).catch(() => {});
         } else {
           this.error = true;
           this.errorMessage = (res && res.message) || "Could not open this share link.";
         }
       } catch (err) {
         this.error = true;
-        if (err.response && err.response.data && err.response.data.message) {
-          this.errorMessage = err.response.data.message;
-        } else {
-          this.errorMessage = "This share link is invalid, expired, or was turned off.";
-        }
+        this.errorMessage =
+          (err.response && err.response.data && err.response.data.message) ||
+          "This share link is invalid or was turned off.";
       } finally {
         this.loading = false;
       }
@@ -169,12 +184,6 @@ export default {
   background: var(--primary-soft);
   color: var(--primary);
   border: 1px solid var(--primary-border);
-}
-
-.action-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
 }
 
 .btn-outline-flat {
