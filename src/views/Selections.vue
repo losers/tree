@@ -61,8 +61,34 @@
             style="justify-self: center;"
           ></div>
         </div>
+
+        <!-- Optional Viewer Picker Button (Right side) -->
+        <button
+          v-if="!title.isClkd && hasMembers"
+          type="button"
+          class="viewer-trigger-btn"
+          :class="{ 'has-viewer': !!viewerMember }"
+          @click.stop="showViewerPicker = true"
+          :title="viewerButtonTitle"
+          :aria-label="viewerButtonTitle"
+        >
+          <img
+            v-if="viewerMember"
+            class="viewer-trigger-avatar"
+            :src="viewerAvatarUrl"
+            :alt="viewerMember.label"
+          />
+          <i v-else class="icofont-ui-user"></i>
+        </button>
       </div>
     </div>
+
+    <viewer-picker-modal
+      v-if="showViewerPicker"
+      :surname="$route.params.id"
+      @selected="onViewerSelected"
+      @close="showViewerPicker = false"
+    />
 
     <!-- Desktop Side Navigation Bar -->
     <div v-if="!$device.mobile" class="h-100">
@@ -103,6 +129,7 @@ import { SidebarMenu } from "vue-sidebar-menu";
 import "vue-sidebar-menu/dist/vue-sidebar-menu.css";
 import SideDrawer from "@/components/t-party/SideDrawer";
 import ThemeToggle from "@/components/ThemeToggle";
+import ViewerPickerModal from "@/components/ViewerPickerModal";
 import Axios from "axios";
 import ProdData from "../data";
 
@@ -149,16 +176,49 @@ export default {
     isTreeView() {
       const name = this.$route.name;
       return name === 'Tree' || name === 'MemberData' || name === 'Subtrees' || name === 'SubMemberData';
-    }
+    },
+    hasMembers() {
+      return Array.isArray(Store.getters.getAllMembers) && Store.getters.getAllMembers.length > 0;
+    },
+    viewerMember() {
+      return Store.getters.getViewerMember;
+    },
+    viewerAvatarUrl() {
+      if (!this.viewerMember) return require("@/assets/dp.png");
+      const imgs = Store.getters.images || {};
+      const imageUrl = imgs[this.viewerMember.value];
+      if (imageUrl) {
+        if (imageUrl.startsWith("data:") || imageUrl.startsWith("http")) {
+          return imageUrl;
+        }
+        return "data:image/png;base64, " + imageUrl;
+      }
+      return require("@/assets/dp.png");
+    },
+    viewerButtonTitle() {
+      if (this.viewerMember) {
+        return `Viewing as ${this.viewerMember.label} (click to change)`;
+      }
+      return "Select yourself (optional)";
+    },
+  },
+  watch: {
+    "$route.params.id"(newSurname, oldSurname) {
+      if (newSurname && newSurname !== oldSurname) {
+        Store.dispatch("loadViewer", newSurname);
+      }
+    },
   },
   components: {
     SidebarMenu,
     SideDrawer,
     ThemeToggle,
+    ViewerPickerModal,
   },
   data() {
     return {
       isCollapsed: false,
+      showViewerPicker: false,
       title: {
         isClkd: false,
         isUpdating: false,
@@ -257,6 +317,16 @@ export default {
     onThemeChanged(theme) {
       Store.commit("setTheme", theme);
     },
+    onViewerSelected(memberId) {
+      this.$nextTick(() => {
+        if (!this.isTreeView || !memberId) return;
+        const safeId = String(memberId).replace(/"/g, '\\"');
+        const el = document.querySelector(`[data-member-id="${safeId}"]`);
+        if (el && typeof el.scrollIntoView === "function") {
+          el.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });
+        }
+      });
+    },
   },
 };
 </script>
@@ -353,7 +423,7 @@ export default {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  padding: 0 40px;
+  padding: 0 52px;
   color: var(--text);
 }
 
@@ -428,6 +498,44 @@ export default {
   font-size: 14px;
   font-weight: 500;
   text-decoration: none;
+}
+
+.viewer-trigger-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  z-index: 10;
+}
+.viewer-trigger-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.viewer-trigger-btn.has-viewer {
+  border: 2px solid var(--primary);
+  padding: 1px;
+  background: var(--primary-soft);
+}
+.viewer-trigger-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
 }
 
 /* Simple flat sidebar */

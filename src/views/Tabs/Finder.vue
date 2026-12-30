@@ -21,6 +21,7 @@
           <vSelect
             :options="names"
             v-model="p1"
+            @input="onP1Input"
             placeholder="Pick first person"
             class="dark-vselect"
           ></vSelect>
@@ -133,6 +134,7 @@ export default {
       lang: "western",
       opts: false,
       hydratedFromQuery: false,
+      p1ManuallySet: false,
     };
   },
   watch: {
@@ -145,10 +147,17 @@ export default {
       immediate: true,
       handler() {
         this.hydrateFromQuery();
+        this.hydrateFromViewer();
       },
+    },
+    viewerId() {
+      this.hydrateFromViewer();
     },
   },
   computed: {
+    viewerId() {
+      return Store.getters.getViewerId;
+    },
     langLabel() {
       const map = { western: "English", telugu: "Telugu", hindi: "Hindi", tamil: "Tamil", kannada: "Kannada" };
       return map[this.lang] || this.lang;
@@ -182,6 +191,21 @@ export default {
       this.p2 = m2;
       this.hydratedFromQuery = true;
       this.submit();
+    },
+    hydrateFromViewer() {
+      if (this.hydratedFromQuery || this.p1ManuallySet) return;
+      if (!this.viewerId || !this.names || this.names.length === 0) return;
+
+      const viewer = this.names.find((m) => String(m.value) === String(this.viewerId));
+      if (!viewer) return;
+
+      if (!this.p1 || String(this.p1.value) !== String(viewer.value)) {
+        this.p1 = viewer;
+        this.same = null;
+      }
+    },
+    onP1Input() {
+      this.p1ManuallySet = true;
     },
     submit() {
       if (this.p.p1 != this.p1 || this.p.p2 != this.p2) {

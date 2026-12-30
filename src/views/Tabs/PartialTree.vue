@@ -19,6 +19,7 @@
             :options="names"
             placeholder="Pick a person..."
             v-model="p1"
+            @input="onP1Input"
             class="dark-vselect"
           ></vSelect>
         </div>
@@ -58,6 +59,7 @@ export default {
       tree: {},
       selected: false,
       hydratedFromQuery: false,
+      p1ManuallySet: false,
     };
   },
   components: {
@@ -70,10 +72,17 @@ export default {
       immediate: true,
       handler() {
         this.hydrateFromQuery();
+        this.hydrateFromViewer();
       },
+    },
+    viewerId() {
+      this.hydrateFromViewer();
     },
   },
   computed: {
+    viewerId() {
+      return Store.getters.getViewerId;
+    },
     names: {
       get() {
         return Store.getters.getAllMembers;
@@ -96,6 +105,23 @@ export default {
       this.p1 = found;
       this.hydratedFromQuery = true;
       this.submit();
+    },
+    hydrateFromViewer() {
+      if (this.hydratedFromQuery || this.p1ManuallySet) return;
+      if (!this.viewerId || !this.names || this.names.length === 0) return;
+      const treeData = Store.getters.getTreeData;
+      if (!treeData || !treeData.id) return;
+
+      const found = this.names.find((m) => String(m.value) === String(this.viewerId));
+      if (!found) return;
+
+      if (!this.p1 || String(this.p1.value) !== String(found.value) || !this.selected) {
+        this.p1 = found;
+        this.submit();
+      }
+    },
+    onP1Input() {
+      this.p1ManuallySet = true;
     },
     submit() {
       this.selected = true;

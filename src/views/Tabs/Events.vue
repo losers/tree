@@ -87,10 +87,10 @@
         </div>
 
         <!-- Type-Specific Body -->
-        <!-- 1. BIRTHDAY (Special Highlighted Layout) -->
+        <!-- 1. BIRTHDAY (Clean Layout with Colorful Cake) -->
         <div v-if="event.type == 1" class="event-body bday-body">
           <div class="bday-callout">
-            <i class="icofont-birthday-cake bday-cake-icon"></i>
+            <img src="@/assets/events/bday.png" alt="Birthday cake" class="bday-cake-img" />
             <div class="bday-text">
               <span class="bday-age">{{ getAnniversaryNumber(event.dob || event.date) }} Birthday</span>
               <span class="bday-sub">{{ event.is_today ? 'Wish them a happy birthday today!' : formatDateChip(event) }}</span>
@@ -505,28 +505,41 @@ export default {
   transition: border-color 0.15s ease;
 }
 
+.event-card > * {
+  position: relative;
+  z-index: 1;
+}
+
 .card-accent-strip {
   height: 4px;
   width: 100%;
   background: var(--border-strong);
 }
 
-/* Birthday stands out clearly with a warm amber accent (no gradients!) */
-.event-card.is-bday {
-  border-color: #d97706;
-  background: #fffdf5;
+/* Birthday: keep normal card surface, accent only the top border + subtle confetti bg */
+.event-card.is-bday::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("~@/assets/events/birthdaybg.png");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% auto;
+  opacity: 0.14;
+  pointer-events: none;
+  z-index: 0;
 }
-.theme-dark .event-card.is-bday {
-  background: #1a160c;
-  border-color: #b45309;
+.theme-dark .event-card.is-bday::before {
+  opacity: 0.12;
 }
 .event-card.is-bday .card-accent-strip {
-  background: #f59e0b;
+  background: #ec4899;
 }
-
 .event-card.is-bday.is-today {
-  border-width: 2px;
-  border-color: #f59e0b;
+  border-color: #ec4899;
+}
+.event-card.is-bday.is-today .card-accent-strip {
+  height: 5px;
 }
 
 /* Memorial: calm neutral */
@@ -560,14 +573,14 @@ export default {
 }
 
 .badge-bday {
-  background: #fef3c7;
-  color: #92400e;
-  border: 1px solid #fcd34d;
+  background: rgba(236, 72, 153, 0.1);
+  color: #db2777;
+  border: 1px solid rgba(236, 72, 153, 0.35);
 }
 .theme-dark .badge-bday {
-  background: #2e2208;
-  color: #fbbf24;
-  border-color: #b45309;
+  background: rgba(236, 72, 153, 0.14);
+  color: #f472b6;
+  border-color: rgba(244, 114, 182, 0.38);
 }
 
 .badge-memorial {
@@ -594,17 +607,17 @@ export default {
 }
 
 .when-badge.when-today {
-  color: #92400e;
-  background: #fef3c7;
-  border: 1px solid #fcd34d;
+  color: #db2777;
+  background: rgba(236, 72, 153, 0.1);
+  border: 1px solid rgba(236, 72, 153, 0.35);
   padding: 2px 8px;
   border-radius: 6px;
   font-weight: 700;
 }
 .theme-dark .when-badge.when-today {
-  color: #fbbf24;
-  background: #2e2208;
-  border-color: #b45309;
+  color: #f472b6;
+  background: rgba(236, 72, 153, 0.14);
+  border-color: rgba(244, 114, 182, 0.38);
 }
 
 /* Person Row */
@@ -627,7 +640,7 @@ export default {
 }
 
 .is-bday .person-avatar {
-  border-color: #f59e0b;
+  border-color: #ec4899;
 }
 
 .is-memory .person-avatar {
@@ -676,21 +689,15 @@ export default {
   gap: 12px;
   padding: 12px 14px;
   border-radius: 10px;
-  background: #fef3c7;
-  border: 1px solid #fcd34d;
-}
-.theme-dark .bday-callout {
-  background: #241b08;
-  border-color: #92400e;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
 }
 
-.bday-cake-icon {
-  font-size: 26px;
-  color: #b45309;
+.bday-cake-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
   flex-shrink: 0;
-}
-.theme-dark .bday-cake-icon {
-  color: #fbbf24;
 }
 
 .bday-text {
@@ -701,18 +708,12 @@ export default {
 .bday-age {
   font-size: 16px;
   font-weight: 700;
-  color: #78350f;
-}
-.theme-dark .bday-age {
-  color: #fde68a;
+  color: var(--text);
 }
 
 .bday-sub {
   font-size: 12.5px;
-  color: #92400e;
-}
-.theme-dark .bday-sub {
-  color: #d6c5a0;
+  color: var(--text-subtle);
 }
 
 .memorial-callout {
@@ -811,16 +812,6 @@ export default {
 .card-btn:hover {
   border-color: var(--primary);
   color: var(--primary);
-}
-
-.is-bday .card-btn.primary {
-  background: #d97706;
-  border-color: #d97706;
-  color: #ffffff;
-}
-.is-bday .card-btn.primary:hover {
-  background: #b45309;
-  color: #ffffff;
 }
 
 .card-btn.icon-only {

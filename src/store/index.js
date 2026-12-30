@@ -5,6 +5,7 @@ import ProdData from "@/data.js";
 import Algos from "../algos/analytics/relation-finder";
 import { setExitNodeInfo } from "@/util/helper";
 import { loadSavedCustomization, saveCustomizationToStorage, DEFAULT_CUSTOMIZATION } from "@/util/treeThemes";
+import { loadViewerId, saveViewerId } from "@/util/viewer";
 
 Vue.use(Vuex);
 
@@ -30,6 +31,7 @@ export default new Vuex.Store({
     subtree_meta: {},
     theme: (typeof window !== "undefined" && localStorage.getItem("bloodline-theme")) || "light",
     treeCustomization: loadSavedCustomization(),
+    viewerId: null,
   },
   mutations: {
     setTheme(state, theme) {
@@ -105,6 +107,12 @@ export default new Vuex.Store({
       Vue.set(state, 'treeCustomization', { ...DEFAULT_CUSTOMIZATION });
       saveCustomizationToStorage(state.treeCustomization);
     },
+    setViewerId(state, memberId) {
+      state.viewerId =
+        memberId !== null && memberId !== undefined && String(memberId) !== ""
+          ? String(memberId)
+          : null;
+    },
   },
   actions: {
     setTreeCustomization({ commit }, payload) {
@@ -119,8 +127,16 @@ export default new Vuex.Store({
     resetTreeCustomization({ commit }) {
       commit('resetTreeCustomization');
     },
+    loadViewer({ commit }, surname) {
+      commit('setViewerId', loadViewerId(surname));
+    },
+    setViewer({ commit }, { surname, memberId }) {
+      saveViewerId(surname, memberId);
+      commit('setViewerId', memberId);
+    },
     async treeSetup(state, surname) {
       try {
+        state.commit('setViewerId', loadViewerId(surname));
         state.commit('setLoading', true);
         state.commit('error', false);
         let imagesData = await axios.get(ProdData.getHostURL() + "/tree/" + surname + "/person/" + this.id + "/images");
@@ -199,6 +215,13 @@ export default new Vuex.Store({
     },
     getTheme: (state) => {
       return state.theme || "light";
+    },
+    getViewerId: (state) => {
+      return state.viewerId;
+    },
+    getViewerMember: (state) => {
+      if (!state.viewerId || !Array.isArray(state.allMembers)) return null;
+      return state.allMembers.find((m) => m && String(m.value) === String(state.viewerId)) || null;
     }
   },
   modules: {

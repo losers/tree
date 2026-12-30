@@ -19,9 +19,11 @@
 
             <!-- Main Member -->
             <div
-              :class="['person', `person-${cardStyle}`, { 'is-waypoint': treeData.way_point_node }]"
+              :data-member-id="treeData.id"
+              :class="['person', `person-${cardStyle}`, { 'is-waypoint': treeData.way_point_node, 'is-viewer': isViewer(treeData.id) }]"
               @click="$emit('click-node', { data: treeData, isMate: false })"
             >
+              <span v-if="isViewer(treeData.id)" class="viewer-node-badge no-export">You</span>
               <!-- 1. FADE BOX -->
               <div v-if="cardStyle === 'fade-box'" class="card-box fade-box-inner" :class="[boxBorderClass, { 'avat-exit': treeData.way_point_node }]">
                 <div class="fade-photo-wrap" :class="imageBorderClass">
@@ -70,7 +72,8 @@
             <!-- Mate / Spouse -->
             <div v-if="treeData.mate" class="mates-group">
               <div
-                :class="['person', 'mate', `person-${cardStyle}`]"
+                :data-member-id="mate.id"
+                :class="['person', 'mate', `person-${cardStyle}`, { 'is-viewer': isViewer(mate.id) }]"
                 @click="
                   $emit('click-node', {
                     data: treeData.mate[index],
@@ -80,6 +83,7 @@
                 v-for="(mate, index) in treeData.mate"
                 :key="index"
               >
+                <span v-if="isViewer(mate.id)" class="viewer-node-badge no-export">You</span>
                 <!-- 1. FADE BOX (Mate) -->
                 <div v-if="cardStyle === 'fade-box'" class="card-box fade-box-inner mate-box" :class="boxBorderClass">
                   <div class="fade-photo-wrap" :class="imageBorderClass">
@@ -206,6 +210,9 @@ export default {
         "clean";
       return `box-border-${style}`;
     },
+    viewerId() {
+      return (this.$store && this.$store.getters && this.$store.getters.getViewerId) || null;
+    },
   },
   watch: {
     images: {
@@ -264,6 +271,9 @@ export default {
       saveNodeState(this.$route, treeData.id, treeData.extend);
       this.$forceUpdate();
       this.$emit("toggle-extend", { id: treeData.id, extend: treeData.extend });
+    },
+    isViewer(id) {
+      return !!this.viewerId && id !== null && id !== undefined && String(id) === String(this.viewerId);
     }
   }
 };
@@ -424,6 +434,47 @@ td {
 .person:hover .card-box,
 .person:hover .avat {
   border-color: var(--primary) !important;
+}
+
+.viewer-node-badge {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  line-height: 1.2;
+  white-space: nowrap;
+  z-index: 6;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.person.is-viewer .card-box {
+  background: var(--primary-soft) !important;
+  border: 2px solid var(--primary) !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.24) !important;
+}
+
+.person.is-viewer .fade-photo-wrap,
+.person.is-viewer .side-photo-wrap,
+.person.is-viewer .frame-photo-wrap,
+.person.is-viewer .classic-node-inner .avat {
+  border: 2.5px solid var(--primary) !important;
+}
+
+.person.is-viewer .classic-node-inner .avat {
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.28) !important;
+}
+
+.person.is-viewer .name {
+  color: var(--primary) !important;
 }
 
 .card-box {
