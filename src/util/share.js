@@ -41,6 +41,12 @@ export function buildTargetPath(type, params = {}) {
       if (params.mode) qs.set("mode", String(params.mode));
       if (params.count) qs.set("count", String(params.count));
       break;
+    case "stories":
+      sub = "stories";
+      break;
+    case "story":
+      sub = params.storyId ? `stories/${encodeURIComponent(String(params.storyId))}` : "stories";
+      break;
     default:
       sub = "";
   }

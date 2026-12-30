@@ -28,6 +28,9 @@
             <router-link :to="{ name: 'FamilyTimeline' }" class="menu-item-link">
               <li><i class="icofont-sand-clock drawer-icons"></i>Timeline</li>
             </router-link>
+            <router-link :to="{ name: 'Stories' }" class="menu-item-link">
+              <li><i class="icofont-read-book drawer-icons"></i>Stories</li>
+            </router-link>
             <router-link :to="{ name: 'Quiz' }" class="menu-item-link">
               <li><i class="icofont-brain drawer-icons"></i>Quiz</li>
             </router-link>

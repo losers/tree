@@ -44,6 +44,7 @@ const ALLOWED_PREFIXES = new Set([
   "relation-finder",
   "partial-tree",
   "quiz",
+  "stories",
 ]);
 
 function buildSafeDestination(surname, pathMatch, query) {

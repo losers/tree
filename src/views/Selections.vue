@@ -266,6 +266,11 @@ export default {
           icon: "icofont-sand-clock",
         },
         {
+          href: `/${this.$route.params.id}/stories`,
+          title: "Stories",
+          icon: "icofont-read-book",
+        },
+        {
           href: `/${this.$route.params.id}/quiz`,
           title: "Quiz",
           icon: "icofont-brain",

@@ -102,6 +102,26 @@ const myrouter = new VueRouter({
                     component: () => import('./views/Tabs/Quiz.vue'),
                 },
                 {
+                    path: "stories",
+                    name: "Stories",
+                    component: () => import('./views/Tabs/Stories/Stories.vue'),
+                },
+                {
+                    path: "stories/new",
+                    name: "StoryNew",
+                    component: () => import('./views/Tabs/Stories/StoryEditor.vue'),
+                },
+                {
+                    path: "stories/:storyId",
+                    name: "StoryReader",
+                    component: () => import('./views/Tabs/Stories/StoryReader.vue'),
+                },
+                {
+                    path: "stories/:storyId/edit",
+                    name: "StoryEdit",
+                    component: () => import('./views/Tabs/Stories/StoryEditor.vue'),
+                },
+                {
                     path: 'settings',
                     name: "Settings",
                     component: () => import('./views/Tabs/Settings.vue')
