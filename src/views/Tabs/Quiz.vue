@@ -395,6 +395,7 @@ import * as htmlToImage from 'html-to-image';
 import jsPDF from 'jspdf';
 import Store from '@/store/index';
 import ProdData from '@/data.js';
+import { createShareLink, buildShareUrl } from '@/util/share.js';
 import { KinshipGraph } from '@/util/quiz-kinship.js';
 import { QuizGenerator } from '@/util/quiz-generator.js';
 import { demoFamilyTree, demoMemberDetails } from '@/util/quiz-demo-data.js';
@@ -451,11 +452,11 @@ export default {
       return Store.getters.getTheme === 'dark';
     },
     challengeShareUrl() {
-      const familyId = this.$route.params.id || 'family';
-      const origin = window.location.origin;
-      const isDemo = this.useDemo ? '&demo=true' : '';
-      const tokenParam = this.shareToken ? `&token=${this.shareToken}&share=${this.shareToken}` : '';
-      return `${origin}/app/${familyId}/quiz?play=true&mode=${this.selectedDifficulty}&count=${this.selectedCount}${tokenParam}${isDemo}`;
+      if (this.shareToken) {
+        return buildShareUrl(this.shareToken);
+      }
+      const origin = typeof window !== 'undefined' ? window.location.origin : 'https://bloodline.losers.org.in';
+      return `${origin}/app/${this.$route.params.id}/quiz?mode=${this.selectedDifficulty}&count=${this.selectedCount}`;
     },
     canPlay() {
       return this.memberCount >= 10;
@@ -504,57 +505,14 @@ export default {
       this.loading = true;
       const surname = this.$route.params.id;
 
-      // 1. If share token is in query params, redeem access to bypass PIN seamlessly!
-      const tokenInQuery = this.$route.query.token || this.$route.query.share || this.$route.query.share_token || this.$route.query.unique_id;
-      if (tokenInQuery && !this.useDemo) {
-        try {
-          const accessRes = await Axios.get(ProdData.getHostURL() + `/share/access/${tokenInQuery}`);
-          if (accessRes.data && accessRes.data.success) {
-            this.shareToken = tokenInQuery;
-            const treeSurname = accessRes.data.surname || surname;
-            if (accessRes.data.view_pin) {
-              try {
-                localStorage.setItem(`bl_view_pin_${treeSurname}`, accessRes.data.view_pin);
-                await Axios.post(ProdData.getHostURL() + "/sessions/", {
-                  surname: treeSurname,
-                  pin: accessRes.data.view_pin
-                });
-              } catch (sessionErr) {
-                console.warn("Session creation error in Quiz:", sessionErr);
-              }
-            }
-            Store.commit('setSession', {
-              status: true,
-              surname: treeSurname,
-              view_only: true
-            });
-            try {
-              const cached = JSON.parse(localStorage.getItem('bl_pin_cache') || '[]');
-              if (!cached.includes(treeSurname)) {
-                cached.push(treeSurname);
-                localStorage.setItem('bl_pin_cache', JSON.stringify(cached));
-              }
-            } catch { /* ignore */ }
-          }
-        } catch (tokenErr) {
-          console.warn('Share access validation warning:', tokenErr);
+      // Hydrate quiz options from route query params
+      if (this.$route.query) {
+        if (['easy', 'medium', 'hard'].includes(this.$route.query.mode)) {
+          this.selectedDifficulty = this.$route.query.mode;
         }
-      } else if (surname && !this.useDemo) {
-        const storedPin = localStorage.getItem(`bl_view_pin_${surname}`);
-        if (storedPin && !Store.state.is_session) {
-          try {
-            await Axios.post(ProdData.getHostURL() + "/sessions/", {
-              surname: surname,
-              pin: storedPin
-            });
-            Store.commit('setSession', {
-              status: true,
-              surname: surname,
-              view_only: true
-            });
-          } catch (sessionErr) {
-            console.warn("Session restore error in Quiz:", sessionErr);
-          }
+        const qCount = Number(this.$route.query.count);
+        if ([5, 10, 15, 20].includes(qCount)) {
+          this.selectedCount = qCount;
         }
       }
 
@@ -917,22 +875,19 @@ export default {
 
     async ensureShareToken() {
       if (this.useDemo) return null;
-      if (this.shareToken) return this.shareToken;
-
       const surname = this.$route.params.id;
       if (!surname) return null;
 
       try {
-        const res = await Axios.get(ProdData.getHostURL() + `/share/${surname}/token`);
-        if (res.data && res.data.share_token) {
-          this.shareToken = res.data.share_token;
-          if (res.data.view_pin) {
-            localStorage.setItem(`bl_view_pin_${surname}`, res.data.view_pin);
-          }
-          return this.shareToken;
-        }
+        const link = await createShareLink(surname, {
+          type: 'quiz',
+          params: { mode: this.selectedDifficulty, count: this.selectedCount },
+          label: `${this.activeTreeTitle} Quiz`
+        });
+        this.shareToken = link.token;
+        return this.shareToken;
       } catch (err) {
-        console.warn('Could not auto-generate share token:', err);
+        console.warn('Could not create quiz share link:', err);
       }
       return null;
     },

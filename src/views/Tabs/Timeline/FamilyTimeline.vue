@@ -24,6 +24,15 @@
           <i class="icofont-download mr-1"></i> Export Timeline
         </button>
 
+        <ShareButton
+          class="ml-2"
+          type="family_timeline"
+          :params="{ category: shareCategory, order: sortOrder }"
+          label="Family Timeline"
+          message="View our family timeline (view only, no PIN needed):"
+          compact
+        />
+
         <!-- Mobile Filter Toggle -->
         <button
           class="btn-filter-toggle d-lg-none ml-2"
@@ -286,11 +295,13 @@
 import ProdData from "@/data.js";
 import axios from "axios";
 import Store from "@/store/index";
+import ShareButton from "@/components/ShareButton";
 import MemberData from "@/components/MemberData/MemberData.vue";
 
 export default {
   name: "FamilyTimeline",
   components: {
+    ShareButton,
     MemberData
   },
   data() {
@@ -310,6 +321,14 @@ export default {
     };
   },
   computed: {
+    shareCategory() {
+      const f = this.filters;
+      if (f.births && f.deaths && f.milestones) return "all";
+      if (f.births && !f.deaths && !f.milestones) return "births";
+      if (f.deaths && !f.births && !f.milestones) return "deaths";
+      if (f.milestones && !f.births && !f.deaths) return "milestones";
+      return "all";
+    },
     isDark() {
       return (Store.state.theme || "dark") === "dark";
     },
@@ -496,6 +515,17 @@ export default {
   },
   mounted() {
     this.store = Store;
+    const q = this.$route.query || {};
+    if (q.order === "asc" || q.order === "desc") {
+      this.sortOrder = q.order;
+    }
+    if (q.category === "births") {
+      this.filters = { milestones: false, births: true, deaths: false };
+    } else if (q.category === "deaths") {
+      this.filters = { milestones: false, births: false, deaths: true };
+    } else if (q.category === "milestones") {
+      this.filters = { milestones: true, births: false, deaths: false };
+    }
     this.fetchTimelineData();
   }
 };

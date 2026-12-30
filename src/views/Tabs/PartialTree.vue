@@ -1,7 +1,18 @@
 <template>
   <div class="partial-page">
     <div class="card-panel mt-3 p-4">
-      <h3 class="page-title mb-3 text-center">Small Tree</h3>
+      <div class="header-row mb-3">
+        <h3 class="page-title m-0">Small Tree</h3>
+        <ShareButton
+          v-if="p1 && selected"
+          type="small_tree"
+          :params="{ memberId: p1.value }"
+          :label="`Small Tree: ${p1.label}`"
+          :message="`View ${p1.label}'s branch of the family tree:`"
+          compact
+        />
+      </div>
+
       <div class="row align-items-center justify-content-center">
         <div class="col-12 col-md-4 mb-3 mb-md-0">
           <vSelect
@@ -38,6 +49,7 @@ import "vue-select/dist/vue-select.css";
 import Store from "@/store/index";
 import Algos from "@/algos/analytics/relation-finder";
 import TreeChart from "@/components/TreeChart";
+import ShareButton from "@/components/ShareButton";
 
 export default {
   data() {
@@ -45,11 +57,21 @@ export default {
       p1: null,
       tree: {},
       selected: false,
+      hydratedFromQuery: false,
     };
   },
   components: {
     TreeChart,
     vSelect,
+    ShareButton,
+  },
+  watch: {
+    names: {
+      immediate: true,
+      handler() {
+        this.hydrateFromQuery();
+      },
+    },
   },
   computed: {
     names: {
@@ -64,6 +86,17 @@ export default {
     },
   },
   methods: {
+    hydrateFromQuery() {
+      if (this.hydratedFromQuery) return;
+      const memberId = this.$route.query && this.$route.query.member;
+      if (!memberId || !this.names || this.names.length === 0) return;
+
+      const found = this.names.find((m) => String(m.value) === String(memberId));
+      if (!found) return;
+      this.p1 = found;
+      this.hydratedFromQuery = true;
+      this.submit();
+    },
     submit() {
       this.selected = true;
       this.tree = Algos.getSubTree(Store.getters.getTreeData, this.p1.value);
@@ -83,6 +116,13 @@ export default {
   border: 1px solid var(--border);
   border-radius: 12px;
   color: var(--text);
+}
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 .page-title {
   font-size: 22px;

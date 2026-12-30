@@ -135,6 +135,18 @@
 
             <!-- Quick Action Shortcuts Bar -->
             <div class="quick-shortcuts-bar mt-3">
+              <!-- Share Member Shortcut -->
+              <div class="quick-action-item" v-if="id">
+                <ShareButton
+                  type="member"
+                  :params="{ memberId: id }"
+                  :label="(data.short_name || data.name || 'Member') + ' Profile'"
+                  :message="'View ' + (data.short_name || data.name || 'this member') + ' in our family tree (view only, no PIN needed):'"
+                  compact
+                  buttonText="Share"
+                />
+              </div>
+
               <!-- Personal Timeline Shortcut -->
               <router-link
                 :to="{ name: 'PersonTimeline', params: { member: id } }"
@@ -270,6 +282,7 @@ import DualPage from "../../modals/DualPage";
 import Actions from "./Actions";
 import Algos from "@/algos/analytics/relation-finder";
 import Store from "@/store/index";
+import ShareButton from "@/components/ShareButton";
 
 Vue.use(VModal, {
   dynamic: true,
@@ -289,6 +302,7 @@ export default {
     }
   },
   components: {
+    ShareButton,
     Drawer,
     "my-upload": myUpload,
     MoreInfo,

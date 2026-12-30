@@ -1,7 +1,18 @@
 <template>
   <div class="finder-page">
     <div class="card-panel mt-3 p-4">
-      <h3 class="page-title mb-3 text-center">Find Relation</h3>
+      <div class="header-row mb-3">
+        <h3 class="page-title m-0">Find Relation</h3>
+        <ShareButton
+          v-if="p1 && p2 && same === false"
+          type="relation"
+          :params="{ p1: p1.value, p2: p2.value, lang }"
+          :label="`Relation: ${p1.label} & ${p2.label}`"
+          :message="`See how ${p2.label} is related to ${p1.label}${relationName ? ' (' + relationName + ')' : ''}:`"
+          compact
+        />
+      </div>
+
       <div class="row align-items-center justify-content-center">
         <div class="col-md-auto text-md-right mb-2 mb-md-0" v-if="!$device.mobile">
           <span class="field-label">Person 1:</span>
@@ -103,6 +114,7 @@ import "vue-select/dist/vue-select.css";
 import Store from "@/store/index";
 import Algos from "@/algos/analytics/relation-finder";
 import TreeChart from "@/components/TreeChart";
+import ShareButton from "@/components/ShareButton";
 import axios from "axios";
 import ProData from "@/data";
 
@@ -120,11 +132,20 @@ export default {
       lang_selection: false,
       lang: "western",
       opts: false,
+      hydratedFromQuery: false,
     };
   },
   watch: {
     lang() {
-      this.rName();
+      if (this.tree && this.tree.response) {
+        this.rName();
+      }
+    },
+    names: {
+      immediate: true,
+      handler() {
+        this.hydrateFromQuery();
+      },
     },
   },
   computed: {
@@ -144,6 +165,24 @@ export default {
     },
   },
   methods: {
+    hydrateFromQuery() {
+      if (this.hydratedFromQuery) return;
+      const { p1, p2, lang } = this.$route.query || {};
+      if (!p1 || !p2) return;
+      if (!this.names || this.names.length === 0) return;
+
+      const m1 = this.names.find((m) => String(m.value) === String(p1));
+      const m2 = this.names.find((m) => String(m.value) === String(p2));
+      if (!m1 || !m2) return;
+
+      if (lang && ["western", "telugu", "hindi", "tamil", "kannada"].includes(lang)) {
+        this.lang = lang;
+      }
+      this.p1 = m1;
+      this.p2 = m2;
+      this.hydratedFromQuery = true;
+      this.submit();
+    },
     submit() {
       if (this.p.p1 != this.p1 || this.p.p2 != this.p2) {
         if (!(this.p1 && this.p2)) {
@@ -192,6 +231,7 @@ export default {
   components: {
     vSelect,
     TreeChart,
+    ShareButton,
   },
 };
 </script>
@@ -207,6 +247,13 @@ export default {
   border: 1px solid var(--border);
   border-radius: 12px;
   color: var(--text);
+}
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 .page-title {
   font-size: 22px;

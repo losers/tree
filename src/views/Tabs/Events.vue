@@ -8,7 +8,8 @@
       </div>
 
       <!-- Simple Dropdown on the Top Right -->
-      <div class="dropdown-area">
+      <div class="dropdown-area" style="display: flex; align-items: center; gap: 8px;">
+        <ShareButton type="events" :params="{ filter: selectedFilter }" label="Family Events" message="View upcoming family events (view only, no PIN needed):" compact />
         <select v-model="selectedFilter" class="filter-select">
           <option value="today">Today</option>
           <option value="current">Current Month ({{ currentMonth.name }})</option>
@@ -205,7 +206,11 @@ import { getNormalDisplayDate, getAPIFormat } from "@/util/helper";
 import Store from "@/store/index";
 import MemberData from "@/components/MemberData/MemberData.vue";
 
+import ShareButton from "@/components/ShareButton";
+
 export default {
+  components: {
+    ShareButton, ShareButton },
   name: "Events",
   components: {
     MemberData
@@ -452,6 +457,10 @@ export default {
     }
   },
   mounted() {
+    const qFilter = this.$route.query && this.$route.query.filter;
+    if (qFilter && ["today", "current", "past", "future", "all"].includes(qFilter)) {
+      this.selectedFilter = qFilter;
+    }
     this.store = Store;
     const surname = this.$route.params.id || "";
     const eventsUrl = `${ProdData.getHostURL()}/events/?date=${this.date.api}&surname=${surname}&range=3months`;

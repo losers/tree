@@ -4,8 +4,8 @@
       <!-- Loading State -->
       <div class="state-container" v-if="loading">
         <div class="spinner-border spinner-border-lg"></div>
-        <h3 class="mt-4 mb-2 card-title">Opening family tree...</h3>
-        <p class="subtitle">Checking your share link.</p>
+        <h3 class="mt-4 mb-2 card-title">Opening shared view...</h3>
+        <p class="subtitle">Checking your view-only link.</p>
       </div>
 
       <!-- Error State -->
@@ -15,15 +15,12 @@
         </div>
         <h3 class="mt-3 mb-2 card-title" style="color: var(--danger);">Link not working</h3>
         <p class="subtitle mb-4">
-          {{ errorMessage || "This share link has expired or was turned off." }}
+          {{ errorMessage || "This share link is invalid, expired, or was turned off." }}
         </p>
 
         <div class="action-buttons">
           <button class="btn-outline-flat" @click="goToHome">
             All Families
-          </button>
-          <button class="btn-primary-flat" v-if="targetSurname" @click="goToTree">
-            Enter PIN
           </button>
         </div>
       </div>
@@ -35,7 +32,7 @@
         </div>
         <h3 class="mt-3 mb-2 card-title">Ready</h3>
         <p class="subtitle">
-          Opening <strong>{{ familyTitle || targetSurname }}</strong> (view only)...
+          Opening <strong>{{ label || familyTitle || targetSurname }}</strong> (view only)...
         </p>
       </div>
     </div>
@@ -43,8 +40,7 @@
 </template>
 
 <script>
-import Axios from "axios";
-import ProdData from "@/data.js";
+import { redeemShareToken } from "@/util/share";
 import Store from "@/store/index";
 
 export default {
@@ -55,25 +51,16 @@ export default {
       error: false,
       errorMessage: "",
       targetSurname: "",
-      familyTitle: ""
+      familyTitle: "",
+      label: "",
     };
   },
   methods: {
     goToHome() {
       this.$router.push({ name: "Home" });
     },
-    goToTree() {
-      if (this.targetSurname) {
-        this.$router.push({ name: "Tree", params: { id: this.targetSurname } });
-      } else {
-        this.goToHome();
-      }
-    },
-    async redeemShareLink() {
+    async redeem() {
       const token = this.$route.params.token;
-      if (this.$route.params.surname) {
-        this.targetSurname = this.$route.params.surname;
-      }
       if (!token) {
         this.loading = false;
         this.error = true;
@@ -82,66 +69,49 @@ export default {
       }
 
       try {
-        const url = `${ProdData.getHostURL()}/share/access/${token}`;
-        const res = await Axios.get(url);
+        const res = await redeemShareToken(token);
 
-        if (res.data && res.data.success && res.data.surname) {
-          this.targetSurname = res.data.surname;
-          this.familyTitle = res.data.title || res.data.surname;
+        if (res && res.success && res.surname && res.target && res.target.path) {
+          this.targetSurname = res.surname;
+          this.familyTitle = res.title || res.surname;
+          this.label = res.label || "";
 
-          if (res.data.view_pin) {
-            localStorage.setItem("bl_view_pin_" + res.data.surname, res.data.view_pin);
-            try {
-              await Axios.post(ProdData.getHostURL() + "/sessions/", {
-                surname: res.data.surname,
-                pin: res.data.view_pin
-              });
-            } catch (sessErr) {
-              console.warn("Session authentication error with view_pin:", sessErr);
-            }
-          }
+          Store.commit("setSession", {
+            status: true,
+            surname: res.surname,
+            view_only: true,
+          });
 
+          // Cache surname so home directory knows this user has a valid session
           try {
             const cached = JSON.parse(localStorage.getItem("bl_pin_cache") || "[]");
-            if (!cached.includes(res.data.surname)) {
-              cached.push(res.data.surname);
+            if (!cached.includes(res.surname)) {
+              cached.push(res.surname);
               localStorage.setItem("bl_pin_cache", JSON.stringify(cached));
             }
           } catch { /* ignore */ }
 
-          Store.commit("setSession", {
-            status: true,
-            surname: res.data.surname,
-            view_only: true
-          });
-
-          setTimeout(() => {
-            this.$router.replace({
-              name: (this.$route.query && (this.$route.query.play === "true" || this.$route.query.play === "1" || this.$route.query.challenge === "true")) ? "Quiz" : "Tree",
-              query: this.$route.query,
-              params: { id: res.data.surname }
-            });
-          }, 400);
+          // Redirect immediately to the exact shared page/feature
+          this.$router.replace(res.target.path).catch(() => {});
         } else {
           this.error = true;
-          this.errorMessage = (res.data && res.data.message) || "Could not check this link.";
+          this.errorMessage = (res && res.message) || "Could not open this share link.";
         }
       } catch (err) {
-        console.error("Error accessing share link:", err);
         this.error = true;
         if (err.response && err.response.data && err.response.data.message) {
           this.errorMessage = err.response.data.message;
         } else {
-          this.errorMessage = "This share link has expired or was turned off.";
+          this.errorMessage = "This share link is invalid, expired, or was turned off.";
         }
       } finally {
         this.loading = false;
       }
-    }
+    },
   },
   mounted() {
-    this.redeemShareLink();
-  }
+    this.redeem();
+  },
 };
 </script>
 
@@ -152,7 +122,7 @@ export default {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: var(--bg);
+  background: var(--bg-gradient, var(--bg));
   color: var(--text);
 }
 
@@ -205,18 +175,6 @@ export default {
   display: flex;
   justify-content: center;
   gap: 10px;
-  flex-wrap: wrap;
-}
-
-.btn-primary-flat {
-  background: var(--primary);
-  color: #ffffff;
-  border: 1px solid var(--primary);
-  padding: 8px 18px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
 }
 
 .btn-outline-flat {

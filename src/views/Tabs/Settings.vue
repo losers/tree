@@ -370,6 +370,7 @@
 import Axios from "axios";
 import ProdData from "@/data.js";
 import Store from "@/store/index";
+import { SHARE_TARGETS, SHARE_TARGET_LABELS, createShareLink, listShareLinks, revokeShareLink, copyText } from "@/util/share";
 
 export default {
   data() {
@@ -389,15 +390,16 @@ export default {
       },
       deletingFamily: false,
       deleteSurname: "",
+      shareTargets: SHARE_TARGETS,
       share: {
-        token: null,
-        createdAt: null,
+        links: [],
+        newType: "tree",
+        newExpiry: null,
         loading: false,
         isGenerating: false,
-        isDeleting: false,
-        copied: false,
+        deletingId: null,
+        copiedId: null,
         error: null,
-        showConfirmDelete: false,
       },
     };
   },
@@ -423,86 +425,56 @@ export default {
     this.fetchShareInfo();
   },
   methods: {
-    fetchShareInfo() {
-      this.share.loading = true;
-      Axios.get(ProdData.getHostURL() + "/share/" + this.$route.params.id + "/info")
-        .then((res) => {
-          if (res.data) {
-            this.share.token = res.data.share_token || null;
-            this.share.createdAt = res.data.share_created_at || null;
-          }
-        })
-        .catch((err) => {
-          console.log("Could not load share info:", err);
-        })
-        .finally(() => {
-          this.share.loading = false;
-        });
+    targetLabel(type) {
+      return SHARE_TARGET_LABELS[type] || "Shared View";
     },
-    generateShareLink() {
+    async fetchShareInfo() {
+      this.share.loading = true;
+      this.share.error = null;
+      try {
+        this.share.links = await listShareLinks(this.$route.params.id);
+      } catch (err) {
+        this.share.links = [];
+      } finally {
+        this.share.loading = false;
+      }
+    },
+    async createNewShareLink() {
       this.share.isGenerating = true;
       this.share.error = null;
-      Axios.post(ProdData.getHostURL() + "/share/" + this.$route.params.id + "/generate")
-        .then((res) => {
-          if (res.data && res.data.success) {
-            this.share.token = res.data.share_token;
-            this.share.createdAt = res.data.share_created_at;
-            this.share.showConfirmDelete = false;
-          }
-        })
-        .catch((err) => {
-          this.share.error =
-            (err.response && err.response.data && err.response.data.message) ||
-            "Failed to generate share link";
-        })
-        .finally(() => {
-          this.share.isGenerating = false;
+      try {
+        const label = `${this.data.title || this.$route.params.id} — ${this.targetLabel(this.share.newType)}`;
+        const link = await createShareLink(this.$route.params.id, {
+          type: this.share.newType,
+          label,
+          expiresInDays: this.share.newExpiry,
         });
-    },
-    deleteShareLink() {
-      this.share.isDeleting = true;
-      this.share.error = null;
-      Axios.delete(ProdData.getHostURL() + "/share/" + this.$route.params.id)
-        .then((res) => {
-          if (res.data && res.data.success) {
-            this.share.token = null;
-            this.share.createdAt = null;
-            this.share.showConfirmDelete = false;
-          }
-        })
-        .catch((err) => {
-          this.share.error =
-            (err.response && err.response.data && err.response.data.message) ||
-            "Failed to turn off share link";
-        })
-        .finally(() => {
-          this.share.isDeleting = false;
-        });
-    },
-    copyShareLink() {
-      if (!this.shareUrl) return;
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(this.shareUrl).then(() => {
-          this.share.copied = true;
-          setTimeout(() => (this.share.copied = false), 2500);
-        });
-      } else {
-        const textArea = document.createElement("textarea");
-        textArea.value = this.shareUrl;
-        textArea.style.position = "fixed";
-        textArea.style.opacity = "0";
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
-        try {
-          document.execCommand("copy");
-          this.share.copied = true;
-          setTimeout(() => (this.share.copied = false), 2500);
-        } catch (e) {
-          console.error(e);
-        }
-        document.body.removeChild(textArea);
+        this.share.links.unshift(link);
+        await copyText(link.url);
+        this.share.copiedId = link.id;
+        setTimeout(() => { if (this.share.copiedId === link.id) this.share.copiedId = null; }, 2000);
+      } catch (err) {
+        this.share.error = (err.response && err.response.data && err.response.data.message) || "Could not create share link";
+      } finally {
+        this.share.isGenerating = false;
       }
+    },
+    async revokeLinkItem(link) {
+      this.share.deletingId = link.id;
+      this.share.error = null;
+      try {
+        await revokeShareLink(this.$route.params.id, link.id);
+        this.share.links = this.share.links.filter((l) => l.id !== link.id);
+      } catch (err) {
+        this.share.error = (err.response && err.response.data && err.response.data.message) || "Could not turn off link";
+      } finally {
+        this.share.deletingId = null;
+      }
+    },
+    async copyLinkItem(link) {
+      await copyText(link.url);
+      this.share.copiedId = link.id;
+      setTimeout(() => { if (this.share.copiedId === link.id) this.share.copiedId = null; }, 2000);
     },
     formatShareDate(val) {
       if (!val) return "";
@@ -728,5 +700,91 @@ export default {
 .btn-generate-simple:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+.share-create-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.share-type-select {
+  flex: 1 1 180px;
+}
+.share-expiry-select {
+  flex: 0 1 140px;
+}
+.share-links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.share-link-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  flex-wrap: wrap;
+}
+.share-link-meta {
+  min-width: 0;
+  flex: 1;
+}
+.share-link-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.share-link-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+.share-link-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+.share-link-sub {
+  display: flex;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-subtle);
+  margin-top: 2px;
+}
+.share-link-actions {
+  display: flex;
+  gap: 6px;
+}
+.share-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.share-mini-btn.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+.share-mini-btn.danger {
+  color: var(--danger);
+  border-color: var(--danger-border);
+  background: var(--danger-soft);
 }
 </style>

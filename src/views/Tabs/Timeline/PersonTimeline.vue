@@ -56,6 +56,7 @@
                     <i class="icofont-sand-clock mr-1"></i>
                     {{ dataTimeline.length }} {{ dataTimeline.length === 1 ? 'Event' : 'Events' }}
                   </span>
+                  <ShareButton v-if="$route.params.member" type="person_timeline" :params="{ memberId: $route.params.member }" :label="(user.name || 'Person') + '\'s Timeline'" :message="'View ' + (user.name || 'this person') + '\'s life timeline (view only, no PIN needed):'" compact />
                 </div>
                 <p class="ptimeline-hero-fullname" v-if="user.fullname && user.fullname !== user.name">
                   {{ user.fullname }}
@@ -153,6 +154,7 @@
 import Timeline from "@/components/Timeline/Timeline";
 import Axios from "axios";
 import Store from "@/store/index";
+import ShareButton from "@/components/ShareButton";
 import DualPage from "@/modals/DualPage";
 import ProData from "@/data.js";
 import TimelineForm from "@/components/TimelineForm";
@@ -160,6 +162,7 @@ import TimelineForm from "@/components/TimelineForm";
 export default {
   name: "PersonTimeline",
   components: {
+    ShareButton,
     Timeline,
     DualPage,
     TimelineForm,

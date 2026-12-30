@@ -27,12 +27,7 @@ const myrouter = new VueRouter({
             component: () => import("./views/Error.vue")
         },
         {
-            path: "/share/:surname/:token",
-            name: "ShareAccessFamily",
-            component: () => import("./views/ShareAccess.vue")
-        },
-        {
-            path: "/share/:token",
+            path: "/s/:token",
             name: "ShareAccess",
             component: () => import("./views/ShareAccess.vue")
         },
@@ -101,11 +96,6 @@ const myrouter = new VueRouter({
                     name: "Quiz",
                     component: () => import('./views/Tabs/Quiz.vue'),
                 },
-                // {
-                //     path: "donations",
-                //     name: "Donations",
-                //     component: () => import('./views/Tabs/Donations.vue'),
-                // },
                 {
                     path: 'settings',
                     name: "Settings",
@@ -137,22 +127,7 @@ const myrouter = new VueRouter({
                 }
             ]
         },
-
     ]
 });
-
-// myrouter.beforeEach(function (to, from, next) {
-//     if (to.name == 'MemberData') {
-//         if ($device.mobile) {
-
-//             console.log("mobile");
-//             next({ name: "MobileMemberData" })
-//         }
-//         // next({ name: 'Tree' }); 
-//     }
-//     else {
-//         next();
-//     }
-// })
 
 export default myrouter;

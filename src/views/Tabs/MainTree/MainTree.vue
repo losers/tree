@@ -167,6 +167,16 @@
               >
                 <i class="icofont-paint"></i>
               </button>
+
+              <!-- Share Family Tree Button -->
+              <ShareButton
+                class="share-tree-btn-wrap"
+                type="tree"
+                :label="((metadata[0] && metadata[0].title) || surname) + ' Family Tree'"
+                :message="'View our family tree on Bloodline (view only, no PIN needed):'"
+                iconOnly
+                buttonTitle="Share family tree"
+              />
             </div>
 
             <!-- View Controls -->
@@ -274,6 +284,7 @@
 <script>
 import TreeChart from "@/components/TreeChart";
 import TreeCustomizer from "@/components/TreeCustomizer";
+import ShareButton from "@/components/ShareButton";
 import { generateTreeCssVars } from "@/util/treeThemes";
 import axios from "axios";
 import Error from "@/views/Error";
@@ -292,6 +303,7 @@ export default {
   components: {
     TreeChart,
     TreeCustomizer,
+    ShareButton,
     Error,
     DualPage,
     touchRipple,
@@ -1148,6 +1160,12 @@ a:hover {
 .customize-tree-btn {
   right: 16px;
   top: 132px;
+}
+.share-tree-btn-wrap {
+  position: fixed;
+  right: 16px;
+  top: 184px;
+  z-index: 11;
 }
 .bottombtn {
   bottom: 56px;
