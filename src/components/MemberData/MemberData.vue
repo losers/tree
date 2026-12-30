@@ -85,7 +85,7 @@
             </button>
 
             <!-- Names -->
-            <div class="profile-names mt-3">
+            <div class="profile-names">
               <div class="short-name-row">
                 <h2 class="profile-short-name">{{ data.short_name }}</h2>
                 <button
@@ -117,16 +117,6 @@
                 </span>
 
                 <div v-else-if="relationName" class="viewer-relation-row">
-                  <button
-                    type="button"
-                    class="viewer-relation-link"
-                    @click="openInRelationFinder"
-                    :title="'Open in Find Relation (' + viewerMember.label + ' ? ' + (data.short_name || data.name) + ')'"
-                  >
-                    <span class="viewer-relation-text">Your <strong>{{ relationName }}</strong></span>
-                    <i class="icofont-arrow-right viewer-relation-arrow"></i>
-                  </button>
-
                   <div class="rel-lang-anchor">
                     <button
                       type="button"
@@ -152,22 +142,25 @@
                       </button>
                     </div>
                   </div>
+
+                  <button
+                    type="button"
+                    class="viewer-relation-link"
+                    @click="openInRelationFinder"
+                    :title="'Open in Find Relation (' + viewerMember.label + ' ? ' + (data.short_name || data.name) + ')'"
+                  >
+                    <span class="viewer-relation-text">Your <strong>{{ relationName }}</strong></span>
+                    <i class="icofont-arrow-right viewer-relation-arrow"></i>
+                  </button>
                 </div>
               </div>
             </div>
 
             <!-- Badges Row -->
-            <div class="profile-badges-row mt-2">
-              <!-- Gender Badge -->
-              <span
-                v-if="data.gender"
-                class="badge-pill"
-                :class="data.gender == '1' ? 'badge-male' : 'badge-female'"
-              >
-                <i :class="data.gender == '1' ? 'icofont-male' : 'icofont-female'"></i>
-                <span>{{ data.gender == "1" ? "Male" : "Female" }}</span>
-              </span>
-
+            <div
+              v-if="data.xtra_parent_name || data.died_on || data.is_mate"
+              class="profile-badges-row"
+            >
               <!-- Parent / Relation Badge -->
               <span v-if="data.xtra_parent_name" class="badge-pill badge-relation">
                 <i class="icofont-users-alt-4"></i>
@@ -188,7 +181,7 @@
             </div>
 
             <!-- Quick Action Shortcuts Bar -->
-            <div class="quick-shortcuts-bar mt-3">
+            <div class="quick-shortcuts-bar">
               <!-- Share Member Shortcut -->
               <ShareButton
                 v-if="id"
@@ -924,7 +917,8 @@ export default {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 28px 20px 20px 20px;
+  gap: 14px;
+  padding: 28px 20px 24px 20px;
   background: var(--surface-2);
   border-bottom: 1px solid var(--surface-2);
 }
@@ -1055,7 +1049,7 @@ export default {
 }
 
 .viewer-relation-wrap {
-  margin-top: 8px;
+  margin-top: 10px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1097,31 +1091,36 @@ export default {
 .viewer-relation-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--primary-border);
-  background: var(--primary-soft);
-  color: var(--text);
-  font-size: 13px;
+  gap: 5px;
+  padding: 2px 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13.5px;
   font-weight: 500;
   cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: color 0.18s ease;
 }
 .viewer-relation-link strong {
   color: var(--primary);
   font-weight: 700;
+  transition: color 0.18s ease;
 }
 .viewer-relation-link:hover {
-  border-color: var(--primary);
+  color: var(--text);
+}
+.viewer-relation-link:hover .viewer-relation-text strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .viewer-relation-arrow {
   font-size: 14px;
   color: var(--primary);
-  transition: transform 0.15s ease;
+  display: inline-block;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .viewer-relation-link:hover .viewer-relation-arrow {
-  transform: translateX(2px);
+  transform: translateX(5px);
 }
 
 .rel-lang-anchor {
@@ -1130,29 +1129,29 @@ export default {
 }
 
 .rel-lang-btn {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   padding: 0;
   border-radius: 50%;
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--text-muted);
-  font-size: 13px;
+  border: none;
+  background: transparent;
+  color: var(--text-subtle);
+  font-size: 14px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 .rel-lang-btn:hover {
-  border-color: var(--primary);
   color: var(--primary);
+  background: var(--primary-soft);
 }
 
 .rel-lang-menu {
   position: absolute;
   top: calc(100% + 6px);
-  right: 0;
+  left: 0;
   min-width: 120px;
   padding: 4px;
   border-radius: 10px;
@@ -1243,7 +1242,7 @@ export default {
   display: flex;
   justify-content: center;
   gap: 16px;
-  padding-top: 14px;
+  padding-top: 0;
   border-top: 1px solid var(--surface-2);
   width: 100%;
 }

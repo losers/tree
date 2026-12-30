@@ -1,5 +1,23 @@
 <template>
   <div class="more-info-wrapper">
+    <!-- Basic Info (Gender) -->
+    <div class="info-section mb-3" v-if="data.gender !== undefined && data.gender !== null && data.gender !== ''">
+      <div class="section-label">
+        <i class="icofont-ui-user mr-1"></i> Basic Info
+      </div>
+      <div class="dates-grid">
+        <div class="date-tile gender-tile">
+          <div class="tile-icon">
+            <i :class="data.gender == '1' ? 'icofont-male' : 'icofont-female'"></i>
+          </div>
+          <div class="tile-content">
+            <div class="tile-label">Gender</div>
+            <div class="tile-value">{{ data.gender == '1' ? 'Male' : 'Female' }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Life Dates & Milestones Grid -->
     <div class="info-section mb-3" v-if="data.dob || data.died_on">
       <div class="section-label">
@@ -166,6 +184,11 @@ export default {
 .death-tile .tile-icon {
   background: rgba(164, 176, 190, 0.15);
   color: #ced6e0;
+}
+
+.gender-tile .tile-icon {
+  background: var(--primary-soft);
+  color: var(--primary);
 }
 
 .tile-content {
