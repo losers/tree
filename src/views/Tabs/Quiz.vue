@@ -860,7 +860,7 @@ export default {
 
       try {
         const isDarkMode = this.isDark;
-        const bg = isDarkMode ? '#0f172a' : '#ffffff';
+        const bg = isDarkMode ? '#080808' : '#ffffff';
 
         const dataUrl = await htmlToImage.toPng(reportElement, {
           quality: 0.98,
@@ -877,7 +877,7 @@ export default {
         let position = 0;
 
         if (isDarkMode) {
-          pdf.setFillColor(15, 23, 42); // #0f172a
+          pdf.setFillColor(8, 8, 8); // #080808
           pdf.rect(0, 0, pdfWidth, pageHeight, 'F');
         }
 
@@ -888,7 +888,7 @@ export default {
           position = heightLeft - pdfHeight;
           pdf.addPage();
           if (isDarkMode) {
-            pdf.setFillColor(15, 23, 42); // #0f172a
+            pdf.setFillColor(8, 8, 8); // #080808
             pdf.rect(0, 0, pdfWidth, pageHeight, 'F');
           }
           pdf.addImage(dataUrl, 'PNG', 0, position, pdfWidth, pdfHeight);
@@ -1175,7 +1175,7 @@ export default {
   background: #e2e8f0;
 }
 .theme-dark .custom-progress {
-  background: #334155;
+  background: var(--surface-2);
 }
 .custom-progress .progress-bar {
   background: var(--primary);

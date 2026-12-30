@@ -264,7 +264,7 @@ export default {
 .customizer-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(15, 23, 42, 0.4);
+  background: rgba(0, 0, 0, 0.65);
 }
 
 .customizer-card {

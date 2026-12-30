@@ -44,21 +44,22 @@ export default {
 
 [data-theme="dark"],
 body.theme-dark {
-  --bg: #0f172a;
-  --surface: #1e293b;
-  --surface-2: #273549;
-  --border: #334155;
-  --border-strong: #475569;
-  --text: #f8fafc;
-  --text-muted: #cbd5e1;
-  --text-subtle: #94a3b8;
+  --bg: #080808;
+  --bg-gradient: linear-gradient(180deg, #111111 0%, #070707 55%, #000000 100%);
+  --surface: #141414;
+  --surface-2: #1f1f1f;
+  --border: #2a2a2a;
+  --border-strong: #3f3f3f;
+  --text: #f5f5f5;
+  --text-muted: #c4c4c4;
+  --text-subtle: #8c8c8c;
   --primary: #3b82f6;
   --primary-hover: #2563eb;
-  --primary-soft: #1e3a5f;
+  --primary-soft: #141c2b;
   --primary-border: #2563eb;
   --danger: #ef4444;
   --danger-hover: #dc2626;
-  --danger-soft: #3b1d1d;
+  --danger-soft: #261414;
   --danger-border: #7f1d1d;
 }
 
@@ -67,7 +68,9 @@ body.theme-dark {
 }
 
 html, body {
+  background: var(--bg-gradient, var(--bg)) !important;
   background-color: var(--bg) !important;
+  background-attachment: fixed !important;
   color: var(--text) !important;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
   -webkit-font-smoothing: antialiased;
@@ -272,7 +275,7 @@ html, body {
 
 /* Remove extra outer glossy wrapper on popups (vue-js-modal) */
 .v--modal-overlay {
-  background: rgba(15, 23, 42, 0.55) !important;
+  background: rgba(0, 0, 0, 0.72) !important;
 }
 .v--modal-overlay .v--modal-box,
 .v--modal,

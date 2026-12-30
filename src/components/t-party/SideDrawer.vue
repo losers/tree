@@ -111,7 +111,7 @@ export default {
 }
 .menu.fadeMe {
   opacity: 1;
-  background-color: rgba(15, 23, 42, 0.45);
+  background-color: rgba(0, 0, 0, 0.68);
 }
 
 .drawer {

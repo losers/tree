@@ -309,6 +309,7 @@ export default {
 
 <style scoped>
 .selections-wrapper {
+  background: var(--bg-gradient, var(--bg));
   background-color: var(--bg);
   color: var(--text);
   min-height: 100vh;
@@ -366,7 +367,7 @@ export default {
 .content-area {
   padding: 80px 24px 48px;
   min-height: 100vh;
-  background-color: var(--bg);
+  background: transparent;
   transition: margin-left 0.15s ease;
 }
 .content-area.is-mobile {

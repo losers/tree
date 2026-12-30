@@ -541,7 +541,7 @@ export default {
         return;
       }
       const capturePromise = htmlToImage.toPng(exportSurface, {
-        backgroundColor: (document.body.classList.contains("theme-dark") ? "#0f172a" : "#f8fafc"),
+        backgroundColor: (document.body.classList.contains("theme-dark") ? "#080808" : "#f8fafc"),
         pixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
         skipFonts: true,
         cacheBust: false,
@@ -874,7 +874,7 @@ export default {
   text-align: center;
   color: var(--text);
   margin-top: 0;
-  background: var(--bg);
+  background: transparent;
   min-height: 100vh;
   position: relative;
 }

@@ -281,7 +281,8 @@ export default {
 
 <style scoped>
 .bloodline-app {
-  background: var(--bg);
+  background: var(--bg-gradient, var(--bg));
+  background-color: var(--bg);
   min-height: 100vh;
   color: var(--text);
 }
@@ -371,6 +372,11 @@ export default {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   padding: 52px 24px 44px;
+}
+
+body.theme-dark .hero-section,
+[data-theme="dark"] .hero-section {
+  background: linear-gradient(180deg, #161616 0%, #0d0d0d 100%);
 }
 
 .hero-content {
@@ -492,7 +498,7 @@ export default {
 
 /* Families List */
 .families-section {
-  background: var(--bg);
+  background: transparent;
   min-height: 360px;
   padding: 0 0 48px;
 }
@@ -506,7 +512,7 @@ export default {
 /* CTA */
 .cta-section {
   padding: 36px 24px 56px;
-  background: var(--bg);
+  background: transparent;
   display: flex;
   justify-content: center;
 }
