@@ -72,7 +72,7 @@
         </div>
         <div class="action-details">
           <div class="action-title">Swap Siblings</div>
-          <div class="action-sub">Reorder sibling display sequence</div>
+          <div class="action-sub">Change order of brothers and sisters</div>
         </div>
         <i class="icofont-rounded-right action-arrow"></i>
       </div>
@@ -266,39 +266,39 @@ export default {
 }
 
 .icon-child {
-  background: rgba(46, 213, 115, 0.15);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
   color: var(--primary);
-  border: 1px solid rgba(46, 213, 115, 0.3);
 }
 
 .icon-spouse {
-  background: rgba(255, 75, 120, 0.15);
-  color: #ff4b78;
-  border: 1px solid rgba(255, 75, 120, 0.3);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
 }
 
 .icon-parent {
-  background: rgba(255, 171, 0, 0.15);
-  color: #ffab00;
-  border: 1px solid rgba(255, 171, 0, 0.3);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
 }
 
 .icon-subtree {
-  background: rgba(0, 194, 255, 0.15);
-  color: #00c2ff;
-  border: 1px solid rgba(0, 194, 255, 0.3);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
 }
 
 .icon-swap {
-  background: rgba(120, 119, 253, 0.15);
-  color: #7877fd;
-  border: 1px solid rgba(120, 119, 253, 0.3);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
 }
 
 .icon-delete {
-  background: rgba(255, 71, 87, 0.12);
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-border);
   color: var(--danger);
-  border: 1px solid rgba(255, 71, 87, 0.3);
 }
 
 .action-details {

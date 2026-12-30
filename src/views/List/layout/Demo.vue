@@ -2,11 +2,16 @@
   <div class="list-wrapper">
     <!-- Info Banner -->
     <div class="info-banner">
-      <h4 class="banner-title">Want to add an example tree?</h4>
-      <p class="banner-text">
-        Create a normal family tree, then email the family name to
-        <a href="mailto:hello@bloodline.app" class="banner-link">hello@bloodline.app</a>.
-      </p>
+      <div class="banner-icon">
+        <i class="icofont-light-bulb"></i>
+      </div>
+      <div>
+        <h4 class="banner-title">Want to add an example tree?</h4>
+        <p class="banner-text">
+          Create a normal family tree, then email the family name to
+          <a href="mailto:hello@bloodline.app" class="banner-link">hello@bloodline.app</a>.
+        </p>
+      </div>
     </div>
 
     <!-- Loader -->
@@ -22,22 +27,33 @@
         class="family-card"
         @click="goto(data.surname)"
       >
-        <div class="title-row">
-          <h3 class="family-title">{{ data.title }}</h3>
-          <span class="status-tag">Open</span>
+        <div class="card-top">
+          <div class="family-icon">
+            <i class="icofont-tree"></i>
+          </div>
+          <div class="family-info">
+            <h3 class="family-title">{{ data.title }}</h3>
+            <div v-if="data.contras" class="contributors-wrap">
+              <span class="contri-label">Added by:</span>
+              <span v-for="(contra, i) in data.contras" :key="i" class="contri-item">
+                <a :href="contra.link" @click.stop target="_blank">{{ contra.name }}</a><span v-if="i < data.contras.length - 1">, </span>
+              </span>
+            </div>
+          </div>
         </div>
 
-        <div v-if="data.contras" class="contributors-wrap">
-          <span class="contri-label">Added by:</span>
-          <span v-for="(contra, i) in data.contras" :key="i" class="contri-item">
-            <a :href="contra.link" @click.stop target="_blank">{{ contra.name }}</a><span v-if="i < data.contras.length - 1">, </span>
+        <div class="meta-row">
+          <span class="status-tag">
+            <i class="icofont-unlock"></i> Public example
           </span>
+          <i class="icofont-arrow-right card-arrow"></i>
         </div>
       </div>
     </div>
 
     <div v-else class="empty-msg">
-      No example families yet.
+      <i class="icofont-light-bulb empty-icon"></i>
+      <p class="mb-0">No example families yet.</p>
     </div>
 
     <!-- Load More -->
@@ -48,7 +64,7 @@
         class="btn-load-more"
         :disabled="loadingMore"
       >
-        <span v-if="!loadingMore">Load more</span>
+        <span v-if="!loadingMore">Load more <i class="icofont-simple-down ml-1"></i></span>
         <span v-else>Loading...</span>
       </button>
     </div>
@@ -111,15 +127,32 @@ export default {
 }
 
 .info-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   background: var(--primary-soft);
   border: 1px solid var(--primary-border);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 16px 20px;
   margin-bottom: 24px;
 }
 
+.banner-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
 .banner-title {
-  margin: 0 0 4px;
+  margin: 0 0 2px;
   font-size: 15px;
   font-weight: 600;
   color: var(--text);
@@ -144,15 +177,19 @@ export default {
 
 .family-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 16px;
 }
 
 .family-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 18px 20px;
+  border-radius: 12px;
+  padding: 16px 18px;
   cursor: pointer;
   transition: border-color 0.15s ease;
 }
@@ -161,29 +198,44 @@ export default {
   border-color: var(--primary);
 }
 
-.title-row {
+.family-card:hover .card-arrow {
+  color: var(--primary);
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.family-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.family-info {
+  flex: 1;
+  min-width: 0;
 }
 
 .family-title {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--text);
-  margin: 0;
-}
-
-.status-tag {
-  font-size: 12px;
-  color: var(--primary);
-  font-weight: 500;
+  margin: 0 0 4px;
 }
 
 .contributors-wrap {
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--text-subtle);
 }
 
@@ -200,11 +252,42 @@ export default {
   text-decoration: underline;
 }
 
+.meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.card-arrow {
+  font-size: 16px;
+  color: var(--text-subtle);
+  transition: color 0.15s ease;
+}
+
 .empty-msg {
   text-align: center;
-  padding: 40px 16px;
+  padding: 48px 16px;
   color: var(--text-subtle);
   font-size: 14px;
+}
+
+.empty-icon {
+  display: block;
+  font-size: 36px;
+  color: var(--primary);
+  margin-bottom: 10px;
 }
 
 .load-more-wrap {

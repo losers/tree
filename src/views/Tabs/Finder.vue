@@ -198,6 +198,8 @@ export default {
 
 <style scoped>
 .finder-page {
+  max-width: 1080px;
+  margin: 0 auto;
   padding: 0 16px;
 }
 .card-panel {

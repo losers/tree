@@ -267,7 +267,7 @@
       </div>
     </transition>
     <modal name="showInfo" :draggable="true" height="auto" :styles="modalStyles">
-      <div class="p-4" style="background: rgba(15, 17, 35, 0.95); color: white; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; height: 100%;">
+      <div class="p-4" style="background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 12px; height: 100%;">
         <h4 class="text-center mb-4" style="color: #4f8ef7;">Transaction Details</h4>
         <!-- Username -->
         <div class="m-3 p-3 glass-card-solid">

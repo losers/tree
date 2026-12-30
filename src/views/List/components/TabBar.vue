@@ -2,13 +2,16 @@
   <div class="tabbar-wrap">
     <nav class="tabs-bar">
       <router-link to="" class="tab-item" exact-active-class="tab-active">
-        All
+        <i class="icofont-users-alt-2"></i>
+        <span>All</span>
       </router-link>
       <router-link to="#demo" class="tab-item" :class="{ 'tab-active': $route.hash === '#demo' }">
-        Examples
+        <i class="icofont-light-bulb"></i>
+        <span>Examples</span>
       </router-link>
       <router-link to="#super" class="tab-item" :class="{ 'tab-active': $route.hash === '#super' }">
-        Featured
+        <i class="icofont-star"></i>
+        <span>Featured</span>
       </router-link>
     </nav>
   </div>
@@ -38,14 +41,21 @@ export default {
 }
 
 .tab-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   padding: 8px 18px;
-  border-radius: 6px;
+  border-radius: 7px;
   color: var(--text-muted);
   font-size: 14px;
   font-weight: 500;
   text-decoration: none;
   transition: background-color 0.15s ease, color 0.15s ease;
   user-select: none;
+}
+
+.tab-item i {
+  font-size: 15px;
 }
 
 .tab-item:hover {
@@ -58,5 +68,9 @@ export default {
   background: var(--primary);
   color: #ffffff !important;
   text-decoration: none !important;
+}
+
+.tab-active i {
+  color: #ffffff !important;
 }
 </style>

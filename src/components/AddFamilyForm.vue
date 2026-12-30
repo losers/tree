@@ -394,13 +394,10 @@ export default {
 <style>
 /* Global override for the modal container to match dark theme */
 .glass-modal {
-  background: rgba(10, 11, 24, 0.85) !important;
-  
-  
-  border: 1px solid var(--surface-2) !important;
-  border-radius: 24px !important;
-  
-  color: var(--text) !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
 }
 /* Specifically override swipeable-bottom-sheet internals for mobile if needed */
 .bottom-sheet__card {
@@ -420,6 +417,10 @@ export default {
   padding: 24px;
   font-family: 'Inter', sans-serif;
   color: var(--text);
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
 }
 
 .modal-header {

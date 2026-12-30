@@ -1,50 +1,62 @@
 <template>
-  <div style="height: 100%" class="selections-wrapper bloodline-app" :class="isDark ? 'theme-dark' : 'theme-light'">
-    <!-- Top Navigation Bar -->
-    <div class="navbar" :class="[{ 'navbar-hidden': isModalActive }]">
-      <!-- Back Btn for Subtree -->
-      <div
-        v-if="$device.mobile && $route.params.subtree_id && !title.isClkd"
-        class="back-btn"
-      >
-        <router-link :to="{ name: 'MainTree', params: { id: $route.params.id } }">
-          <i class="icofont-arrow-left"></i> Home
-        </router-link>
-      </div>
-
-      <!-- Drawer Icon for Mobile -->
-      <div class="drawer-icon" v-else-if="$device.mobile && !title.isClkd">
-        <side-drawer></side-drawer>
-      </div>
-
-      <!-- Main Title -->
-      <div v-if="!title.isClkd" class="title cursor" @click="titleClk" :title="isEditable ? 'Click to rename' : ''">
-        <div class="title-text">
-          {{ storeTitle }}
-        </div>
-      </div>
-
-      <!-- Title Update Input Box -->
-      <div v-else class="title-edit-wrap">
-        <i class="icofont-close-line cursor" @click="title.isClkd = false" style="color: var(--danger); justify-self: start; font-size: 20px;"></i>
-        <input
-          v-model="title.input"
-          class="titleInput"
-          style="width: 100%;"
-          autofocus
-          @keyup.enter="titleUpdate"
-        />
-        <i
-          class="icofont-check cursor"
-          v-if="!title.isUpdating"
-          @click="titleUpdate"
-          style="color: var(--primary); justify-self: end; font-size: 20px;"
-        ></i>
+  <div style="min-height: 100vh" class="selections-wrapper bloodline-app" :class="isDark ? 'theme-dark' : 'theme-light'">
+    <!-- Top Navigation Bar wrapper: synced with sidebar so title & page content share the exact same center -->
+    <div
+      class="navbar-outer"
+      :class="[
+        { 'navbar-hidden': isModalActive },
+        !$device.mobile ? (isCollapsed ? 'has-sidebar-collapsed' : 'has-sidebar') : 'is-mobile'
+      ]"
+    >
+      <div class="navbar">
+        <!-- Back Btn for Subtree -->
         <div
-          v-else
-          class="spinner-border spinner-border-sm"
-          style="justify-self: end;"
-        ></div>
+          v-if="$device.mobile && $route.params.subtree_id && !title.isClkd"
+          class="back-btn"
+        >
+          <router-link :to="{ name: 'MainTree', params: { id: $route.params.id } }">
+            <i class="icofont-arrow-left"></i> Home
+          </router-link>
+        </div>
+
+        <!-- Drawer Icon for Mobile -->
+        <div class="drawer-icon" v-else-if="$device.mobile && !title.isClkd">
+          <side-drawer></side-drawer>
+        </div>
+
+        <!-- Main Title -->
+        <div v-if="!title.isClkd" class="title cursor" @click="titleClk" :title="isEditable ? 'Click to rename' : ''">
+          <div class="title-text">
+            {{ storeTitle }}
+          </div>
+        </div>
+
+        <!-- Title Update Input Box (Centered) -->
+        <div v-else class="title-edit-wrap">
+          <button type="button" class="edit-icon-btn edit-cancel" @click="title.isClkd = false" title="Cancel">
+            <i class="icofont-close-line"></i>
+          </button>
+          <input
+            v-model="title.input"
+            class="titleInput"
+            autofocus
+            @keyup.enter="titleUpdate"
+          />
+          <button
+            v-if="!title.isUpdating"
+            type="button"
+            class="edit-icon-btn edit-save"
+            @click="titleUpdate"
+            title="Save"
+          >
+            <i class="icofont-check"></i>
+          </button>
+          <div
+            v-else
+            class="spinner-border spinner-border-sm"
+            style="justify-self: center;"
+          ></div>
+        </div>
       </div>
     </div>
 
@@ -65,18 +77,18 @@
         </span>
       </SidebarMenu>
 
-      <router-view
-        style="
-          transition: margin-left 0.15s ease;
-          padding-top: 84px;
-          padding-bottom: 40px;
-        "
-        :style="{ 'margin-left': isCollapsed ? '84px' : '256px' }"
-      ></router-view>
+      <div
+        class="content-area"
+        :style="{ 'margin-left': isCollapsed ? '68px' : '240px' }"
+      >
+        <router-view></router-view>
+      </div>
     </div>
 
     <!-- Mobile Router View -->
-    <router-view v-else style="padding-top: 76px" class="h100"></router-view>
+    <div v-else class="content-area is-mobile">
+      <router-view class="h100"></router-view>
+    </div>
   </div>
 </template>
 
@@ -306,7 +318,35 @@ export default {
   cursor: pointer;
 }
 
+/* Navbar outer container aligns with the content area center (not full viewport center) */
+.navbar-outer {
+  position: fixed;
+  top: 12px;
+  right: 0;
+  left: 0;
+  padding: 0 16px;
+  display: flex;
+  justify-content: center;
+  z-index: 50;
+  pointer-events: none;
+  transition: left 0.15s ease;
+}
+.navbar-outer.has-sidebar {
+  left: 240px;
+}
+.navbar-outer.has-sidebar-collapsed {
+  left: 68px;
+}
+.navbar-outer.is-mobile {
+  left: 0;
+  padding: 0 12px;
+}
+.navbar-outer.navbar-hidden {
+  z-index: 0 !important;
+}
+
 .navbar {
+  pointer-events: auto;
   display: flex !important;
   flex-wrap: nowrap !important;
   justify-content: center !important;
@@ -316,19 +356,22 @@ export default {
   border-radius: 10px;
   height: 52px;
   color: var(--text);
-  position: fixed;
-  top: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: calc(100% - 24px);
-  max-width: 720px;
-  z-index: 50;
+  width: 100%;
+  max-width: 680px;
   padding: 0 16px !important;
+  position: relative;
   box-sizing: border-box;
 }
 
-.navbar-hidden {
-  z-index: 0 !important;
+.content-area {
+  padding: 80px 24px 48px;
+  min-height: 100vh;
+  background-color: var(--bg);
+  transition: margin-left 0.15s ease;
+}
+.content-area.is-mobile {
+  margin-left: 0 !important;
+  padding: 76px 12px 48px;
 }
 
 .title {
@@ -341,7 +384,7 @@ export default {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  padding: 0 48px;
+  padding: 0 40px;
   color: var(--text);
 }
 
@@ -355,18 +398,44 @@ export default {
 .title-edit-wrap {
   width: 100%;
   display: grid !important;
-  grid-template-columns: 32px 1fr 32px;
+  grid-template-columns: 36px 1fr 36px;
   align-items: center;
   gap: 8px;
 }
 
+.edit-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  cursor: pointer;
+  justify-self: center;
+}
+.edit-icon-btn:hover {
+  background: var(--surface-2);
+}
+.edit-cancel {
+  color: var(--danger);
+}
+.edit-save {
+  color: var(--primary);
+}
+
 .titleInput {
+  width: 100%;
   background: var(--surface-2);
   border: 1px solid var(--border-strong);
   border-radius: 6px;
   color: var(--text);
-  padding: 4px 10px;
+  padding: 5px 12px;
   font-size: 15px;
+  font-weight: 600;
+  text-align: center;
   outline: none;
 }
 

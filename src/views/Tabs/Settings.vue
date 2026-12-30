@@ -37,12 +37,12 @@
           class="glass-card mt-4 mb-5"
           :style="{ padding: $device.mobile ? '30px 20px' : '40px 100px' }"
         >
-          <p style="float: right; color: rgba(255,255,255,0.6);">
+          <p style="float: right; color: var(--text-subtle);">
             <strong>Created On :</strong>
             {{ new Date(data.created_at).toDateString() }}
           </p>
-          <h3 style="color: #4f8ef7; font-weight: 600;">General Settings</h3>
-          <h6 class="mb-4" style="color: rgba(255,255,255,0.7); font-style: italic;">With great power comes great responsibility... don't mess up the family matrix.</h6>
+          <h3 style="color: var(--primary); font-weight: 600;">General Settings</h3>
+          <h6 class="mb-4" style="color: var(--text-muted); font-weight: 400;">Manage your family name, PINs, and share link.</h6>
           <form v-on:submit.prevent="updateSettings">
             <div class="form-inline row mb-3">
               <label
@@ -258,7 +258,7 @@
               </div>
             </div>
 
-            <h4 class="contact-details" style="color: #4f8ef7; font-weight: 600;">
+            <h4 class="contact-details" style="color: var(--primary); font-weight: 600;">
               Contact Details
               <span>(optional)</span>
             </h4>
@@ -356,7 +356,7 @@
             </button>
           </div>
 
-          <div class="mt-5 text-center" style="color: rgba(255,255,255,0.6);">
+          <div class="mt-5 text-center" style="color: var(--text-subtle);">
             Any Trouble ? 
             <a href="mailto:hello@bloodline.app" style="color: #4f8ef7; font-weight: bold; margin-left: 5px;">hello@bloodline.app</a>
           </div>
@@ -559,7 +559,7 @@ export default {
   
   color: var(--text);
   margin: 0 auto;
-  max-width: 800px;
+  max-width: 720px;
 }
 .contact-details {
   margin-top: 50px;

@@ -14,27 +14,41 @@
         :class="{ 'card-active': curFamily === data._id }"
         @click="showAuth(data.surname, data.title, data.celeb, data._id, data.contact)"
       >
-        <div class="title-row">
-          <h3 class="family-title">{{ data.title }}</h3>
-          <span
-            v-if="data.b_coins && data.b_coins > 0"
-            class="badge-featured"
-          >
-            Featured
-          </span>
+        <div class="card-top">
+          <div class="family-icon" :class="{ 'is-featured': data.b_coins && data.b_coins > 0 }">
+            <i :class="data.b_coins && data.b_coins > 0 ? 'icofont-star' : 'icofont-tree'"></i>
+          </div>
+
+          <div class="family-info">
+            <div class="title-row">
+              <h3 class="family-title">{{ data.title }}</h3>
+              <span
+                v-if="data.b_coins && data.b_coins > 0"
+                class="badge-featured"
+              >
+                <i class="icofont-star"></i> Featured
+              </span>
+            </div>
+            <span class="family-surname">{{ data.surname }}</span>
+          </div>
         </div>
 
         <div class="meta-row">
-          <span class="family-surname">{{ data.surname }}</span>
-          <span class="status-tag">
+          <span v-if="curFamily === data._id" class="active-tag">
+            <i class="icofont-check-circled"></i> Your family
+          </span>
+          <span v-else class="status-tag">
+            <i :class="data.celeb ? 'icofont-unlock' : 'icofont-lock'"></i>
             {{ data.celeb ? 'Public' : 'PIN locked' }}
           </span>
+          <i class="icofont-arrow-right card-arrow"></i>
         </div>
       </div>
     </div>
 
     <div v-else class="empty-msg">
-      No families found.
+      <i class="icofont-search-document empty-icon"></i>
+      <p class="mb-0">No families found.</p>
     </div>
 
     <!-- Load More -->
@@ -45,7 +59,7 @@
         class="btn-load-more"
         :disabled="loadingMore"
       >
-        <span v-if="!loadingMore">Load more</span>
+        <span v-if="!loadingMore">Load more <i class="icofont-simple-down ml-1"></i></span>
         <span v-else>Loading...</span>
       </button>
     </div>
@@ -157,22 +171,29 @@ export default {
 
 .family-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 16px;
 }
 
 .family-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 18px 20px;
+  border-radius: 12px;
+  padding: 16px 18px;
   cursor: pointer;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .family-card:hover {
   border-color: var(--primary);
-  background: var(--surface);
+}
+
+.family-card:hover .card-arrow {
+  color: var(--primary);
 }
 
 .card-active {
@@ -180,38 +201,69 @@ export default {
   background: var(--primary-soft);
 }
 
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.family-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.family-icon.is-featured,
+.card-active .family-icon {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+
+.family-info {
+  flex: 1;
+  min-width: 0;
+}
+
 .title-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 2px;
 }
 
 .family-title {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--text);
   margin: 0;
-  word-break: break-word;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .badge-featured {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 11px;
   font-weight: 600;
   color: var(--primary);
   background: var(--primary-soft);
   border: 1px solid var(--primary-border);
-  padding: 2px 8px;
+  padding: 2px 7px;
   border-radius: 6px;
   white-space: nowrap;
-}
-
-.meta-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  flex-shrink: 0;
 }
 
 .family-surname {
@@ -220,16 +272,47 @@ export default {
   font-weight: 500;
 }
 
-.status-tag {
+.meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.status-tag,
+.active-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 12px;
   color: var(--text-subtle);
 }
 
+.active-tag {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.card-arrow {
+  font-size: 16px;
+  color: var(--text-subtle);
+  transition: color 0.15s ease;
+}
+
 .empty-msg {
   text-align: center;
-  padding: 40px 16px;
+  padding: 48px 16px;
   color: var(--text-subtle);
   font-size: 14px;
+}
+
+.empty-icon {
+  display: block;
+  font-size: 36px;
+  color: var(--primary);
+  margin-bottom: 10px;
 }
 
 .load-more-wrap {

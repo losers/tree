@@ -67,11 +67,12 @@ body.theme-dark {
 }
 
 html, body {
-  background-color: var(--bg);
-  color: var(--text);
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
   -webkit-font-smoothing: antialiased;
   margin: 0;
+  min-height: 100%;
 }
 
 .theme-primary-color {
@@ -116,7 +117,7 @@ html, body {
   overflow: hidden;
 }
 
-/* Simple flat action buttons (replaces glass buttons) */
+/* Simple flat action buttons */
 .my-action-btn {
   background: var(--surface) !important;
   color: var(--text) !important;
@@ -181,7 +182,7 @@ html, body {
   color: #ffffff !important;
 }
 
-/* Simple flat card form (replaces glass-card-form) */
+/* Simple flat card form */
 .glass-card-form {
   background: var(--surface) !important;
   border: 1px solid var(--border) !important;
@@ -269,12 +270,19 @@ html, body {
   to { transform: rotate(360deg); }
 }
 
-/* Keep vue-js-modal flat and clean */
-.vm--modal {
-  background: var(--surface) !important;
-  color: var(--text) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: 12px !important;
+/* Remove extra outer glossy wrapper on popups (vue-js-modal) */
+.v--modal-overlay {
+  background: rgba(15, 23, 42, 0.55) !important;
+}
+.v--modal-overlay .v--modal-box,
+.v--modal,
+.vm--modal,
+.glass-modal {
+  background: transparent !important;
+  border: none !important;
   box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  color: var(--text) !important;
 }
 </style>

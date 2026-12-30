@@ -460,7 +460,7 @@ export default {
 }
 
 .modern-input-box {
-  background: rgba(10, 14, 26, 0.7);
+  background: var(--bg);
   border: 1.5px solid var(--border);
   border-radius: 14px;
   padding: 4px 14px;
@@ -487,7 +487,7 @@ export default {
 }
 
 .date-native {
-  color-scheme: dark;
+  color-scheme: auto;
   font-family: inherit;
 }
 

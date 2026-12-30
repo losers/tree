@@ -1016,30 +1016,33 @@ export default {
 
 <style scoped>
 .quiz-container {
+  max-width: 680px;
+  margin: 0 auto;
   min-height: calc(100vh - 120px);
-  padding: 20px 16px 60px;
+  padding: 16px 16px 48px;
   display: flex;
   justify-content: center;
 }
 
 /* Glass card container */
 .glass-card {
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--surface);
   
   border-radius: 24px;
-  border: 1px solid rgba(226, 232, 240, 0.8);
+  border: 1px solid var(--border);
   
   width: 100%;
 }
 .theme-dark .glass-card {
   background: var(--surface);
-  border-color: rgba(51, 65, 85, 0.8);
+  border-color: var(--border);
   color: var(--text);
 }
 
 .setup-wrapper, .play-wrapper, .report-wrapper {
   width: 100%;
   max-width: 680px;
+  margin: 0 auto;
 }
 
 .setup-card, .play-card {
@@ -1087,29 +1090,29 @@ export default {
 }
 
 .demo-notice-bar {
-  background: rgba(79, 70, 229, 0.1);
-  border: 1px dashed rgba(79, 70, 229, 0.4);
+  background: var(--primary-soft);
+  border: 1px dashed var(--primary-border);
 }
 
 .section-label {
   font-size: 12px;
   letter-spacing: 0.8px;
-  color: #64748b;
+  color: var(--text-subtle);
 }
 
 /* Mode cards */
 .mode-card {
   padding: 16px;
   border-radius: 16px;
-  border: 2px solid #e2e8f0;
-  background: #f8fafc;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
   cursor: pointer;
   transition: all 0.2s ease;
   height: 100%;
 }
 .theme-dark .mode-card {
-  background: #0f172a;
-  border-color: #334155;
+  background: var(--bg);
+  border-color: var(--border);
 }
 .mode-card:hover {
   transform: translateY(-2px);
@@ -1117,7 +1120,7 @@ export default {
 }
 .mode-card.active {
   border-color: var(--primary);
-  background: rgba(99, 102, 241, 0.08);
+  background: var(--primary-soft);
 }
 .mode-card.locked {
   opacity: 0.6;
@@ -1135,18 +1138,18 @@ export default {
 .count-btn {
   flex: 1;
   min-width: 90px;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
   border-radius: 12px;
   font-weight: 700;
-  color: #334155;
+  color: var(--text-muted);
   padding: 10px 4px;
   font-size: 13px;
   transition: all 0.2s;
 }
 .theme-dark .count-btn {
-  background: #0f172a;
-  border-color: #334155;
+  background: var(--bg);
+  border-color: var(--border);
   color: var(--text-muted);
 }
 .count-btn.active {
@@ -1196,7 +1199,7 @@ export default {
 
 .photo-banner {
   text-align: center;
-  background: #0f172a;
+  background: var(--bg);
   border-radius: 18px;
   padding: 8px;
   overflow: hidden;
@@ -1223,14 +1226,14 @@ export default {
   align-items: center;
   padding: 14px 18px;
   border-radius: 16px;
-  border: 2px solid #e2e8f0;
+  border: 1.5px solid var(--border);
   background: white;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 .theme-dark .option-card {
-  background: #0f172a;
-  border-color: #334155;
+  background: var(--bg);
+  border-color: var(--border);
 }
 .option-card:hover {
   border-color: var(--primary);
@@ -1314,12 +1317,12 @@ export default {
 .quiz-export-container {
   border-radius: 20px;
   padding: 18px;
-  background: #ffffff;
+  background: var(--surface);
   color: #0f172a;
   
 }
 .theme-dark .quiz-export-container {
-  background: #0f172a;
+  background: var(--bg);
   color: var(--text);
   
 }
@@ -1334,7 +1337,7 @@ export default {
   color: var(--text);
 }
 .brand-subtitle {
-  color: #64748b;
+  color: var(--text-subtle);
 }
 .theme-dark .brand-subtitle {
   color: var(--text-subtle);
@@ -1395,13 +1398,13 @@ export default {
   padding: 18px;
   border-radius: 18px;
   border: 1.5px solid #e2e8f0;
-  background: #ffffff;
+  background: var(--surface);
   color: #0f172a;
   page-break-inside: avoid;
 }
 .theme-dark .review-card {
   background: var(--surface);
-  border-color: #334155;
+  border-color: var(--border);
   color: var(--text);
 }
 .rev-correct {
@@ -1422,7 +1425,7 @@ export default {
 }
 
 .answer-label {
-  color: #64748b;
+  color: var(--text-subtle);
   font-weight: 600;
 }
 .theme-dark .answer-label {
@@ -1504,10 +1507,10 @@ export default {
   padding-top: 10px;
 }
 .theme-dark .person-chips-row {
-  border-top-color: #334155;
+  border-top-color: var(--text-muted);
 }
 .chips-label {
-  color: #64748b;
+  color: var(--text-subtle);
   font-weight: 600;
 }
 .theme-dark .chips-label {
@@ -1515,7 +1518,7 @@ export default {
 }
 .person-chip-btn {
   background: #f1f5f9;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-strong);
   border-radius: 20px;
   font-size: 12px;
   font-weight: 700;
@@ -1526,7 +1529,7 @@ export default {
   align-items: center;
 }
 .theme-dark .person-chip-btn {
-  background: #0f172a;
+  background: var(--bg);
   border-color: #475569;
   color: var(--text);
 }
@@ -1609,11 +1612,11 @@ export default {
   font-size: 13px;
   background: #f1f5f9;
   border-color: #cbd5e1;
-  color: #334155;
+  color: var(--text-muted);
 }
 .theme-dark .challenge-input {
-  background: #0f172a;
-  border-color: #334155;
+  background: var(--bg);
+  border-color: var(--border);
   color: var(--text);
 }
 

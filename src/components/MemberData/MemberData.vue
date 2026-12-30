@@ -875,32 +875,32 @@ export default {
 }
 
 .badge-male {
-  background: rgba(59, 130, 246, 0.15);
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
   color: var(--primary);
 }
 
 .badge-female {
-  background: rgba(236, 72, 153, 0.15);
-  border: 1px solid rgba(236, 72, 153, 0.3);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
   color: var(--primary);
 }
 
 .badge-relation {
-  background: rgba(168, 85, 247, 0.15);
-  border: 1px solid rgba(168, 85, 247, 0.3);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
   color: var(--primary);
 }
 
 .badge-memorial {
-  background: rgba(245, 158, 11, 0.15);
-  border: 1px solid rgba(245, 158, 11, 0.3);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
   color: var(--primary);
 }
 
 .badge-spouse {
-  background: rgba(244, 63, 94, 0.15);
-  border: 1px solid rgba(244, 63, 94, 0.3);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
   color: var(--primary);
 }
 
@@ -943,43 +943,47 @@ export default {
 }
 
 .icon-timeline {
-  background: rgba(99, 102, 241, 0.18);
-  border: 1px solid rgba(99, 102, 241, 0.35);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
   color: var(--primary);
 }
 .quick-action-item:hover .icon-timeline {
-  background: rgba(99, 102, 241, 0.3);
-  
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
 }
 
 .icon-call {
-  background: rgba(16, 185, 129, 0.18);
-  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
   color: var(--primary);
 }
 .quick-action-item:hover .icon-call {
-  background: rgba(16, 185, 129, 0.3);
-  
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
 }
 
 .icon-mail {
-  background: rgba(245, 158, 11, 0.18);
-  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
   color: var(--primary);
 }
 .quick-action-item:hover .icon-mail {
-  background: rgba(245, 158, 11, 0.3);
-  
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
 }
 
 .icon-edit {
-  background: rgba(59, 130, 246, 0.18);
-  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
   color: var(--primary);
 }
 .quick-action-item:hover .icon-edit {
-  background: rgba(59, 130, 246, 0.3);
-  
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
 }
 
 .quick-label {
@@ -1022,10 +1026,9 @@ export default {
 }
 
 .segmented-btn.active {
-  background: var(--surface-2);
-  color: #fff;
-  
-  border: 1px solid rgba(167, 139, 250, 0.4);
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
 }
 
 .tab-panels-body {

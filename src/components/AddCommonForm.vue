@@ -692,7 +692,7 @@ export default {
     background: var(--surface);
     
     
-    border: 1px solid var(--surface-2);
+    border: 1px solid var(--border);
     
   }
 }
@@ -807,7 +807,7 @@ export default {
   height: 44px;
   border-radius: 14px;
   background: var(--surface-2);
-  border: 1px solid rgba(79, 142, 247, 0.35);
+  border: 1px solid var(--primary-border);
   color: var(--primary);
   display: flex;
   align-items: center;
@@ -858,7 +858,7 @@ export default {
 /* Form Cards */
 .form-card {
   background: var(--surface-2);
-  border: 1px solid var(--surface-2);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 18px 16px;
   box-sizing: border-box;
@@ -911,7 +911,7 @@ export default {
 .input-control {
   display: flex;
   align-items: center;
-  background: rgba(10, 14, 26, 0.7);
+  background: var(--bg);
   border: 1.5px solid var(--border);
   border-radius: 12px;
   min-height: 48px;
@@ -976,7 +976,7 @@ export default {
 
 /* Date input styling */
 input[type="date"].form-input {
-  color-scheme: dark;
+  color-scheme: auto;
   font-family: inherit;
   font-size: 15px;
 }
@@ -994,7 +994,7 @@ input[type="date"].form-input {
   justify-content: center;
   gap: 8px;
   padding: 12px 14px;
-  background: rgba(10, 14, 26, 0.7);
+  background: var(--bg);
   border: 1.5px solid var(--border);
   border-radius: 12px;
   color: var(--text-subtle);
@@ -1058,9 +1058,9 @@ input[type="date"].form-input {
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  background: rgba(168, 85, 247, 0.15);
-  border: 1px solid rgba(168, 85, 247, 0.3);
-  color: var(--primary);
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1101,9 +1101,9 @@ input[type="date"].form-input {
 }
 
 .counter-badge.has-values {
-  background: rgba(16, 185, 129, 0.15);
+  background: var(--primary-soft);
   color: var(--primary);
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  border: 1px solid var(--primary);
 }
 
 .chevron-icon {
@@ -1152,7 +1152,7 @@ input[type="date"].form-input {
   justify-content: center;
   gap: 6px;
   padding: 10px 14px;
-  background: rgba(10, 14, 26, 0.7);
+  background: var(--bg);
   border: 1.5px solid var(--border);
   border-radius: 12px;
   color: var(--text-subtle);
@@ -1163,9 +1163,9 @@ input[type="date"].form-input {
 }
 
 .life-pill.active-living {
-  background: rgba(16, 185, 129, 0.15);
+  background: var(--primary);
   border-color: var(--primary);
-  color: var(--primary);
+  color: #ffffff;
   
 }
 

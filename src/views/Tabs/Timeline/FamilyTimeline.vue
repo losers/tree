@@ -504,8 +504,10 @@ export default {
 <style scoped>
 /* ================= Page Base ================= */
 .family-timeline-page {
-  min-height: 100vh;
-  padding: 0 16px 80px 16px;
+  max-width: 1080px;
+  margin: 0 auto;
+  min-height: calc(100vh - 120px);
+  padding: 0 16px 60px;
 }
 
 /* ================= Top Bar ================= */
@@ -519,7 +521,7 @@ export default {
 }
 
 .theme-light .timeline-top-bar {
-  border-bottom-color: rgba(0, 0, 0, 0.08);
+  border-bottom-color: var(--border);
 }
 
 .page-title {
@@ -529,7 +531,7 @@ export default {
 }
 
 .theme-light .page-title {
-  color: #2563eb;
+  color: var(--primary);
 }
 
 .page-subtitle {
@@ -538,7 +540,7 @@ export default {
 }
 
 .theme-light .page-subtitle {
-  color: #64748b;
+  color: var(--text-subtle);
 }
 
 .stats-chip {
@@ -553,15 +555,15 @@ export default {
 }
 
 .theme-dark .stats-chip {
-  background: rgba(79, 142, 247, 0.12);
-  border: 1px solid rgba(79, 142, 247, 0.3);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
   color: var(--primary);
 }
 
 .theme-light .stats-chip {
-  background: rgba(37, 99, 235, 0.08);
-  border: 1px solid rgba(37, 99, 235, 0.2);
-  color: #1d4ed8;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
 }
 
 .stats-count {
@@ -570,7 +572,7 @@ export default {
 }
 
 .theme-light .stats-count {
-  color: #2563eb;
+  color: var(--primary);
 }
 
 .btn-download-quick {
@@ -594,8 +596,9 @@ export default {
 /* ================= 2-Column Layout: Center Timeline + Right Panel ================= */
 .timeline-layout-container {
   display: flex;
-  gap: 28px;
-  margin-top: 24px;
+  align-items: flex-start;
+  gap: 24px;
+  margin-top: 20px;
   position: relative;
 }
 
@@ -614,7 +617,7 @@ export default {
 .year-timeline-row {
   display: flex;
   position: relative;
-  margin-bottom: 32px;
+  margin-bottom: 20px;
 }
 
 /* 1. LEFT COLUMN: Year Badge */
@@ -643,7 +646,7 @@ export default {
 .theme-light .year-pill-sticky {
   background: #eff6ff;
   border-color: #bfdbfe;
-  color: #1d4ed8;
+  color: var(--primary);
 }
 
 /* 2. CENTER SPINE TRACK */
@@ -789,7 +792,7 @@ export default {
 
 .theme-light .glass-card {
   background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--border);
   
   color: #1e293b;
 }
@@ -826,7 +829,7 @@ export default {
 }
 
 .theme-light .date-chip {
-  color: #64748b;
+  color: var(--text-subtle);
 }
 
 .category-pill {
@@ -870,13 +873,13 @@ export default {
 }
 
 .theme-light .person-profile-row {
-  background: rgba(0, 0, 0, 0.02);
-  border-color: rgba(0, 0, 0, 0.06);
+  background: var(--border);
+  border-color: var(--border);
 }
 
 .person-profile-row:hover {
-  background: rgba(79, 142, 247, 0.12);
-  border-color: rgba(79, 142, 247, 0.3);
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
 }
 
 .person-dp {
@@ -983,7 +986,7 @@ export default {
 
 .theme-light .glass-panel {
   background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--border);
   
 }
 
@@ -993,7 +996,7 @@ export default {
 }
 
 .theme-light .panel-title {
-  color: #2563eb;
+  color: var(--primary);
 }
 
 .btn-download-full {
@@ -1024,7 +1027,7 @@ export default {
 }
 
 .theme-light .control-label {
-  color: #64748b;
+  color: var(--text-subtle);
 }
 
 /* Checkbox Rows */
@@ -1043,7 +1046,7 @@ export default {
 }
 
 .theme-light .checkbox-row:hover {
-  background: rgba(0, 0, 0, 0.04);
+  background: var(--border);
 }
 
 .hidden-check {
@@ -1102,7 +1105,7 @@ export default {
 }
 
 .theme-light .category-count {
-  background: rgba(0, 0, 0, 0.06);
+  background: var(--border);
   color: #475569;
 }
 
@@ -1162,7 +1165,7 @@ export default {
 }
 
 .theme-light .search-input:focus {
-  border-color: #2563eb;
+  border-color: var(--primary);
 }
 
 /* Sort Buttons */
@@ -1196,7 +1199,7 @@ export default {
 }
 
 .theme-light .sort-btn {
-  background: rgba(0, 0, 0, 0.04);
+  background: var(--border);
   color: #475569;
   border-color: #cbd5e1;
 }

@@ -414,7 +414,7 @@ export default {
 }
 
 .timeline-content-wrapper {
-  max-width: 1240px;
+  max-width: 1080px;
   margin: 0 auto;
   text-align: left;
 }
@@ -448,7 +448,7 @@ export default {
   transition: all 0.2s ease;
 }
 .hero-back-pill:hover {
-  background: rgba(79, 142, 247, 0.15);
+  background: var(--primary-soft);
   border-color: rgba(79, 142, 247, 0.35);
   color: var(--text) !important;
   transform: translateX(-3px);
@@ -507,8 +507,8 @@ export default {
   align-items: center;
   padding: 4px 12px;
   border-radius: 99px;
-  background: rgba(79, 142, 247, 0.15);
-  border: 1px solid rgba(79, 142, 247, 0.3);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
   color: var(--primary);
   font-size: 12px;
   font-weight: 700;
@@ -539,9 +539,9 @@ export default {
 }
 
 .timeline-form-col {
-  width: 420px;
-  max-width: 420px;
-  flex: 0 0 420px;
+  width: 340px;
+  max-width: 340px;
+  flex: 0 0 340px;
   position: sticky;
   top: 100px;
   z-index: 20;
@@ -590,13 +590,13 @@ export default {
 }
 
 .toast-success {
-  background: rgba(16, 185, 129, 0.9);
+  background: var(--primary);
   color: #fff;
   border: 1px solid var(--border);
 }
 
 .toast-error {
-  background: rgba(239, 68, 68, 0.9);
+  background: var(--danger);
   color: #fff;
   border: 1px solid var(--border);
 }

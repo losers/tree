@@ -479,8 +479,10 @@ export default {
 
 <style scoped>
 .events-container {
-  min-height: 100vh;
-  padding: 0 16px;
+  max-width: 1080px;
+  margin: 0 auto;
+  min-height: calc(100vh - 120px);
+  padding: 0 16px 48px;
 }
 
 /* ================= Clean Top Bar ================= */
@@ -493,7 +495,7 @@ export default {
 }
 
 .theme-light .top-bar {
-  border-bottom-color: rgba(0, 0, 0, 0.08);
+  border-bottom-color: var(--border);
 }
 
 .title-area {
@@ -509,7 +511,7 @@ export default {
 }
 
 .theme-light .title {
-  color: #2563eb;
+  color: var(--primary);
 }
 
 .date-text {
@@ -535,7 +537,7 @@ export default {
 .theme-dark .filter-select {
   background: var(--surface-2);
   border: 1px solid var(--border);
-  color: #f1f5f9;
+  color: var(--text);
 }
 
 .theme-dark .filter-select:hover,
@@ -546,24 +548,24 @@ export default {
 
 .theme-dark .filter-select option {
   background: var(--surface);
-  color: #f1f5f9;
+  color: var(--text);
 }
 
 .theme-light .filter-select {
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  color: #1e293b;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
   
 }
 
 .theme-light .filter-select:hover,
 .theme-light .filter-select:focus {
-  border-color: #2563eb;
+  border-color: var(--primary);
 }
 
 .theme-light .filter-select option {
-  background: #ffffff;
-  color: #1e293b;
+  background: var(--surface);
+  color: var(--text);
 }
 
 /* ================= Modern Event Cards Grid ================= */
@@ -604,10 +606,10 @@ export default {
 
 /* Theme Light Card Base */
 .theme-light .event-card-modern {
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: var(--surface);
+  border: 1px solid var(--border);
   
-  color: #1e293b;
+  color: var(--text);
 }
 
 /* Card Hover Elevation & Dynamic Aura */
@@ -804,7 +806,7 @@ export default {
   font-weight: 700;
   
   background: var(--surface);
-  color: #f1f5f9;
+  color: var(--text);
   border: 1px solid var(--border);
   transition: all 0.2s ease;
 }
@@ -818,7 +820,7 @@ export default {
 .theme-light .badge-pill-relative {
   background: rgba(255, 255, 255, 0.85);
   color: #334155;
-  border-color: rgba(0, 0, 0, 0.12);
+  border-color: var(--border);
 }
 
 .theme-light .badge-pill-relative.is-upcoming {
@@ -845,7 +847,7 @@ export default {
 .pulse-beacon {
   width: 7px;
   height: 7px;
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 50%;
   
 }
@@ -1226,7 +1228,12 @@ export default {
 
 /* ================= Empty & Loader ================= */
 .empty-box {
-  max-width: 500px;
+  max-width: 480px;
+  margin: 40px auto !important;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: center;
 }
 
 .empty-img {
@@ -1239,7 +1246,7 @@ export default {
 }
 
 .theme-light .empty-title {
-  color: #2563eb;
+  color: var(--primary);
 }
 
 .empty-subtitle {

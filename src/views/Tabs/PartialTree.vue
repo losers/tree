@@ -74,6 +74,8 @@ export default {
 
 <style scoped>
 .partial-page {
+  max-width: 1080px;
+  margin: 0 auto;
   padding: 0 16px;
 }
 .card-panel {
