@@ -139,6 +139,7 @@
             :json="children"
             :images="img"
             @click-node="$emit('click-node', $event)"
+            @toggle-extend="$emit('toggle-extend', $event)"
           />
         </center>
       </td>
@@ -147,7 +148,31 @@
 </template>
 
 <script>
-var images1 = {};
+function getNodeStateKey(route) {
+  const surname = (route && route.params && route.params.id) || "default";
+  return "bl_tree_nodes_" + surname;
+}
+
+function loadNodeStates(route) {
+  try {
+    return JSON.parse(sessionStorage.getItem(getNodeStateKey(route)) || "{}");
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveNodeState(route, id, isExtended) {
+  if (!id) return;
+  try {
+    const key = getNodeStateKey(route);
+    const map = loadNodeStates(route);
+    map[id] = !!isExtended;
+    sessionStorage.setItem(key, JSON.stringify(map));
+  } catch (e) {
+    // ignore storage errors
+  }
+}
+
 export default {
   name: "TreeChart",
   props: ["json", "images"],
@@ -170,7 +195,7 @@ export default {
         (this.$store &&
           this.$store.state.treeCustomization &&
           this.$store.state.treeCustomization.imageBorderStyle) ||
-        "glow";
+        "clean";
       return `img-border-${style}`;
     },
     boxBorderClass() {
@@ -183,19 +208,32 @@ export default {
     },
   },
   watch: {
+    images: {
+      immediate: true,
+      handler(newImgs) {
+        if (newImgs) {
+          this.img = newImgs;
+        }
+      }
+    },
     json: {
       handler: function(Props) {
-        let extendKey = jsonData => {
-          if (images1.all) {
-            jsonData.image_url = images1.all[jsonData.id];
+        const savedStates = loadNodeStates(this.$route);
+        const imgs = this.img || this.images || {};
+        const extendKey = jsonData => {
+          if (imgs && jsonData.id) {
+            if (imgs[jsonData.id]) jsonData.image_url = imgs[jsonData.id];
             if (jsonData.mate) {
               for (let mate of jsonData.mate) {
-                mate.image_url = images1.all[mate.id];
+                if (imgs[mate.id]) mate.image_url = imgs[mate.id];
               }
             }
           }
-          jsonData.extend =
-            jsonData.extend === void 0 ? true : !!jsonData.extend;
+          if (jsonData.id && Object.prototype.hasOwnProperty.call(savedStates, jsonData.id)) {
+            jsonData.extend = !!savedStates[jsonData.id];
+          } else {
+            jsonData.extend = jsonData.extend === void 0 ? true : !!jsonData.extend;
+          }
           if (Array.isArray(jsonData.children)) {
             jsonData.children.forEach(c => {
               extendKey(c);
@@ -204,9 +242,6 @@ export default {
           return jsonData;
         };
         if (Props) {
-          if (!images1.all) {
-            images1.all = this.images;
-          }
           this.treeData = extendKey(Props);
         }
       },
@@ -226,7 +261,9 @@ export default {
     },
     toggleExtend: function(treeData) {
       treeData.extend = !treeData.extend;
+      saveNodeState(this.$route, treeData.id, treeData.extend);
       this.$forceUpdate();
+      this.$emit("toggle-extend", { id: treeData.id, extend: treeData.extend });
     }
   }
 };

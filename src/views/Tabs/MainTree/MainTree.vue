@@ -207,6 +207,7 @@
                 <div class="tree-canvas" ref="treeCanvas" :style="{ transform: `scale(${pan.scale})` }">
                   <div
                     id="tree-export-surface"
+                    ref="exportSurface"
                     class="tree-export-surface"
                     :class="treeCanvasClasses"
                     :style="treeCustomCssVars"
@@ -237,6 +238,7 @@
                       :images="images"
                       :class="{ landscape: landscape.length }"
                       @click-node="clickNode"
+                      @toggle-extend="onToggleExtend"
                       style="padding-top: 80px;"
                     />
 
@@ -425,13 +427,7 @@ export default {
       get() {
         if (Store.state.error.response) {
           if (Store.state.error.response.status === 403) {
-            const surname = this.surname || (Store.state.error.response.data && Store.state.error.response.data[0] && Store.state.error.response.data[0].surname);
-            const storedPin = surname ? localStorage.getItem("bl_view_pin_" + surname) : null;
-            if (storedPin) {
-              this.cookey = storedPin;
-              this.validate();
-              return null;
-            }
+            
             this.openAuthBox();
             Store.dispatch("setMetaData", Store.state.error.response.data[0]);
           }
@@ -451,42 +447,64 @@ export default {
       };
     },
     minimapCanvasStyle() {
-      let maxDim = Math.max(this.minimap.treeWidth, this.minimap.treeHeight, 1);
-      let scale = this.minimapBaseSize / maxDim;
+      const tw = Math.max(this.minimap.treeWidth, 1);
+      const th = Math.max(this.minimap.treeHeight, 1);
+      const scale = this.minimapBaseSize / Math.max(tw, th);
       return {
-        width: `${this.minimap.treeWidth * scale}px`,
-        height: `${this.minimap.treeHeight * scale}px`,
-        position: 'relative',
-        backgroundColor: 'rgba(255, 255, 255, 0.1)',
-        border: '1px solid rgba(255, 255, 255, 0.2)',
-        borderRadius: '4px',
-        margin: 'auto'
+        width: `${Math.max(tw * scale, 16)}px`,
+        height: `${Math.max(th * scale, 16)}px`,
+        position: "relative",
+        backgroundColor: "var(--surface-2)",
+        border: "1px solid var(--border-strong)",
+        borderRadius: "4px",
+        margin: "auto",
+        overflow: "hidden",
       };
     },
     minimapViewportStyle() {
-      let maxDim = Math.max(this.minimap.treeWidth, this.minimap.treeHeight, 1);
-      let scale = this.minimapBaseSize / maxDim;
-      let viewW = this.minimap.viewWidth / this.pan.scale;
-      let viewH = this.minimap.viewHeight / this.pan.scale;
-      let left = this.minimap.scrollLeft / this.pan.scale;
-      let top = this.minimap.scrollTop / this.pan.scale;
-      
-      if (left < 0) left = 0;
-      if (top < 0) top = 0;
-      if (viewW > this.minimap.treeWidth) viewW = this.minimap.treeWidth;
-      if (viewH > this.minimap.treeHeight) viewH = this.minimap.treeHeight;
-      
+      const tw = Math.max(this.minimap.treeWidth, 1);
+      const th = Math.max(this.minimap.treeHeight, 1);
+      const scale = this.minimapBaseSize / Math.max(tw, th);
+      const s = this.pan.scale || 1;
+      const viewW = Math.min(this.minimap.viewWidth / s, tw);
+      const viewH = Math.min(this.minimap.viewHeight / s, th);
+      const maxLeft = Math.max(tw - viewW, 0);
+      const maxTop = Math.max(th - viewH, 0);
+      const left = Math.min(Math.max(this.minimap.scrollLeft / s, 0), maxLeft);
+      const top = Math.min(Math.max(this.minimap.scrollTop / s, 0), maxTop);
+
       return {
-        width: `${viewW * scale}px`,
-        height: `${viewH * scale}px`,
+        width: `${Math.max(viewW * scale, 8)}px`,
+        height: `${Math.max(viewH * scale, 8)}px`,
         left: `${left * scale}px`,
         top: `${top * scale}px`,
-        position: 'absolute',
-        border: '2px solid #ff4757',
-        backgroundColor: 'rgba(255, 71, 87, 0.2)',
-        boxSizing: 'border-box',
-        cursor: 'grab'
+        position: "absolute",
+        border: "2px solid var(--primary)",
+        backgroundColor: "rgba(37, 99, 235, 0.18)",
+        borderRadius: "2px",
+        boxSizing: "border-box",
+        cursor: "grab",
       };
+    },
+  },
+  watch: {
+    loading(val) {
+      if (!val) {
+        this.$nextTick(() => {
+          this.setupObservers();
+          this.updateMinimapDimensions();
+        });
+      }
+    },
+    "pan.scale"() {
+      this.$nextTick(() => {
+        this.updateMinimapDimensions();
+      });
+    },
+    treeRenderKey() {
+      this.$nextTick(() => {
+        setTimeout(() => this.updateMinimapDimensions(), 60);
+      });
     },
   },
   mounted() {
@@ -498,30 +516,35 @@ export default {
     }
 
     //called after adding a new member
-    this.$root.$on("update-tree", (data) => {
-      console.log(data);
-      this.$router.go();
-    });
+    this.handleUpdateTree = () => {
+      const container = this.$refs.treeContainer;
+      const savedLeft = container ? container.scrollLeft : 0;
+      const savedTop = container ? container.scrollTop : 0;
+      Store.dispatch("treeSetup", this.surname).then(() => {
+        this.$nextTick(() => {
+          const c = this.$refs.treeContainer;
+          if (c) {
+            c.scrollLeft = savedLeft;
+            c.scrollTop = savedTop;
+          }
+          this.setupObservers();
+          this.updateMinimapDimensions();
+        });
+      });
+    };
+    this.$root.$on("update-tree", this.handleUpdateTree);
 
     // Add keyboard listener for zoom in/out keys
     window.addEventListener("keydown", this.handleKeyDown);
     
-    // Resize Observer for Minimap
-    this.resizeObserver = new ResizeObserver(() => {
-      this.updateMinimapDimensions();
-    });
-    if (this.$refs.treeCanvas) this.resizeObserver.observe(this.$refs.treeCanvas);
-    if (this.$refs.treeContainer) this.resizeObserver.observe(this.$refs.treeContainer);
-    
-    // Minimap drag
-    window.addEventListener("mousemove", this.doMinimapDrag);
-    window.addEventListener("mouseup", this.endMinimapDrag);
-    
-    // Initial update
-    setTimeout(() => { this.updateMinimapDimensions(); }, 500);
+    this.setupObservers();
+    window.addEventListener("resize", this.updateMinimapDimensions);
+    setTimeout(() => { this.setupObservers(); this.updateMinimapDimensions(); }, 300);
   },
   beforeDestroy() {
     window.removeEventListener("keydown", this.handleKeyDown);
+    window.removeEventListener("resize", this.updateMinimapDimensions);
+    if (this.handleUpdateTree) this.$root.$off("update-tree", this.handleUpdateTree);
     window.removeEventListener("mousemove", this.doMinimapDrag);
     window.removeEventListener("mouseup", this.endMinimapDrag);
     if (this.resizeObserver) this.resizeObserver.disconnect();
@@ -620,12 +643,31 @@ export default {
         navigator.share(shareData);
       }
     },
+    setupObservers() {
+      if (this.resizeObserver) {
+        this.resizeObserver.disconnect();
+      }
+      this.resizeObserver = new ResizeObserver(() => {
+        this.updateMinimapDimensions();
+      });
+      const surface = this.$refs.exportSurface || document.getElementById("tree-export-surface");
+      if (surface) this.resizeObserver.observe(surface);
+      if (this.$refs.treeContainer) this.resizeObserver.observe(this.$refs.treeContainer);
+    },
+    onToggleExtend() {
+      this.$nextTick(() => {
+        this.updateMinimapDimensions();
+        setTimeout(() => this.updateMinimapDimensions(), 80);
+      });
+    },
     updateMinimapDimensions() {
-      if (this.$refs.treeCanvas && this.$refs.treeContainer) {
-        this.minimap.treeWidth = this.$refs.treeCanvas.scrollWidth;
-        this.minimap.treeHeight = this.$refs.treeCanvas.scrollHeight;
-        this.minimap.viewWidth = this.$refs.treeContainer.clientWidth;
-        this.minimap.viewHeight = this.$refs.treeContainer.clientHeight;
+      const surface = this.$refs.exportSurface || document.getElementById("tree-export-surface");
+      const container = this.$refs.treeContainer;
+      if (surface && container) {
+        this.minimap.treeWidth = surface.offsetWidth;
+        this.minimap.treeHeight = surface.offsetHeight;
+        this.minimap.viewWidth = container.clientWidth;
+        this.minimap.viewHeight = container.clientHeight;
         this.updateMinimap();
       }
     },
@@ -887,7 +929,8 @@ export default {
   color: var(--text);
   margin-top: 0;
   background: transparent;
-  min-height: 100vh;
+  height: 100%;
+  overflow: hidden;
   position: relative;
 }
 
@@ -1058,27 +1101,40 @@ a:hover {
 .tree-pan-zoom-container {
   width: 100%;
   max-width: 100%;
-  height: calc(100vh - 110px);
+  height: calc(100vh - 102px);
   overflow: auto;
   position: relative;
   text-align: center;
   scroll-behavior: auto !important;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.tree-pan-zoom-container::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.tree-pan-zoom-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+.tree-pan-zoom-container::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 99px;
 }
 
 .tree-wrapper {
   display: inline-block;
   margin: 0 auto;
-  text-align: center;
+  text-align: left;
   vertical-align: top;
 }
 
 .tree-canvas {
-  transform-origin: top center;
+  transform-origin: top left;
   display: inline-block;
   min-width: max-content;
-  margin: 0 auto;
+  margin: 0;
 }
 
 .tree-export-surface {
@@ -1154,16 +1210,16 @@ a:hover {
   cursor: pointer;
 }
 .download-tree-btn {
-  right: 16px;
+  right: 22px;
   top: 80px;
 }
 .customize-tree-btn {
-  right: 16px;
+  right: 22px;
   top: 132px;
 }
 .share-tree-btn-wrap {
   position: fixed;
-  right: 16px;
+  right: 22px;
   top: 184px;
   z-index: 11;
 }
@@ -1182,8 +1238,8 @@ a:hover {
 
 .view-controls {
   position: fixed;
-  right: 16px;
-  bottom: 56px;
+  right: 22px;
+  bottom: 52px;
   z-index: 11;
   display: flex;
   flex-direction: column;

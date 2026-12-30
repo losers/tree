@@ -1,5 +1,9 @@
 <template>
-  <div style="min-height: 100vh" class="selections-wrapper bloodline-app" :class="isDark ? 'theme-dark' : 'theme-light'">
+  <div
+    style="min-height: 100vh"
+    class="selections-wrapper bloodline-app"
+    :class="[isDark ? 'theme-dark' : 'theme-light', { 'is-tree-layout': isTreeView }]"
+  >
     <!-- Top Navigation Bar wrapper: synced with sidebar so title & page content share the exact same center -->
     <div
       class="navbar-outer"
@@ -79,6 +83,7 @@
 
       <div
         class="content-area"
+        :class="{ 'is-tree-layout': isTreeView }"
         :style="{ 'margin-left': isCollapsed ? '68px' : '240px' }"
       >
         <router-view></router-view>
@@ -86,7 +91,7 @@
     </div>
 
     <!-- Mobile Router View -->
-    <div v-else class="content-area is-mobile">
+    <div v-else class="content-area is-mobile" :class="{ 'is-tree-layout': isTreeView }">
       <router-view class="h100"></router-view>
     </div>
   </div>
@@ -140,6 +145,10 @@ export default {
     isModalActive() {
       const name = this.$route.name;
       return name === 'MemberData' || name === 'SubMemberData';
+    },
+    isTreeView() {
+      const name = this.$route.name;
+      return name === 'Tree' || name === 'MemberData' || name === 'Subtrees' || name === 'SubMemberData';
     }
   },
   components: {
@@ -318,6 +327,20 @@ export default {
 .content-area.is-mobile {
   margin-left: 0 !important;
   padding: 76px 12px 48px;
+}
+.selections-wrapper.is-tree-layout {
+  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
+}
+.content-area.is-tree-layout {
+  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 68px 0 34px;
+}
+.content-area.is-mobile.is-tree-layout {
+  padding: 68px 0 34px;
 }
 
 .title {
