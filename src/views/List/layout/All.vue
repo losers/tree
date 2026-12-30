@@ -178,8 +178,8 @@ export default {
 .family-card {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
+  justify-content: center;
+  gap: 8px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -203,7 +203,7 @@ export default {
 
 .card-top {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
 }
 
@@ -221,11 +221,17 @@ export default {
   flex-shrink: 0;
 }
 
-.family-icon.is-featured,
 .card-active .family-icon {
   background: var(--primary-soft);
   border-color: var(--primary-border);
   color: var(--primary);
+}
+
+.family-icon.is-featured,
+.card-active .family-icon.is-featured {
+  background: #000000;
+  border: 1px solid #d4af37;
+  color: #f5c542;
 }
 
 .family-info {
@@ -257,9 +263,9 @@ export default {
   gap: 4px;
   font-size: 11px;
   font-weight: 600;
-  color: var(--primary);
-  background: var(--primary-soft);
-  border: 1px solid var(--primary-border);
+  color: #f5c542;
+  background: #000000;
+  border: 1px solid #d4af37;
   padding: 2px 7px;
   border-radius: 6px;
   white-space: nowrap;
@@ -277,8 +283,7 @@ export default {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
+  padding-left: 52px;
 }
 
 .status-tag,

@@ -331,7 +331,7 @@
 
           <div class="mt-5 text-center" style="color: var(--text-subtle);">
             Any Trouble ? 
-            <a href="mailto:hello@bloodline.app" style="color: #4f8ef7; font-weight: bold; margin-left: 5px;">hello@bloodline.app</a>
+            <a href="mailto:bloodline@losers.org.in" style="color: #4f8ef7; font-weight: bold; margin-left: 5px;">bloodline@losers.org.in</a>
           </div>
         </div>
       </transition>

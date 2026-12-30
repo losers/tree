@@ -43,7 +43,7 @@
             </p>
             <p style="color: grey">
               ( In case if you still face problem, Mail to
-              "bloodline.helpline@gmail.com" and we can have quick one-on-one
+              "bloodline@losers.org.in" and we can have quick one-on-one
               session to fix this )
             </p>
           </div>

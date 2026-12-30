@@ -63,26 +63,6 @@
               </button>
             </form>
           </div>
-
-          <!-- Simple Feature Chips -->
-          <div class="hero-chips">
-            <span class="hero-chip" v-if="totalFamiliesCount > 0">
-              <i class="icofont-users-alt-2"></i>
-              {{ totalFamiliesCount.toLocaleString() }} families
-            </span>
-            <span class="hero-chip">
-              <i class="icofont-lock"></i>
-              Private PIN lock
-            </span>
-            <span class="hero-chip">
-              <i class="icofont-share"></i>
-              Easy view sharing
-            </span>
-            <span class="hero-chip">
-              <i class="icofont-ui-calendar"></i>
-              Birthdays &amp; events
-            </span>
-          </div>
         </div>
       </section>
 
@@ -128,7 +108,7 @@
             <span class="footer-brand-name">Bloodline</span>
           </div>
           <div class="footer-links">
-            <a href="mailto:hello@bloodline.app"><i class="icofont-envelope"></i> Help</a>
+            <a href="mailto:bloodline@losers.org.in"><i class="icofont-envelope"></i> Help</a>
             <a href="#">Privacy</a>
             <a href="#">Terms</a>
           </div>
@@ -416,7 +396,7 @@ body.theme-dark .hero-section,
 
 .hero-search-wrap {
   max-width: 500px;
-  margin: 0 auto 22px;
+  margin: 0 auto;
 }
 
 .hero-search-form {
@@ -470,30 +450,6 @@ body.theme-dark .hero-section,
 .search-clear-btn:hover {
   color: var(--text);
   border-color: var(--border-strong);
-}
-
-.hero-chips {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.hero-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: 8px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-.hero-chip i {
-  color: var(--primary);
-  font-size: 14px;
 }
 
 /* Families List */

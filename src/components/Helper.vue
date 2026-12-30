@@ -12,10 +12,10 @@
       we will be hearing you at
     </h4>
     <a class="email"
-      ><span style="color: indianred">bloodline</span>.helpline@gmail.com</a
+      ><span style="color: indianred">bloodline</span>@losers.org.in</a
     >
     <a
-      href="mailto:bloodline.helpline@gmail.com?subject=My thoughts over Bloodline App"
+      href="mailto:bloodline@losers.org.in?subject=My thoughts over Bloodline App"
       class="btn mt-3"
       style="
         border: solid 1px indianred;

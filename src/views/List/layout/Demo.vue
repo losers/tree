@@ -9,7 +9,7 @@
         <h4 class="banner-title">Want to add an example tree?</h4>
         <p class="banner-text">
           Create a normal family tree, then email the family name to
-          <a href="mailto:hello@bloodline.app" class="banner-link">hello@bloodline.app</a>.
+          <a href="mailto:bloodline@losers.org.in" class="banner-link">bloodline@losers.org.in</a>.
         </p>
       </div>
     </div>
@@ -184,8 +184,8 @@ export default {
 .family-card {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
+  justify-content: center;
+  gap: 8px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -204,7 +204,7 @@ export default {
 
 .card-top {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
 }
 
@@ -257,8 +257,7 @@ export default {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
+  padding-left: 52px;
 }
 
 .status-tag {
