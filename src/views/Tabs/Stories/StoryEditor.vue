@@ -117,14 +117,54 @@
           </span>
         </div>
 
-        <!-- Story Details (at bottom to keep writing focused) -->
+        <!-- Compact Story Details Bar (expand only what you need) -->
         <div ref="detailsSection" class="meta-section">
-          <div class="meta-grid">
-            <!-- Who is writing this story? (Family members only) -->
-            <div class="meta-field">
-              <label class="meta-label">
-                Who is writing this story? <span class="req">*</span>
-              </label>
+          <div class="meta-chip-bar">
+            <button
+              type="button"
+              class="meta-chip"
+              :class="{ active: openMeta === 'author', 'needs-attention': !form.author_id && triedPublish }"
+              @click="toggleMeta('author')"
+            >
+              <i class="icofont-ui-user"></i>
+              <span>{{ form.author_name ? 'By ' + form.author_name : 'Select author *' }}</span>
+            </button>
+
+            <button
+              type="button"
+              class="meta-chip"
+              :class="{ active: openMeta === 'date', filled: !!form.story_date }"
+              @click="toggleMeta('date')"
+            >
+              <i class="icofont-ui-calendar"></i>
+              <span>{{ form.story_date ? formatStoryDate(form.story_date) : 'Date' }}</span>
+            </button>
+
+            <button
+              type="button"
+              class="meta-chip"
+              :class="{ active: openMeta === 'tags', filled: form.tagged_members.length > 0 }"
+              @click="toggleMeta('tags')"
+            >
+              <i class="icofont-tags"></i>
+              <span>{{ form.tagged_members.length ? form.tagged_members.length + ' tagged' : 'Tag people' }}</span>
+            </button>
+
+            <button
+              type="button"
+              class="meta-chip"
+              :class="{ active: openMeta === 'mood' }"
+              @click="toggleMeta('mood')"
+            >
+              <i :class="currentMoodMeta.icon"></i>
+              <span>{{ form.mood || 'Memory' }}</span>
+            </button>
+          </div>
+
+          <!-- Single Active Field Drawer -->
+          <div v-if="openMeta" class="meta-expand-box">
+            <div v-if="openMeta === 'author'" class="meta-expand-inner">
+              <label class="meta-label">Who is writing this story? <span class="req">*</span></label>
               <vSelect
                 v-model="selectedAuthorOption"
                 :options="memberOptions"
@@ -134,8 +174,7 @@
               />
             </div>
 
-            <!-- Optional Date -->
-            <div class="meta-field">
+            <div v-else-if="openMeta === 'date'" class="meta-expand-inner">
               <label class="meta-label">When did it happen? <span class="opt">(optional)</span></label>
               <div class="date-row">
                 <input
@@ -157,23 +196,19 @@
               </div>
             </div>
 
-            <!-- Tag People -->
-            <div class="meta-field meta-full">
-              <label class="meta-label">
-                <i class="icofont-tags"></i> Tag people in this story <span class="opt">(optional)</span>
-              </label>
+            <div v-else-if="openMeta === 'tags'" class="meta-expand-inner">
+              <label class="meta-label">Tag people in this story <span class="opt">(optional)</span></label>
               <vSelect
                 v-model="selectedTaggedOptions"
                 :options="memberOptions"
                 multiple
-                placeholder="Search and tag family members..."
+                placeholder="Search family members..."
                 class="dark-vselect"
                 @input="onTaggedChange"
               />
             </div>
 
-            <!-- Mood / Chapter -->
-            <div class="meta-field meta-full">
+            <div v-else-if="openMeta === 'mood'" class="meta-expand-inner">
               <label class="meta-label">Story type</label>
               <div class="mood-pills">
                 <button
@@ -211,7 +246,9 @@ import {
   countWords,
   computeReadTime,
   stripHtmlToText,
+  formatStoryDate,
   formatRelativeTime,
+  getMoodMeta,
 } from "@/util/stories";
 
 export default {
@@ -233,6 +270,8 @@ export default {
       lastSavedAt: null,
       selectedAuthorOption: null,
       selectedTaggedOptions: [],
+      openMeta: null,
+      triedPublish: false,
       confirmDiscard: false,
       hydrated: false,
       form: {
@@ -283,6 +322,9 @@ export default {
     hasContent() {
       return !!(this.form.title.trim() || stripHtmlToText(this.form.content_html));
     },
+    currentMoodMeta() {
+      return getMoodMeta(this.form.mood);
+    },
     saveStatusIcon() {
       if (this.saveStatus === "saved") return "icofont-check-circled";
       if (this.saveStatus === "dirty") return "icofont-clock-time";
@@ -322,7 +364,11 @@ export default {
     this.flushSave();
   },
   methods: {
+    formatStoryDate,
     formatRelativeTime,
+    toggleMeta(panel) {
+      this.openMeta = this.openMeta === panel ? null : panel;
+    },
     async initEditor() {
       this.hydrated = true;
       if (!this.isEditable) {
@@ -432,6 +478,7 @@ export default {
     },
     selectMood(moodId) {
       this.form.mood = moodId;
+      this.openMeta = null;
       this.scheduleSave();
     },
     clearDate() {
@@ -535,6 +582,8 @@ export default {
         return;
       }
       if (!this.form.author_id || !authorName) {
+        this.triedPublish = true;
+        this.openMeta = "author";
         this.errorMsg = "Please select which family member is writing this story.";
         this.$nextTick(() => {
           if (this.$refs.detailsSection && this.$refs.detailsSection.scrollIntoView) {
@@ -768,25 +817,62 @@ export default {
 }
 
 .meta-section {
-  margin-top: 22px;
-  padding-top: 20px;
+  margin-top: 16px;
+  padding-top: 14px;
   border-top: 1px solid var(--border);
 }
 
-.meta-grid {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 14px;
+.meta-chip-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
-.meta-field {
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+}
+.meta-chip:hover {
+  border-color: var(--primary);
+  color: var(--text);
+}
+.meta-chip.filled {
+  color: var(--text);
+  background: var(--surface-2);
+}
+.meta-chip.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.meta-chip.needs-attention {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.meta-expand-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.meta-expand-inner {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-}
-.meta-full {
-  grid-column: 1 / -1;
+  gap: 8px;
 }
 
 .meta-label {

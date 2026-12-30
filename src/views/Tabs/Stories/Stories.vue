@@ -2,16 +2,25 @@
   <div class="stories-page">
     <!-- Top Header -->
     <div class="stories-header">
-      <div>
-        <h2 class="page-title">Stories</h2>
-        <p class="page-sub">Family memories, traditions, and moments worth keeping</p>
-      </div>
+      <h2 class="page-title">Stories</h2>
       <div class="header-actions">
+        <button
+          v-if="!loading && stories.length > 0"
+          type="button"
+          class="btn-outline-flat"
+          :class="{ 'is-active': showFilters || activeFilterCount > 0 }"
+          @click="showFilters = !showFilters"
+          title="Filter stories"
+        >
+          <i class="icofont-filter"></i>
+          <span>Filter<template v-if="activeFilterCount > 0"> ({{ activeFilterCount }})</template></span>
+        </button>
         <ShareButton
           type="stories"
           label="Family Stories"
           message="Read our family stories on Bloodline (view only, no PIN needed):"
-          compact
+          iconOnly
+          buttonTitle="Share stories"
         />
         <router-link
           v-if="isEditable"
@@ -19,7 +28,7 @@
           class="btn-primary-flat"
         >
           <i class="icofont-pen-alt-2"></i>
-          <span>Write a Story</span>
+          <span>Write</span>
         </router-link>
       </div>
     </div>
@@ -63,8 +72,8 @@
       </div>
     </section>
 
-    <!-- Filters Bar -->
-    <section v-if="!loading && stories.length > 0" class="filters-card">
+    <!-- Filters Bar (hidden by default for a simple homepage) -->
+    <section v-if="!loading && stories.length > 0 && showFilters" class="filters-card">
       <div class="filters-top-row">
         <div class="search-wrap">
           <i class="icofont-search-2 search-icon"></i>
@@ -252,20 +261,6 @@
         </div>
       </article>
     </div>
-
-    <!-- Quick Prompt Strip under populated feed for editors -->
-    <section v-if="isEditable && !loading && stories.length > 0" class="bottom-prompts">
-      <span class="bottom-prompts-label">Story ideas:</span>
-      <button
-        v-for="prompt in prompts.slice(0, 3)"
-        :key="prompt.title"
-        type="button"
-        class="prompt-chip small"
-        @click="startFromPrompt(prompt)"
-      >
-        + {{ prompt.title }}
-      </button>
-    </section>
   </div>
 </template>
 
@@ -302,6 +297,7 @@ export default {
       search: "",
       activeMood: "All",
       filterMember: null,
+      showFilters: false,
       moods: STORY_MOODS,
       prompts: STORY_PROMPTS,
     };
@@ -337,6 +333,13 @@ export default {
         !!this.filterMember &&
         String(this.filterMember.value) === String(this.viewerMember.value)
       );
+    },
+    activeFilterCount() {
+      let count = 0;
+      if ((this.search || "").trim()) count++;
+      if (this.activeMood !== "All") count++;
+      if (this.filterMember) count++;
+      return count;
     },
     filteredStories() {
       const q = (this.search || "").trim().toLowerCase();
@@ -522,9 +525,11 @@ export default {
   font-weight: 500;
   cursor: pointer;
 }
-.btn-outline-flat:hover {
+.btn-outline-flat:hover,
+.btn-outline-flat.is-active {
   border-color: var(--primary);
   color: var(--primary);
+  background: var(--primary-soft);
 }
 
 /* Drafts */
