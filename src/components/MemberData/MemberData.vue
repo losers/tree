@@ -100,6 +100,60 @@
               <div class="profile-full-name" v-if="data.name && data.name !== data.short_name">
                 {{ data.name }}
               </div>
+
+              <!-- Async Relation to Default Viewer (shown only when viewer is selected) -->
+              <div
+                v-if="viewerMember && (isSelfViewer || relationLoading || relationName)"
+                class="viewer-relation-wrap"
+                @click.stop
+              >
+                <span v-if="isSelfViewer" class="viewer-self-pill">
+                  <i class="icofont-ui-user"></i> You
+                </span>
+
+                <span v-else-if="relationLoading" class="viewer-relation-loading">
+                  <span class="spinner-border spinner-border-sm rel-spinner"></span>
+                  <span>Checking relation...</span>
+                </span>
+
+                <div v-else-if="relationName" class="viewer-relation-row">
+                  <button
+                    type="button"
+                    class="viewer-relation-link"
+                    @click="openInRelationFinder"
+                    :title="'Open in Find Relation (' + viewerMember.label + ' ? ' + (data.short_name || data.name) + ')'"
+                  >
+                    <span class="viewer-relation-text">Your <strong>{{ relationName }}</strong></span>
+                    <i class="icofont-arrow-right viewer-relation-arrow"></i>
+                  </button>
+
+                  <div class="rel-lang-anchor">
+                    <button
+                      type="button"
+                      class="rel-lang-btn"
+                      @click.stop="showRelLangMenu = !showRelLangMenu"
+                      :title="'Language: ' + relationLangLabel + ' (click to change default)'"
+                      :aria-label="'Change relation language (current: ' + relationLangLabel + ')'"
+                    >
+                      <i class="icofont-globe"></i>
+                    </button>
+
+                    <div v-if="showRelLangMenu" class="rel-lang-menu" @click.stop>
+                      <button
+                        v-for="item in relationLangs"
+                        :key="item.id"
+                        type="button"
+                        class="rel-lang-option"
+                        :class="{ active: relationLang === item.id }"
+                        @click="selectRelationLang(item.id)"
+                      >
+                        <span>{{ item.label }}</span>
+                        <i v-if="relationLang === item.id" class="icofont-check"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <!-- Badges Row -->
@@ -269,6 +323,7 @@ import Actions from "./Actions";
 import Algos from "@/algos/analytics/relation-finder";
 import Store from "@/store/index";
 import ShareButton from "@/components/ShareButton";
+import { RELATION_LANGS, loadRelationLang, saveRelationLang, getRelationLangLabel } from "@/util/viewer";
 
 Vue.use(VModal, {
   dynamic: true,
@@ -326,7 +381,15 @@ export default {
       activeTab: null,
       touchStartY: null,
       touchCurrentY: null,
-      isDraggingDown: false
+      isDraggingDown: false,
+      relationName: "",
+      relationLoading: false,
+      relationTree: null,
+      relationGenders: null,
+      relationLang: loadRelationLang(),
+      relationLangs: RELATION_LANGS,
+      showRelLangMenu: false,
+      relationReqSeq: 0
     };
   },
   watch: {
@@ -335,6 +398,21 @@ export default {
         if (val) {
           this.showUpload = true;
         }
+      }
+    },
+    viewerId() {
+      this.computeViewerRelation();
+    },
+    viewerMember(newVal, oldVal) {
+      const newId = newVal ? String(newVal.value) : null;
+      const oldId = oldVal ? String(oldVal.value) : null;
+      if (newId !== oldId) {
+        this.computeViewerRelation();
+      }
+    },
+    treeDataRef() {
+      if (this.viewerMember && !this.relationName && !this.relationLoading) {
+        this.computeViewerRelation();
       }
     }
   },
@@ -346,6 +424,21 @@ export default {
       get() {
         return Store.state.view_only;
       }
+    },
+    viewerId() {
+      return Store.getters.getViewerId;
+    },
+    viewerMember() {
+      return Store.getters.getViewerMember;
+    },
+    treeDataRef() {
+      return Store.getters.getTreeData;
+    },
+    isSelfViewer() {
+      return !!this.viewerId && !!this.id && String(this.id) === String(this.viewerId);
+    },
+    relationLangLabel() {
+      return getRelationLangLabel(this.relationLang);
     },
     currentTab: {
       get() {
@@ -393,6 +486,10 @@ export default {
         this.loading = false;
       });
 
+    // Async relation lookup against selected default viewer
+    document.addEventListener("click", this.closeRelLangMenu);
+    this.computeViewerRelation();
+
     // Image data API
     axios
       .get(
@@ -415,7 +512,109 @@ export default {
         }
       });
   },
+  beforeDestroy() {
+    document.removeEventListener("click", this.closeRelLangMenu);
+  },
   methods: {
+    closeRelLangMenu() {
+      if (this.showRelLangMenu) {
+        this.showRelLangMenu = false;
+      }
+    },
+    computeViewerRelation() {
+      const seq = ++this.relationReqSeq;
+      this.relationName = "";
+      this.relationTree = null;
+      this.relationGenders = null;
+
+      if (!this.viewerMember || !this.viewerId || !this.id || this.isSelfViewer) {
+        this.relationLoading = false;
+        return;
+      }
+
+      const mainTree = Store.getters.getTreeData;
+      if (!mainTree || !mainTree.id) {
+        this.relationLoading = false;
+        return;
+      }
+
+      let relTree = null;
+      try {
+        relTree = Algos.getRelationTree(mainTree, this.viewerId, this.id);
+      } catch (e) {
+        this.relationLoading = false;
+        return;
+      }
+
+      if (!relTree || !relTree.id) {
+        this.relationLoading = false;
+        return;
+      }
+
+      const allIds = [];
+      Algos.getAllIds(relTree, allIds);
+      if (!allIds.length) {
+        this.relationLoading = false;
+        return;
+      }
+
+      this.relationLoading = true;
+      axios
+        .post(ProdData.getHostURL() + "/analytics/" + this.surname, allIds)
+        .then((response) => {
+          if (seq !== this.relationReqSeq) return;
+          this.relationTree = relTree;
+          this.relationGenders = response.data;
+          this.updateRelationName();
+        })
+        .catch(() => {
+          if (seq !== this.relationReqSeq) return;
+          this.relationName = "";
+        })
+        .finally(() => {
+          if (seq !== this.relationReqSeq) return;
+          this.relationLoading = false;
+        });
+    },
+    updateRelationName() {
+      if (!this.relationTree || !this.relationGenders || !this.viewerId || !this.id) {
+        this.relationName = "";
+        return;
+      }
+      try {
+        this.relationName = Algos.findRelationName(
+          this.relationTree,
+          this.relationGenders,
+          this.viewerId,
+          this.id,
+          this.relationLang
+        );
+      } catch (e) {
+        this.relationName = "";
+      }
+    },
+    selectRelationLang(lang) {
+      this.relationLang = lang;
+      saveRelationLang(lang);
+      this.showRelLangMenu = false;
+      this.updateRelationName();
+    },
+    openInRelationFinder() {
+      if (!this.viewerId || !this.id) return;
+      const surname = this.surname;
+      const p1 = String(this.viewerId);
+      const p2 = String(this.id);
+      const lang = this.relationLang;
+      this.open = false;
+      this.$emit("close");
+      this.$router
+        .push({
+          name: "RelationFinder",
+          params: { id: surname },
+          query: { p1, p2, lang }
+        })
+        .catch(() => {});
+    },
     uploadImage() {
       this.loadingUpload = true;
       let params = {};
@@ -853,6 +1052,141 @@ export default {
   color: var(--text-subtle);
   margin-top: 3px;
   font-weight: 500;
+}
+
+.viewer-relation-wrap {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.viewer-self-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.viewer-relation-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-subtle);
+}
+
+.rel-spinner {
+  width: 12px !important;
+  height: 12px !important;
+  border-width: 1.5px !important;
+}
+
+.viewer-relation-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.viewer-relation-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--primary-border);
+  background: var(--primary-soft);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.viewer-relation-link strong {
+  color: var(--primary);
+  font-weight: 700;
+}
+.viewer-relation-link:hover {
+  border-color: var(--primary);
+}
+.viewer-relation-arrow {
+  font-size: 14px;
+  color: var(--primary);
+  transition: transform 0.15s ease;
+}
+.viewer-relation-link:hover .viewer-relation-arrow {
+  transform: translateX(2px);
+}
+
+.rel-lang-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.rel-lang-btn {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.rel-lang-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.rel-lang-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 120px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rel-lang-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.rel-lang-option:hover {
+  background: var(--surface-2);
+}
+.rel-lang-option.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
 }
 
 /* Badges Row */

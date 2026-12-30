@@ -118,6 +118,7 @@ import TreeChart from "@/components/TreeChart";
 import ShareButton from "@/components/ShareButton";
 import axios from "axios";
 import ProData from "@/data";
+import { loadRelationLang, saveRelationLang } from "@/util/viewer";
 
 export default {
   data() {
@@ -131,14 +132,19 @@ export default {
       loading: true,
       p: {},
       lang_selection: false,
-      lang: "western",
+      lang: loadRelationLang(),
       opts: false,
       hydratedFromQuery: false,
       p1ManuallySet: false,
+      suppressLangSave: false,
     };
   },
   watch: {
-    lang() {
+    lang(newLang) {
+      if (!this.suppressLangSave) {
+        saveRelationLang(newLang);
+      }
+      this.suppressLangSave = false;
       if (this.tree && this.tree.response) {
         this.rName();
       }
@@ -185,7 +191,10 @@ export default {
       if (!m1 || !m2) return;
 
       if (lang && ["western", "telugu", "hindi", "tamil", "kannada"].includes(lang)) {
-        this.lang = lang;
+        if (this.lang !== lang) {
+          this.suppressLangSave = true;
+          this.lang = lang;
+        }
       }
       this.p1 = m1;
       this.p2 = m2;

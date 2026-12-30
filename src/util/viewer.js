@@ -37,3 +37,43 @@ export function saveViewerId(surname, memberId) {
     // ignore storage errors
   }
 }
+
+export const RELATION_LANGS = [
+  { id: "western", label: "English" },
+  { id: "telugu", label: "Telugu" },
+  { id: "hindi", label: "Hindi" },
+  { id: "tamil", label: "Tamil" },
+  { id: "kannada", label: "Kannada" },
+];
+
+const RELATION_LANG_KEY = "bloodline_relation_lang";
+
+export function loadRelationLang() {
+  try {
+    if (typeof window !== "undefined" && window.localStorage) {
+      const saved = localStorage.getItem(RELATION_LANG_KEY);
+      if (saved && RELATION_LANGS.some((l) => l.id === saved)) {
+        return saved;
+      }
+    }
+  } catch (e) {
+    // ignore storage errors
+  }
+  return "western";
+}
+
+export function saveRelationLang(lang) {
+  if (!RELATION_LANGS.some((l) => l.id === lang)) return;
+  try {
+    if (typeof window !== "undefined" && window.localStorage) {
+      localStorage.setItem(RELATION_LANG_KEY, lang);
+    }
+  } catch (e) {
+    // ignore storage errors
+  }
+}
+
+export function getRelationLangLabel(lang) {
+  const found = RELATION_LANGS.find((l) => l.id === lang);
+  return found ? found.label : "English";
+}
