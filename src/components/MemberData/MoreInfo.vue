@@ -103,21 +103,6 @@
         </a>
       </div>
     </div>
-
-    <!-- Personal Timeline CTA Banner -->
-    <router-link
-      :to="{ name: 'PersonTimeline', params: { member: id } }"
-      class="timeline-cta-banner"
-    >
-      <div class="timeline-cta-icon">
-        <i class="icofont-sand-clock"></i>
-      </div>
-      <div class="timeline-cta-body">
-        <div class="timeline-cta-title">Personal Timeline</div>
-        <div class="timeline-cta-sub">See life events</div>
-      </div>
-      <i class="icofont-arrow-right timeline-cta-arrow"></i>
-    </router-link>
   </div>
 </template>
 

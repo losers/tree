@@ -136,16 +136,15 @@
             <!-- Quick Action Shortcuts Bar -->
             <div class="quick-shortcuts-bar mt-3">
               <!-- Share Member Shortcut -->
-              <div class="quick-action-item" v-if="id">
-                <ShareButton
-                  type="member"
-                  :params="{ memberId: id }"
-                  :label="(data.short_name || data.name || 'Member') + ' Profile'"
-                  :message="'View ' + (data.short_name || data.name || 'this member') + ' in our family tree (view only, no PIN needed):'"
-                  compact
-                  buttonText="Share"
-                />
-              </div>
+              <ShareButton
+                v-if="id"
+                variant="circle"
+                type="member"
+                :params="{ memberId: id }"
+                :label="(data.short_name || data.name || 'Member') + ' Profile'"
+                :message="'View ' + (data.short_name || data.name || 'this member') + ' in our family tree (view only, no PIN needed):'"
+                buttonText="Share"
+              />
 
               <!-- Personal Timeline Shortcut -->
               <router-link
@@ -184,19 +183,6 @@
                 </div>
                 <span class="quick-label">Email</span>
               </a>
-
-              <!-- Edit Shortcut -->
-              <button
-                v-if="cookeyStatus && !view_only"
-                class="quick-action-item"
-                @click="addMember(2, data)"
-                title="Edit Details"
-              >
-                <div class="quick-icon-circle icon-edit">
-                  <i class="icofont-edit"></i>
-                </div>
-                <span class="quick-label">Edit</span>
-              </button>
             </div>
           </div>
 

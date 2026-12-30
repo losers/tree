@@ -1,6 +1,19 @@
 <template>
-  <span class="share-btn-wrap">
+  <span class="share-btn-wrap" :class="{ 'is-circle-wrap': variant === 'circle' }">
     <button
+      v-if="variant === 'circle'"
+      type="button"
+      class="circle-share-btn"
+      @click="openModal"
+      :title="buttonTitle"
+    >
+      <div class="circle-icon-box">
+        <i class="icofont-share"></i>
+      </div>
+      <span class="circle-label">{{ buttonText }}</span>
+    </button>
+    <button
+      v-else
       type="button"
       class="share-trigger-btn"
       :class="{ 'is-icon-only': iconOnly, 'is-compact': compact }"
@@ -96,6 +109,7 @@ export default {
     buttonTitle: { type: String, default: "Share view-only link" },
     iconOnly: { type: Boolean, default: false },
     compact: { type: Boolean, default: false },
+    variant: { type: String, default: "button" },
   },
   data() {
     return {
@@ -193,6 +207,42 @@ export default {
 <style scoped>
 .share-btn-wrap {
   display: inline-flex;
+}
+
+.circle-share-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.circle-icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.circle-share-btn:hover .circle-icon-box {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.circle-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-subtle);
 }
 
 .share-trigger-btn {

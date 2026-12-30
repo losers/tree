@@ -162,100 +162,84 @@
               <div class="mb-2">Admin PIN and View-Only PIN cannot be same</div>
             </div>
 
-            <!-- Family Share Link (View-Only) -->
+            <!-- Family Share Links (View-Only, Scoped) -->
             <div class="mt-4 pt-3 border-top-dark">
-              <div class="d-flex align-items-center justify-content-between mb-2">
-                <label class="form-label m-0" style="font-weight: 600; color: #4f8ef7; font-size: 16px;">
-                  <i class="icofont-share mr-1"></i> Family Share Link
+              <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-2">
+                <label class="form-label m-0" style="font-weight: 600; color: var(--primary); font-size: 16px;">
+                  <i class="icofont-share mr-1"></i> Share Links
                 </label>
-                <button
-                  v-if="share.token && !share.showConfirmDelete"
-                  type="button"
-                  class="btn-revoke-text"
-                  @click="share.showConfirmDelete = true"
-                >
-                  <i class="icofont-trash mr-1"></i> Turn off Link
-                </button>
               </div>
 
-              <p class="text-muted mb-3" style="font-size: 13.5px;">
-                Anyone with this link gets instant view-only access without a PIN.
+              <p class="mb-3" style="font-size: 13.5px; color: var(--text-muted);">
+                Create view-only links for your family tree or any feature. Relatives can open them without a PIN.
               </p>
 
-              <!-- Loading Indicator -->
-              <div v-if="share.loading" class="text-center py-2">
-                <div class="spinner-border spinner-border-sm" style="color: #4f8ef7;"></div>
-              </div>
-
-              <!-- Active Share Link -->
-              <div v-else-if="share.token">
-                <div class="input-group">
-                  <input
-                    type="text"
-                    class="form-control dark-input"
-                    style="font-family: monospace; font-size: 13.5px;"
-                    :value="shareUrl"
-                    readonly
-                    @click="$event.target.select()"
-                  />
-                  <div class="input-group-append">
-                    <button
-                      type="button"
-                      class="btn copy-share-btn"
-                      @click="copyShareLink"
-                    >
-                      <i :class="share.copied ? 'icofont-check text-success' : 'icofont-ui-copy'"></i>
-                      <span class="ml-1">{{ share.copied ? 'Copied' : 'Copy' }}</span>
-                    </button>
-                  </div>
-                </div>
-
-                <!-- Turn off Confirmation (Inline, Minimal) -->
-                <div v-if="share.showConfirmDelete" class="revoke-inline-bar mt-2 d-flex align-items-center justify-content-between p-2 flex-wrap gap-2">
-                  <span class="text-danger" style="font-size: 13px;">
-                    Turn off this link immediately?
-                  </span>
-                  <div>
-                    <button
-                      type="button"
-                      class="btn btn-danger btn-sm py-1 px-3 mr-2"
-                      :disabled="share.isDeleting"
-                      @click="deleteShareLink"
-                      style="border-radius: 8px; font-size: 12px;"
-                    >
-                      <span v-if="share.isDeleting" class="spinner-border spinner-border-sm mr-1"></span>
-                      Yes, Turn off
-                    </button>
-                    <button
-                      type="button"
-                      class="btn btn-secondary btn-sm py-1 px-2"
-                      :disabled="share.isDeleting"
-                      @click="share.showConfirmDelete = false"
-                      style="border-radius: 8px; font-size: 12px;"
-                    >
-                      Cancel
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Empty State: One-click button -->
-              <div v-else>
+              <!-- Create New Share Link Row -->
+              <div class="share-create-row mb-3">
+                <select v-model="share.newType" class="form-control dark-input share-type-select">
+                  <option v-for="t in shareTargets" :key="t.value" :value="t.value">{{ t.label }}</option>
+                </select>
+                <select v-model="share.newExpiry" class="form-control dark-input share-expiry-select">
+                  <option :value="null">Never expires</option>
+                  <option :value="7">7 days</option>
+                  <option :value="30">30 days</option>
+                </select>
                 <button
                   type="button"
                   class="btn-generate-simple"
-                  @click="generateShareLink"
+                  @click="createNewShareLink"
                   :disabled="share.isGenerating"
                 >
-                  <span v-if="share.isGenerating" class="spinner-border spinner-border-sm mr-2"></span>
-                  <i v-else class="icofont-link mr-2"></i> Create Share Link
+                  <span v-if="share.isGenerating" class="spinner-border spinner-border-sm mr-1"></span>
+                  <i v-else class="icofont-plus mr-1"></i> Create Link
                 </button>
               </div>
 
               <!-- Error Alert -->
-              <div v-if="share.error" class="text-danger mt-2" style="font-size: 13px;">
+              <div v-if="share.error" class="mb-3" style="color: var(--danger); font-size: 13px;">
                 <i class="icofont-warning mr-1"></i> {{ share.error }}
               </div>
+
+              <!-- Loading -->
+              <div v-if="share.loading" class="text-center py-2">
+                <div class="spinner-border spinner-border-sm"></div>
+              </div>
+
+              <!-- Active Links List -->
+              <div v-else-if="share.links.length > 0" class="share-links-list">
+                <div v-for="link in share.links" :key="link.id" class="share-link-item">
+                  <div class="share-link-meta">
+                    <div class="share-link-top">
+                      <span class="share-link-badge">{{ targetLabel(link.target && link.target.type) }}</span>
+                      <span class="share-link-label">{{ link.label }}</span>
+                    </div>
+                    <div class="share-link-sub">
+                      <span>{{ link.access_count || 0 }} views</span>
+                      <span>•</span>
+                      <span>{{ link.expires_at ? 'Expires ' + formatShareDate(link.expires_at) : 'Never expires' }}</span>
+                    </div>
+                  </div>
+                  <div class="share-link-actions">
+                    <button type="button" class="share-mini-btn primary" @click="copyLinkItem(link)">
+                      <i :class="share.copiedId === link.id ? 'icofont-check' : 'icofont-ui-copy'"></i>
+                      <span>{{ share.copiedId === link.id ? 'Copied' : 'Copy' }}</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="share-mini-btn danger"
+                      :disabled="share.deletingId === link.id"
+                      @click="revokeLinkItem(link)"
+                      title="Turn off link"
+                    >
+                      <i class="icofont-trash"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <p v-else style="font-size: 13px; color: var(--text-subtle); margin: 0;">
+                No active share links yet.
+              </p>
             </div>
 
             <h4 class="contact-details" style="color: var(--primary); font-weight: 600;">
