@@ -423,7 +423,6 @@ export default {
     },
     viewerId() {
       this.computeViewerRelation();
-    this.fetchThoughts();
     },
     viewerMember(newVal, oldVal) {
       const newId = newVal ? String(newVal.value) : null;
@@ -511,6 +510,7 @@ export default {
     // Async relation lookup against selected default viewer
     document.addEventListener("click", this.closeRelLangMenu);
     this.computeViewerRelation();
+    this.fetchThoughts();
 
     // Image data API
     axios
