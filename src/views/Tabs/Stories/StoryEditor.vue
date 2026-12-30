@@ -85,108 +85,7 @@
           @input="scheduleSave"
         />
 
-        <!-- Author & Meta -->
-        <div class="meta-grid">
-          <!-- Who is writing this story? -->
-          <div class="meta-field meta-wide">
-            <label class="meta-label">
-              Who is writing this story? <span class="req">*</span>
-            </label>
-            <div v-if="!useCustomAuthor" class="author-row">
-              <div class="author-select-wrap">
-                <vSelect
-                  v-model="selectedAuthorOption"
-                  :options="memberOptions"
-                  placeholder="Pick yourself from family..."
-                  class="dark-vselect"
-                  @input="onAuthorSelect"
-                />
-              </div>
-              <button
-                type="button"
-                class="meta-toggle-btn"
-                @click="enableCustomAuthor"
-                title="Type a name not in the tree"
-              >
-                Other name
-              </button>
-            </div>
-            <div v-else class="author-row">
-              <input
-                v-model="form.author_name"
-                type="text"
-                class="meta-input"
-                placeholder="Type your name..."
-                maxlength="100"
-                @input="scheduleSave"
-              />
-              <button
-                type="button"
-                class="meta-toggle-btn"
-                @click="useCustomAuthor = false"
-              >
-                Pick member
-              </button>
-            </div>
-          </div>
-
-          <!-- Optional Date -->
-          <div class="meta-field">
-            <label class="meta-label">When did it happen? <span class="opt">(optional)</span></label>
-            <div class="date-row">
-              <input
-                v-model="form.story_date"
-                type="date"
-                class="meta-input"
-                @input="scheduleSave"
-              />
-              <button
-                v-if="form.story_date"
-                type="button"
-                class="date-clear-btn"
-                @click="clearDate"
-                title="Clear date"
-                aria-label="Clear date"
-              >
-                <i class="icofont-close-line"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- Tag People -->
-          <div class="meta-field meta-full">
-            <label class="meta-label">
-              <i class="icofont-tags"></i> Tag people in this story <span class="opt">(optional)</span>
-            </label>
-            <vSelect
-              v-model="selectedTaggedOptions"
-              :options="memberOptions"
-              multiple
-              placeholder="Search and tag family members..."
-              class="dark-vselect"
-              @input="onTaggedChange"
-            />
-          </div>
-
-          <!-- Mood / Chapter -->
-          <div class="meta-field meta-full">
-            <label class="meta-label">Story type</label>
-            <div class="mood-pills">
-              <button
-                v-for="m in moods"
-                :key="m.id"
-                type="button"
-                class="mood-pill"
-                :class="{ active: form.mood === m.id }"
-                @click="selectMood(m.id)"
-              >
-                <i :class="m.icon"></i> {{ m.label }}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Rich Text Editor -->
+        <!-- Rich Text Editor (immediately after title for focused writing) -->
         <div class="rte-section">
           <RichTextEditor
             ref="rte"
@@ -196,7 +95,7 @@
           />
         </div>
 
-        <!-- Bottom Word Count & Info -->
+        <!-- Word Count & Discard Row -->
         <div class="editor-footer">
           <span class="word-stat">
             {{ wordCount }} {{ wordCount === 1 ? "word" : "words" }} · {{ readTime }} min read
@@ -216,6 +115,80 @@
               <button type="button" class="btn-link-subtle" @click="confirmDiscard = false">No</button>
             </template>
           </span>
+        </div>
+
+        <!-- Story Details (at bottom to keep writing focused) -->
+        <div ref="detailsSection" class="meta-section">
+          <div class="meta-grid">
+            <!-- Who is writing this story? (Family members only) -->
+            <div class="meta-field">
+              <label class="meta-label">
+                Who is writing this story? <span class="req">*</span>
+              </label>
+              <vSelect
+                v-model="selectedAuthorOption"
+                :options="memberOptions"
+                placeholder="Select family member..."
+                class="dark-vselect"
+                @input="onAuthorSelect"
+              />
+            </div>
+
+            <!-- Optional Date -->
+            <div class="meta-field">
+              <label class="meta-label">When did it happen? <span class="opt">(optional)</span></label>
+              <div class="date-row">
+                <input
+                  v-model="form.story_date"
+                  type="date"
+                  class="meta-input"
+                  @input="scheduleSave"
+                />
+                <button
+                  v-if="form.story_date"
+                  type="button"
+                  class="date-clear-btn"
+                  @click="clearDate"
+                  title="Clear date"
+                  aria-label="Clear date"
+                >
+                  <i class="icofont-close-line"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Tag People -->
+            <div class="meta-field meta-full">
+              <label class="meta-label">
+                <i class="icofont-tags"></i> Tag people in this story <span class="opt">(optional)</span>
+              </label>
+              <vSelect
+                v-model="selectedTaggedOptions"
+                :options="memberOptions"
+                multiple
+                placeholder="Search and tag family members..."
+                class="dark-vselect"
+                @input="onTaggedChange"
+              />
+            </div>
+
+            <!-- Mood / Chapter -->
+            <div class="meta-field meta-full">
+              <label class="meta-label">Story type</label>
+              <div class="mood-pills">
+                <button
+                  v-for="m in moods"
+                  :key="m.id"
+                  type="button"
+                  class="mood-pill"
+                  :class="{ active: form.mood === m.id }"
+                  @click="selectMood(m.id)"
+                >
+                  <i :class="m.icon"></i> {{ m.label }}
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -258,7 +231,6 @@ export default {
       saveTimer: null,
       saveStatus: "idle", // idle | dirty | saved
       lastSavedAt: null,
-      useCustomAuthor: false,
       selectedAuthorOption: null,
       selectedTaggedOptions: [],
       confirmDiscard: false,
@@ -422,9 +394,6 @@ export default {
         : [];
       this.form.mood = data.mood || "Memory";
 
-      if (!this.form.author_id && this.form.author_name) {
-        this.useCustomAuthor = true;
-      }
       this.syncMemberSelections();
     },
     syncMemberSelections() {
@@ -434,7 +403,10 @@ export default {
         if (found) {
           this.selectedAuthorOption = found;
           this.form.author_name = found.label;
-          this.useCustomAuthor = false;
+        } else {
+          this.selectedAuthorOption = null;
+          this.form.author_id = "";
+          this.form.author_name = "";
         }
       }
       if (this.form.tagged_members.length) {
@@ -450,12 +422,6 @@ export default {
         this.form.author_id = "";
         this.form.author_name = "";
       }
-      this.scheduleSave();
-    },
-    enableCustomAuthor() {
-      this.useCustomAuthor = true;
-      this.selectedAuthorOption = null;
-      this.form.author_id = "";
       this.scheduleSave();
     },
     onTaggedChange(options) {
@@ -564,12 +530,17 @@ export default {
         this.errorMsg = "Please add a title for your story.";
         return;
       }
-      if (!authorName) {
-        this.errorMsg = "Please tell us who is writing this story.";
-        return;
-      }
       if (!plain) {
         this.errorMsg = "Please write your story before publishing.";
+        return;
+      }
+      if (!this.form.author_id || !authorName) {
+        this.errorMsg = "Please select which family member is writing this story.";
+        this.$nextTick(() => {
+          if (this.$refs.detailsSection && this.$refs.detailsSection.scrollIntoView) {
+            this.$refs.detailsSection.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        });
         return;
       }
 
@@ -783,25 +754,29 @@ export default {
 .title-input {
   width: 100%;
   border: none;
-  border-bottom: 1px solid var(--border);
   background: transparent;
   color: var(--text);
   font-size: 28px;
   font-weight: 800;
   line-height: 1.25;
-  padding: 4px 0 14px;
-  margin-bottom: 18px;
+  padding: 4px 0 16px;
+  margin-bottom: 4px;
   outline: none;
 }
 .title-input::placeholder {
   color: var(--text-subtle);
 }
 
+.meta-section {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
 .meta-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
+  grid-template-columns: 1.3fr 1fr;
   gap: 14px;
-  margin-bottom: 20px;
 }
 
 .meta-field {
@@ -828,16 +803,10 @@ export default {
   color: var(--text-subtle);
 }
 
-.author-row,
 .date-row {
   display: flex;
   align-items: center;
   gap: 8px;
-}
-
-.author-select-wrap {
-  flex: 1 1 auto;
-  min-width: 0;
 }
 
 .meta-input {
@@ -854,23 +823,6 @@ export default {
 }
 .meta-input:focus {
   border-color: var(--primary);
-}
-
-.meta-toggle-btn {
-  flex-shrink: 0;
-  padding: 7px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface-2);
-  color: var(--text-muted);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.meta-toggle-btn:hover {
-  border-color: var(--primary);
-  color: var(--primary);
 }
 
 .date-clear-btn {
