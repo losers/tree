@@ -56,7 +56,7 @@
         </div>
         <div class="action-details">
           <div class="action-title">View Parent Tree</div>
-          <div class="action-sub">Explore connected lineage tree</div>
+          <div class="action-sub">Open their family tree</div>
         </div>
         <i class="icofont-external-link action-arrow"></i>
       </div>
@@ -103,7 +103,7 @@
         </div>
         <div class="action-details">
           <div class="action-title">View Parent Tree</div>
-          <div class="action-sub">Explore connected lineage tree</div>
+          <div class="action-sub">Open their family tree</div>
         </div>
         <i class="icofont-external-link action-arrow"></i>
       </div>
@@ -228,21 +228,21 @@ export default {
   display: flex;
   align-items: center;
   gap: 14px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-2);
+  border: 1px solid var(--surface-2);
   border-radius: 16px;
   padding: 12px 16px;
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  backdrop-filter: blur(12px);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  
   user-select: none;
 }
 
 .action-card:hover {
   transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--surface-2);
   border-color: rgba(79, 142, 247, 0.35);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  
 }
 
 .action-card:active {
@@ -267,7 +267,7 @@ export default {
 
 .icon-child {
   background: rgba(46, 213, 115, 0.15);
-  color: #2ed573;
+  color: var(--primary);
   border: 1px solid rgba(46, 213, 115, 0.3);
 }
 
@@ -297,7 +297,7 @@ export default {
 
 .icon-delete {
   background: rgba(255, 71, 87, 0.12);
-  color: #ff4757;
+  color: var(--danger);
   border: 1px solid rgba(255, 71, 87, 0.3);
 }
 
@@ -307,27 +307,27 @@ export default {
 }
 
 .action-title {
-  color: #ffffff;
+  color: var(--text);
   font-size: 14.5px;
   font-weight: 600;
   line-height: 1.25;
 }
 
 .action-sub {
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--text-muted);
   font-size: 12px;
   margin-top: 2px;
 }
 
 .action-arrow {
-  color: rgba(255, 255, 255, 0.3);
+  color: var(--text-subtle);
   font-size: 16px;
   transition: transform 0.25s ease, color 0.25s ease;
 }
 
 .action-card:hover .action-arrow {
   transform: translateX(3px);
-  color: #ffffff;
+  color: var(--text);
 }
 
 /* Admin Unlock Card */
@@ -336,8 +336,8 @@ export default {
 }
 
 .unlock-inner {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-2);
+  border: 1px solid var(--surface-2);
   border-radius: 20px;
 }
 
@@ -346,7 +346,7 @@ export default {
   height: 50px;
   border-radius: 50%;
   background: rgba(79, 142, 247, 0.15);
-  color: #4f8ef7;
+  color: var(--primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -355,9 +355,9 @@ export default {
 }
 
 .admin-pin-input {
-  background: rgba(0, 0, 0, 0.3) !important;
+  background: var(--surface-2) !important;
   border: 1px solid rgba(79, 142, 247, 0.3) !important;
-  color: #fff !important;
+  color: var(--text) !important;
   font-size: 20px;
   letter-spacing: 6px;
   border-radius: 12px;
@@ -367,12 +367,12 @@ export default {
 }
 
 .admin-pin-input:focus {
-  border-color: #4f8ef7 !important;
-  box-shadow: 0 0 15px rgba(79, 142, 247, 0.4) !important;
+  border-color: var(--primary) !important;
+  
 }
 
 .my-btn {
-  background: linear-gradient(135deg, #4f8ef7, #a78bfa);
+  background: var(--primary);
   color: #fff;
   border: none;
   font-weight: 600;
@@ -383,6 +383,6 @@ export default {
 
 .my-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(79, 142, 247, 0.4);
+  
 }
 </style>

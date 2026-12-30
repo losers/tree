@@ -13,7 +13,7 @@
           {{ payload.formData.isEdit ? "Update Event" : "Create Event" }}
         </h3>
         <p class="form-subtitle">
-          {{ payload.formData.isEdit ? "Modify this family memory" : "Capture a milestone on the timeline" }}
+          {{ payload.formData.isEdit ? "Edit this memory" : "Add a family memory" }}
         </p>
       </div>
     </div>
@@ -174,7 +174,7 @@ export default {
       presetChips: [
         { emoji: "🎂", title: "Birthday Celebration", desc: "Celebrated another blessed year with family!" },
         { emoji: "💍", title: "Wedding Anniversary", desc: "Celebrating love, togetherness, and beautiful years of marriage." },
-        { emoji: "🎓", title: "Graduation", desc: "Proud milestone achieving graduation and academic success!" },
+        { emoji: "🎓", title: "Graduation", desc: "Finished school and graduated!" },
         { emoji: "🏡", title: "New Home", desc: "Housewarming celebration and new family beginnings." },
         { emoji: "✈️", title: "Family Vacation", desc: "Memorable holiday trip together creating lifelong memories." },
         { emoji: "👶", title: "Newborn Arrival", desc: "Welcomed our newest beloved family blessing into the world!" }
@@ -307,16 +307,16 @@ export default {
 /* Main Form Card */
 .timeline-form-card {
   position: relative;
-  background: rgba(15, 20, 36, 0.94);
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface);
+  
+  
+  border: 1px solid var(--border);
   border-radius: 24px;
   padding: 28px 24px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  color: #fff;
+  
+  color: var(--text);
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   text-align: left !important;
 }
 
@@ -328,8 +328,8 @@ export default {
   width: 140px;
   height: 140px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(79, 142, 247, 0.3), rgba(167, 139, 250, 0.1), transparent 70%);
-  filter: blur(20px);
+  background: none;
+  
   pointer-events: none;
 }
 
@@ -353,21 +353,21 @@ export default {
   width: 44px;
   height: 44px;
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(79, 142, 247, 0.25), rgba(167, 139, 250, 0.25));
+  background: var(--surface-2);
   border: 1px solid rgba(79, 142, 247, 0.4);
-  color: #60a5fa;
+  color: var(--primary);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 20px;
   flex-shrink: 0;
-  box-shadow: 0 4px 16px rgba(79, 142, 247, 0.2);
+  
 }
 
 .form-main-title {
   font-size: 22px;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--text);
   letter-spacing: -0.3px;
   margin: 0;
   text-align: left;
@@ -375,7 +375,7 @@ export default {
 
 .form-subtitle {
   font-size: 13px;
-  color: #94a3b8;
+  color: var(--text-subtle);
   margin: 3px 0 0 0;
   text-align: left;
 }
@@ -394,7 +394,7 @@ export default {
   text-transform: uppercase;
   font-weight: 700;
   letter-spacing: 0.8px;
-  color: #a78bfa;
+  color: var(--primary);
   text-align: left;
 }
 
@@ -411,21 +411,21 @@ export default {
   gap: 6px;
   padding: 6px 12px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #cbd5e1;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .preset-chip:hover {
   background: rgba(79, 142, 247, 0.15);
   border-color: rgba(79, 142, 247, 0.4);
-  color: #fff;
+  color: var(--text);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(79, 142, 247, 0.2);
+  
 }
 
 .chip-emoji {
@@ -443,12 +443,12 @@ export default {
   align-items: center;
   font-size: 12.5px;
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--text-muted);
   margin-bottom: 6px;
 }
 
 .required-star {
-  color: #f43f5e;
+  color: var(--primary);
   margin-left: 4px;
 }
 
@@ -461,15 +461,15 @@ export default {
 
 .modern-input-box {
   background: rgba(10, 14, 26, 0.7);
-  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  border: 1.5px solid var(--border);
   border-radius: 14px;
   padding: 4px 14px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .modern-input-box:focus-within {
-  border-color: #4f8ef7;
-  box-shadow: 0 0 0 3px rgba(79, 142, 247, 0.25);
+  border-color: var(--primary);
+  
 }
 
 .form-native-input {
@@ -477,13 +477,13 @@ export default {
   background: transparent;
   border: none;
   outline: none;
-  color: #fff;
+  color: var(--text);
   font-size: 14.5px;
   padding: 8px 0;
 }
 
 .form-native-input::placeholder {
-  color: rgba(255, 255, 255, 0.3);
+  color: var(--text-subtle);
 }
 
 .date-native {
@@ -514,16 +514,16 @@ export default {
 
 .timeline-vselect .vs__search,
 .timeline-vselect .vs__search:focus {
-  color: #fff !important;
+  color: var(--text) !important;
   font-size: 14px;
   margin: 4px 0 !important;
 }
 
 .timeline-vselect .vs__selected {
-  background: linear-gradient(135deg, rgba(79, 142, 247, 0.3), rgba(167, 139, 250, 0.3)) !important;
+  background: var(--surface-2) !important;
   border: 1px solid rgba(167, 139, 250, 0.4) !important;
   border-radius: 99px !important;
-  color: #fff !important;
+  color: var(--text) !important;
   font-size: 12.5px !important;
   padding: 3px 10px !important;
 }
@@ -539,24 +539,24 @@ export default {
 
 .timeline-vselect .vs__dropdown-menu {
   background: #141a2e !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid var(--border) !important;
   border-radius: 14px !important;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6) !important;
-  color: #fff !important;
+  
+  color: var(--text) !important;
   margin-top: 6px !important;
   padding: 6px 0 !important;
   max-height: 220px !important;
 }
 
 .timeline-vselect .vs__dropdown-option {
-  color: #cbd5e1 !important;
+  color: var(--text-muted) !important;
   padding: 10px 16px !important;
   font-size: 13.5px !important;
 }
 
 .timeline-vselect .vs__dropdown-option--highlight {
   background: rgba(79, 142, 247, 0.2) !important;
-  color: #60a5fa !important;
+  color: var(--primary) !important;
 }
 
 /* Actions Row */
@@ -582,13 +582,13 @@ export default {
 
 .btn-event-submit {
   flex: 2;
-  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  background: var(--primary);
   border: none;
   color: #fff;
-  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+  
 }
 .btn-event-submit:hover {
-  box-shadow: 0 6px 24px rgba(59, 130, 246, 0.6);
+  
   transform: translateY(-2px);
 }
 .btn-event-submit:disabled {
@@ -599,9 +599,9 @@ export default {
 
 .btn-event-cancel {
   flex: 1;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #cbd5e1;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
 }
 .btn-event-cancel:hover {
   background: rgba(255, 255, 255, 0.12);
@@ -611,10 +611,10 @@ export default {
 .btn-event-delete {
   background: rgba(239, 68, 68, 0.12);
   border: 1px solid rgba(239, 68, 68, 0.3);
-  color: #f87171;
+  color: var(--danger);
 }
 .btn-event-delete:hover {
   background: rgba(239, 68, 68, 0.25);
-  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3);
+  
 }
 </style>

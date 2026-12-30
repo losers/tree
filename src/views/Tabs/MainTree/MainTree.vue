@@ -75,144 +75,22 @@
         <!-- Called When No data is found -->
         <div v-if="tempData == undefined" class="tree-empty-state-container">
           <div class="empty-state-card">
-            <!-- Background-less Animated Family Tree Vector Illustration -->
-            <div class="empty-illustration-wrap">
-              <svg
-                class="empty-tree-svg"
-                viewBox="0 0 400 300"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <defs>
-                  <linearGradient id="treeTrunkGrad" x1="200" y1="280" x2="200" y2="60" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#10b981" />
-                    <stop offset="45%" stop-color="#3b82f6" />
-                    <stop offset="100%" stop-color="#8b5cf6" />
-                  </linearGradient>
-                  <linearGradient id="goldNodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#fbbf24" />
-                    <stop offset="100%" stop-color="#f59e0b" />
-                  </linearGradient>
-                  <linearGradient id="emeraldNodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#34d399" />
-                    <stop offset="100%" stop-color="#059669" />
-                  </linearGradient>
-                  <linearGradient id="purpleNodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#c084fc" />
-                    <stop offset="100%" stop-color="#7c3aed" />
-                  </linearGradient>
-                  <linearGradient id="blueNodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#60a5fa" />
-                    <stop offset="100%" stop-color="#2563eb" />
-                  </linearGradient>
-                  <radialGradient id="haloAmbientGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.32" />
-                    <stop offset="60%" stop-color="#10b981" stop-opacity="0.1" />
-                    <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
-                  </radialGradient>
-                  <filter id="svgGlowFilter" x="-30%" y="-30%" width="160%" height="160%">
-                    <feGaussianBlur stdDeviation="5" result="blur" />
-                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                  </filter>
-                </defs>
-
-                <!-- Ambient Radial Glow Behind Tree -->
-                <circle cx="200" cy="150" r="135" fill="url(#haloAmbientGlow)" class="ambient-halo" />
-
-                <!-- Ground Ripple Base -->
-                <path d="M130 275 Q200 290 270 275" stroke="rgba(255,255,255,0.18)" stroke-width="2" stroke-linecap="round" />
-                <path d="M160 286 Q200 295 240 286" stroke="rgba(255,255,255,0.08)" stroke-width="1.8" stroke-linecap="round" />
-
-                <!-- Tree Trunk & Main Branches -->
-                <path class="svg-branch branch-trunk" d="M200 275 C200 235, 200 205, 200 170" stroke="url(#treeTrunkGrad)" stroke-width="4.5" stroke-linecap="round" />
-                <path class="svg-branch branch-left" d="M200 205 C170 185, 125 175, 110 130" stroke="url(#treeTrunkGrad)" stroke-width="3" stroke-linecap="round" />
-                <path class="svg-branch branch-right" d="M200 205 C230 185, 275 175, 290 130" stroke="url(#treeTrunkGrad)" stroke-width="3" stroke-linecap="round" />
-                <path class="svg-branch branch-center" d="M200 170 C200 145, 200 120, 200 85" stroke="url(#treeTrunkGrad)" stroke-width="3.2" stroke-linecap="round" />
-                <path class="svg-branch branch-sub-left" d="M110 130 C95 100, 65 90, 52 65" stroke="url(#treeTrunkGrad)" stroke-width="2.2" stroke-linecap="round" />
-                <path class="svg-branch branch-sub-right" d="M290 130 C305 100, 335 90, 348 65" stroke="url(#treeTrunkGrad)" stroke-width="2.2" stroke-linecap="round" />
-
-                <!-- Floating Atmospheric Fireflies / Spores -->
-                <circle cx="145" cy="90" r="2.8" fill="#34d399" class="spore sp-1" />
-                <circle cx="255" cy="88" r="2.5" fill="#60a5fa" class="spore sp-2" />
-                <circle cx="165" cy="142" r="2.2" fill="#fbbf24" class="spore sp-3" />
-                <circle cx="235" cy="148" r="2.4" fill="#c084fc" class="spore sp-4" />
-                <circle cx="85" cy="115" r="2" fill="#34d399" class="spore sp-5" />
-                <circle cx="315" cy="110" r="2.2" fill="#f472b6" class="spore sp-6" />
-
-                <!-- Grandparent Node Left -->
-                <g class="float-node node-gp-left">
-                  <circle cx="52" cy="65" r="16" fill="#1e293b" stroke="url(#goldNodeGrad)" stroke-width="2" />
-                  <circle cx="52" cy="65" r="12" fill="url(#goldNodeGrad)" fill-opacity="0.18" />
-                  <circle cx="52" cy="62" r="3.5" fill="#fcd34d" />
-                  <path d="M45 71 C45 67, 48 66.5, 52 66.5 C56 66.5, 59 67, 59 71" stroke="#fcd34d" stroke-width="1.8" stroke-linecap="round" fill="none" />
-                </g>
-
-                <!-- Grandparent Node Right -->
-                <g class="float-node node-gp-right">
-                  <circle cx="348" cy="65" r="16" fill="#1e293b" stroke="url(#goldNodeGrad)" stroke-width="2" />
-                  <circle cx="348" cy="65" r="12" fill="url(#goldNodeGrad)" fill-opacity="0.18" />
-                  <circle cx="348" cy="62" r="3.5" fill="#fcd34d" />
-                  <path d="M341 71 C341 67, 344 66.5, 348 66.5 C352 66.5, 355 67, 355 71" stroke="#fcd34d" stroke-width="1.8" stroke-linecap="round" fill="none" />
-                </g>
-
-                <!-- Father Node Left -->
-                <g class="float-node node-father">
-                  <circle cx="110" cy="130" r="22" fill="#1e293b" stroke="url(#blueNodeGrad)" stroke-width="2.5" filter="url(#svgGlowFilter)" />
-                  <circle cx="110" cy="130" r="18" fill="url(#blueNodeGrad)" fill-opacity="0.22" />
-                  <circle cx="110" cy="125" r="5.2" fill="#93c5fd" />
-                  <path d="M100 140 C100 134, 105 133, 110 133 C115 133, 120 134, 120 140" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round" fill="none" />
-                </g>
-
-                <!-- Mother Node Right -->
-                <g class="float-node node-mother">
-                  <circle cx="290" cy="130" r="22" fill="#1e293b" stroke="url(#purpleNodeGrad)" stroke-width="2.5" filter="url(#svgGlowFilter)" />
-                  <circle cx="290" cy="130" r="18" fill="url(#purpleNodeGrad)" fill-opacity="0.22" />
-                  <circle cx="290" cy="125" r="5.2" fill="#f472b6" />
-                  <path d="M280 140 C280 134, 285 133, 290 133 C295 133, 300 134, 300 140" stroke="#f472b6" stroke-width="2.2" stroke-linecap="round" fill="none" />
-                </g>
-
-                <!-- YOU / Root Member Center Node (Glowing Crown Node) -->
-                <g class="float-node node-root-hero">
-                  <circle cx="200" cy="78" r="35" fill="none" stroke="#10b981" stroke-width="1.8" class="hero-pulse-ring" />
-                  <circle cx="200" cy="78" r="28" fill="#0f172a" stroke="url(#emeraldNodeGrad)" stroke-width="3" filter="url(#svgGlowFilter)" />
-                  <circle cx="200" cy="78" r="24" fill="url(#emeraldNodeGrad)" fill-opacity="0.25" />
-                  <circle cx="200" cy="72" r="7.5" fill="#6ee7b7" />
-                  <path d="M187 92 C187 84, 192 83, 200 83 C208 83, 213 84, 213 92" stroke="#6ee7b7" stroke-width="2.6" stroke-linecap="round" fill="none" />
-                  <!-- Crown / Star Accent -->
-                  <polygon points="200,49 203,55 209,56 205,60 206,66 200,63 194,66 195,60 191,56 197,55" fill="#fbbf24" class="crown-star" />
-                </g>
-              </svg>
+            <div class="empty-icon-circle">
+              <i class="icofont-tree"></i>
             </div>
+            <h2 class="empty-title">Start your family tree</h2>
+            <p class="empty-subtitle">Add yourself first. Then add parents, partners, and kids.</p>
 
-            <!-- Page Copy (Clean & Minimal) -->
-            <div class="empty-text-wrap">
-              <h2 class="empty-title">
-                Start Your Family Tree
-              </h2>
-              <p class="empty-subtitle">
-                Add yourself to plant the first root.
-              </p>
-            </div>
-
-            <!-- Add Root Button -->
             <div class="empty-action-wrap" v-if="is_session">
-              <touch-ripple
-                @click.native="dualPage(1)"
-                class="empty-btn-container"
-                :speed="1.1"
-              >
-                <button class="empty-add-btn">
-                  <span class="btn-shine"></span>
-                  <i class="icofont-plus-circle btn-icon"></i>
-                  <span class="btn-text">+ Add Yourself</span>
-                </button>
-              </touch-ripple>
+              <button class="empty-add-btn" @click="dualPage(1)">
+                <i class="icofont-plus"></i>
+                <span>Add Yourself</span>
+              </button>
             </div>
 
-            <!-- 4-digit Key Unlock (When viewing with no active session) -->
             <div v-else class="empty-key-box">
               <div class="key-card">
-                <label class="key-label">Enter 4-Digit Edit Key:</label>
+                <label class="key-label">Enter 4-digit PIN to edit:</label>
                 <div class="key-input-row">
                   <input
                     class="key-field"
@@ -229,7 +107,7 @@
                     :disabled="vloading"
                   >
                     <span class="spinner-border spinner-border-sm mr-1" v-show="vloading"></span>
-                    {{ retry ? "Retry" : "Unlock" }}
+                    {{ retry ? "Try again" : "Unlock" }}
                   </button>
                 </div>
               </div>
@@ -248,7 +126,7 @@
                 id="download-pic"
                 :disabled="puppyData.loader"
                 v-if="!puppyData.downloaded && numOfMembers > 1"
-                title="Download Tree Image"
+                title="Download image"
               >
                 <i class="icofont-download" v-if="!puppyData.loader"></i>
                 <div
@@ -274,7 +152,7 @@
                     color: puppyData.hide ? '#7ac142' : 'white',
                   }"
                 >
-                  Downloaded Sucessfully
+                  Saved
                 </div>
                 <!-- Ticker -->
                 <tick></tick>
@@ -285,7 +163,7 @@
                 class="btn customize-tree-btn"
                 @click="isCustomizerOpen = true"
                 id="customize-tree-btn"
-                title="Customize Tree"
+                title="Change look"
               >
                 <i class="icofont-paint"></i>
               </button>
@@ -293,10 +171,10 @@
 
             <!-- View Controls -->
             <div class="view-controls">
-              <button class="my-btn view-control-btn" @click="zoomIn" title="Zoom In">
+              <button class="my-btn view-control-btn" @click="zoomIn" title="Zoom in">
                 <i class="icofont-plus"></i>
               </button>
-              <button class="my-btn view-control-btn" @click="zoomOut" title="Zoom Out">
+              <button class="my-btn view-control-btn" @click="zoomOut" title="Zoom out">
                 <i class="icofont-minus"></i>
               </button>
             </div>
@@ -358,7 +236,7 @@
                         <i class="icofont-long-arrow-up guide-arrow-icon"></i>
                       </div>
                       <div class="guide-prompt-pill">
-                        Click on you to add your Parents / Children etc.,
+                        Click your card to add parents, partner, or kids
                       </div>
                     </div>
                   </div>
@@ -504,7 +382,7 @@ export default {
       get() {
         if (Store.state.allMembers) {
           if(Store.state.allMembers.length == 1){
-            bomb.fireworks();
+            // fireworks removed for performance
           }
           return Store.state.allMembers.length;
         }
@@ -663,7 +541,7 @@ export default {
         return;
       }
       const capturePromise = htmlToImage.toPng(exportSurface, {
-        backgroundColor: "#05060f",
+        backgroundColor: (document.body.classList.contains("theme-dark") ? "#0f172a" : "#f8fafc"),
         pixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
         skipFonts: true,
         cacheBust: false,
@@ -988,276 +866,113 @@ export default {
 </script>
 
 <style>
-.vsm--mobile-bg{
-  background: #ff5d5d !important;
-}
-.vsm--link_hover > i{
-  background-color: #ff5d5d !important;
-}
 .o-auto {
   overflow: auto;
 }
-/* Modern Animated Empty State */
+
+#app {
+  text-align: center;
+  color: var(--text);
+  margin-top: 0;
+  background: var(--bg);
+  min-height: 100vh;
+  position: relative;
+}
+
+#app .name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+a:hover {
+  text-decoration: none !important;
+}
+
+/* Empty State */
 .tree-empty-state-container {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: calc(100vh - 120px);
-  padding: 32px 16px 48px 16px;
-  box-sizing: border-box;
-}
-
-@media (max-width: 768px) {
-  .tree-empty-state-container {
-    min-height: calc(100vh - 90px);
-    padding: 16px 12px 36px 12px;
-  }
+  min-height: calc(100vh - 140px);
+  padding: 24px 16px;
 }
 
 .empty-state-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 36px 28px;
+  max-width: 420px;
+  width: 100%;
   text-align: center;
-  max-width: 580px;
-  width: 100%;
 }
 
-.empty-illustration-wrap {
-  width: 100%;
-  max-width: 360px;
-  position: relative;
-  margin-bottom: 16px;
-}
-
-@media (max-width: 576px) {
-  .empty-illustration-wrap {
-    max-width: 290px;
-    margin-bottom: 10px;
-  }
-}
-
-.empty-tree-svg {
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.45));
-}
-
-/* SVG Node Float & Pulse Keyframes */
-@keyframes heroFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
-}
-
-@keyframes slowFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
-}
-
-@keyframes reverseFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(5px); }
-}
-
-@keyframes heroPulseRing {
-  0% {
-    r: 28px;
-    opacity: 0.85;
-    stroke-width: 2px;
-  }
-  50% {
-    r: 40px;
-    opacity: 0.2;
-    stroke-width: 1.2px;
-  }
-  100% {
-    r: 45px;
-    opacity: 0;
-    stroke-width: 0.5px;
-  }
-}
-
-@keyframes ambientGlowPulse {
-  0%, 100% { opacity: 0.7; transform: scale(1); }
-  50% { opacity: 0.95; transform: scale(1.05); }
-}
-
-@keyframes sporeBlink {
-  0%, 100% { opacity: 0.2; transform: translateY(0); }
-  50% { opacity: 0.9; transform: translateY(-4px); }
-}
-
-@keyframes starSpin {
-  0%, 100% { transform: scale(1) rotate(0deg); }
-  50% { transform: scale(1.2) rotate(15deg); }
-}
-
-.ambient-halo {
-  transform-origin: 200px 150px;
-  animation: ambientGlowPulse 5s ease-in-out infinite;
-}
-
-.hero-pulse-ring {
-  animation: heroPulseRing 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-
-.node-root-hero {
-  transform-origin: 200px 78px;
-  animation: heroFloat 3.5s ease-in-out infinite;
-}
-
-.crown-star {
-  transform-origin: 200px 58px;
-  animation: starSpin 4s ease-in-out infinite;
-}
-
-.node-father {
-  transform-origin: 110px 130px;
-  animation: slowFloat 4s ease-in-out infinite;
-}
-
-.node-mother {
-  transform-origin: 290px 130px;
-  animation: reverseFloat 4.2s ease-in-out infinite;
-}
-
-.node-gp-left {
-  transform-origin: 52px 65px;
-  animation: slowFloat 3.8s ease-in-out infinite 0.5s;
-}
-
-.node-gp-right {
-  transform-origin: 348px 65px;
-  animation: reverseFloat 4.5s ease-in-out infinite 0.3s;
-}
-
-.spore {
-  animation: sporeBlink 2.8s ease-in-out infinite;
-}
-.sp-1 { animation-delay: 0.2s; }
-.sp-2 { animation-delay: 0.8s; }
-.sp-3 { animation-delay: 1.4s; }
-.sp-4 { animation-delay: 0.5s; }
-.sp-5 { animation-delay: 1.9s; }
-.sp-6 { animation-delay: 1.1s; }
-
-/* Empty Text Copy (Clean & Minimal) */
-.empty-text-wrap {
-  margin-bottom: 24px;
+.empty-icon-circle {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
 }
 
 .empty-title {
-  font-size: 26px;
-  font-weight: 800;
-  color: #f8fafc;
-  margin: 0 0 8px 0;
-  letter-spacing: -0.4px;
-  line-height: 1.25;
-}
-
-@media (max-width: 576px) {
-  .empty-title {
-    font-size: 21px;
-  }
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 8px;
 }
 
 .empty-subtitle {
   font-size: 14px;
-  color: #94a3b8;
-  line-height: 1.5;
-  margin: 0 auto;
+  color: var(--text-muted);
+  margin: 0 0 24px;
 }
 
-@media (max-width: 576px) {
-  .empty-subtitle {
-    font-size: 13px;
-  }
-}
-
-/* Empty Action CTA */
 .empty-action-wrap {
-  margin-bottom: 28px;
-  width: 100%;
   display: flex;
   justify-content: center;
 }
 
-.empty-btn-container {
-  display: inline-block;
-  max-width: 320px;
-  width: 100%;
-}
-
 .empty-add-btn {
-  width: 100%;
-  min-height: 52px;
-  padding: 14px 28px;
-  border-radius: 14px;
-  border: none;
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-  color: #ffffff;
-  font-size: 16px;
-  font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
+  padding: 11px 24px;
+  border-radius: 8px;
+  border: none;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.15) inset;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  position: relative;
-  overflow: hidden;
 }
 
 .empty-add-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 32px rgba(16, 185, 129, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.25) inset;
+  background: var(--primary-hover);
 }
 
-.empty-add-btn:active {
-  transform: translateY(0);
-  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
-}
-
-.btn-icon {
-  font-size: 20px;
-}
-
-@keyframes btnGleam {
-  0% { transform: translateX(-150%) rotate(25deg); }
-  35%, 100% { transform: translateX(250%) rotate(25deg); }
-}
-
-.btn-shine {
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 50%;
-  height: 200%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
-  animation: btnGleam 4s infinite;
-  pointer-events: none;
-}
-
-/* Key Unlock Box */
 .empty-key-box {
-  margin-bottom: 24px;
   width: 100%;
-  max-width: 360px;
 }
 
 .key-card {
-  background: rgba(15, 20, 36, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  padding: 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
   text-align: left;
 }
 
 .key-label {
-  font-size: 12px;
-  color: #94a3b8;
+  font-size: 13px;
+  color: var(--text-muted);
   margin-bottom: 8px;
   display: block;
 }
@@ -1269,10 +984,10 @@ export default {
 
 .key-field {
   flex: 1;
-  background: rgba(0, 0, 0, 0.4);
-  border: 1.5px solid rgba(255, 255, 255, 0.15);
-  border-radius: 10px;
-  color: #fff;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text);
   font-size: 16px;
   font-weight: 700;
   text-align: center;
@@ -1282,203 +997,56 @@ export default {
 }
 
 .key-field:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  border-color: var(--primary);
 }
 
 .key-submit-btn {
-  background: #10b981;
-  color: white;
+  background: var(--primary);
+  color: #ffffff;
   border: none;
-  border-radius: 10px;
-  padding: 8px 18px;
+  border-radius: 8px;
+  padding: 8px 16px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s ease;
-}
-
-.key-submit-btn:hover {
-  background: #059669;
 }
 
 .key-submit-btn.retry-btn {
-  background: #f59e0b;
+  background: var(--danger);
 }
 
-
-.object {
-  animation: MoveUpDown 1s linear infinite;
-  position: relative;
-  color: rgb(132, 129, 129);
-}
-
-@keyframes MoveUpDown {
-  0%,
-  100% {
-    top: -15px;
-  }
-  50% {
-    top: 0px;
-  }
-}
-
-/* First Member Onboarding Guide - Directly below root person */
+/* First member hint */
 .first-member-guide {
-  margin-top: 14px;
+  margin-top: 12px;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  animation: fadeIn 0.4s ease;
   user-select: none;
 }
 
 .guide-arrow-box {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 
 .guide-arrow-icon {
-  font-size: 30px;
-  color: #a78bfa;
-  animation: guideArrowBounce 1.5s ease-in-out infinite;
-  filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.7));
-}
-
-@keyframes guideArrowBounce {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
+  font-size: 24px;
+  color: var(--primary);
 }
 
 .guide-prompt-pill {
-  color: #e2e8f0;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.2px;
-  margin: 0;
-  padding: 10px 22px;
-  background: rgba(15, 20, 36, 0.85);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 999px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-}
-.f-21 {
-  font-size: 21px;
-}
-.f-31 {
-  font-size: 31px;
-}
-.f-26 {
-  font-size: 26px;
-}
-.f-1 {
-  flex: 1;
-}
-.flexy {
-  display: flex;
-  align-items: center;
-}
-
-a:hover {
-  text-decoration: none !important;
-}
-#app {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #fff;
-  margin-top: 0px;
-  background: #05060f;
-  min-height: 100vh;
-  position: relative;
-  font-family: 'Inter', sans-serif;
-}
-.tree-bg-glow {
-  position: fixed;
-  inset: 0;
-  background-color: #05060f;
-  z-index: -1;
-  pointer-events: none;
-  overflow: hidden;
-}
-.tree-bg-glow::before, .tree-bg-glow::after {
-  content: '';
-  position: absolute;
-  width: 800px;
-  height: 800px;
-  border-radius: 50%;
-  filter: blur(120px);
-  opacity: 0.5;
-  animation: floatBG 20s infinite alternate;
-}
-.tree-bg-glow::before {
-  background: radial-gradient(circle, var(--theme-glow-1, rgba(79, 142, 247, 0.4)), transparent 70%);
-  top: -200px;
-  left: -200px;
-}
-.tree-bg-glow::after {
-  background: radial-gradient(circle, var(--theme-glow-2, rgba(167, 139, 250, 0.3)), transparent 70%);
-  bottom: -200px;
-  right: -200px;
-  animation-delay: -10s;
-}
-
-@keyframes floatBG {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(200px, 100px) scale(1.2); }
-  100% { transform: translate(-100px, 200px) scale(0.9); }
-}
-.fade-in-up {
-  animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-#app .name {
-  font-weight: 700;
-  color: #fff;
-}
-h2 {
-  font-family: "Comfortaa", cursive;
-}
-.foot {
-  position: fixed;
-  left: 0;
-  bottom: 0px;
-  width: 100%;
-  margin-bottom: 0;
-  background: rgba(15, 17, 35, 0.85);
-  backdrop-filter: blur(24px);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 12px;
-  color: rgba(255,255,255,0.7);
+  color: var(--text);
   font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  text-align: center;
-  z-index: 10;
+  font-weight: 500;
+  padding: 8px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
 }
-.foot p {
-  margin: 0;
-}
-.foot a {
-  color: #fff !important;
-  margin: 0 0.5em;
-}
+
+/* Tree container */
 .tree-pan-zoom-container {
   width: 100%;
   max-width: 100%;
-  height: calc(100vh - 120px);
+  height: calc(100vh - 110px);
   overflow: auto;
   position: relative;
   text-align: center;
@@ -1486,38 +1054,158 @@ h2 {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
 }
+
 .tree-wrapper {
   display: inline-block;
   margin: 0 auto;
   text-align: center;
   vertical-align: top;
 }
+
 .tree-canvas {
   transform-origin: top center;
-  will-change: transform;
   display: inline-block;
   min-width: max-content;
   margin: 0 auto;
-  contain: layout style;
 }
+
+.tree-export-surface {
+  display: inline-block;
+  min-width: 100%;
+  box-sizing: border-box;
+  background: transparent;
+  position: relative;
+  padding: 10px 40px 60px;
+}
+
+/* Simple flat background patterns */
+.tree-export-surface.bg-detailing-none {
+  background-image: none;
+}
+.tree-export-surface.bg-detailing-dots,
+.tree-export-surface.bg-detailing-subtle-dots {
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.tree-export-surface.bg-detailing-grid,
+.tree-export-surface.bg-detailing-blueprint-grid {
+  background-size: 28px 28px;
+  background-color: var(--bg);
+  outline: 1px solid var(--border);
+}
+
+/* Simple Canvas Frames */
+.canvas-frame-overlay {
+  position: absolute;
+  inset: 12px;
+  pointer-events: none;
+  z-index: 1;
+}
+.frame-corner {
+  display: none;
+}
+.frame-type-ornate-gold,
+.frame-type-heritage-filigree,
+.frame-type-art-deco,
+.frame-type-mahogany-wood {
+  border: 2px solid var(--border-strong);
+  border-radius: 8px;
+}
+.frame-type-heritage-filigree {
+  border-style: double;
+  border-width: 4px;
+}
+.frame-type-art-deco {
+  border-color: var(--primary);
+}
+.frame-type-mahogany-wood {
+  border-width: 6px;
+}
+
+/* Action buttons (flat, uniform) */
+.download-tree-btn,
+.customize-tree-btn,
+.bottombtn {
+  position: fixed;
+  z-index: 11;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 10px !important;
+  height: 44px;
+  width: 44px;
+  padding: 0 !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 18px;
+  cursor: pointer;
+}
+.download-tree-btn {
+  right: 16px;
+  top: 80px;
+}
+.customize-tree-btn {
+  right: 16px;
+  top: 132px;
+}
+.bottombtn {
+  bottom: 56px;
+  left: 16px;
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  border-color: var(--primary) !important;
+}
+.download-tree-btn:hover,
+.customize-tree-btn:hover {
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
+}
+
+.view-controls {
+  position: fixed;
+  right: 16px;
+  bottom: 56px;
+  z-index: 11;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.view-control-btn {
+  padding: 0 !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 8px !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--surface) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--text) !important;
+  font-size: 16px;
+  cursor: pointer;
+}
+.view-control-btn:hover {
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
+}
+
 .minimap-container {
   position: fixed;
-  bottom: 80px;
-  right: 90px;
-  width: 170px;
-  height: 170px;
-  background: rgba(15, 17, 35, 0.85);
-  backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
+  bottom: 56px;
+  right: 68px;
+  width: 160px;
+  height: 160px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
   z-index: 10;
   display: flex;
   justify-content: center;
   align-items: center;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.4s ease-in-out;
+  transition: opacity 0.2s ease;
 }
 .minimap-container.minimap-visible {
   opacity: 1;
@@ -1527,366 +1215,8 @@ h2 {
   .minimap-container {
     width: 100px;
     height: 100px;
-    right: 80px; /* Keeps it slightly to the left of the view controls */
+    right: 64px;
   }
-}
-.minimap-viewport:active {
-  cursor: grabbing !important;
-}
-.table-data {
-  color: white;
-}
-#wrapper {
-  width: 100%;
-  height: 120px;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.fam-name {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 80%;
-  color: indianred;
-}
-
-/* Share Button In Mobile */
-.bottombtn {
-  position: fixed;
-  background: linear-gradient(135deg, #4f8ef7, #a78bfa) !important;
-  color: white !important;
-  bottom: 80px;
-  left: 24px;
-  right: auto !important;
-  height: 60px;
-  width: 60px;
-  border-radius: 60px;
-  z-index: 11;
-  border: none !important;
-  box-shadow: 0 10px 30px rgba(79, 142, 247, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 -4px 0 rgba(0, 0, 0, 0.2) !important;
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 24px;
-}
-.bottombtn:hover {
-  transform: scale(1.15) translateY(-5px) !important;
-  box-shadow: 0 15px 40px rgba(79, 142, 247, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.5), inset 0 -4px 0 rgba(0, 0, 0, 0.3) !important;
-}
-
-.download-tree-btn {
-  position: fixed;
-  right: 24px;
-  top: 100px;
-  font-size: 24px;
-  cursor: pointer;
-  z-index: 11;
-  background: linear-gradient(135deg, #4f8ef7, #a78bfa) !important;
-  color: white !important;
-  border-radius: 60px;
-  height: 64px;
-  width: 64px;
-  border: none !important;
-  box-shadow: 0 10px 30px rgba(79, 142, 247, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 -4px 0 rgba(0, 0, 0, 0.2) !important;
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.download-tree-btn:hover {
-  transform: scale(1.15) translateY(-5px) !important;
-  box-shadow: 0 15px 40px rgba(79, 142, 247, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.5), inset 0 -4px 0 rgba(0, 0, 0, 0.3) !important;
-}
-
-.customize-tree-btn {
-  position: fixed;
-  right: 24px;
-  top: 176px;
-  font-size: 26px;
-  cursor: pointer;
-  z-index: 11;
-  background: linear-gradient(135deg, #f43f5e 0%, #ec4899 22%, #a855f7 48%, #3b82f6 74%, #10b981 100%) !important;
-  color: #ffffff !important;
-  border-radius: 60px;
-  height: 64px;
-  width: 64px;
-  border: 2px solid rgba(255, 255, 255, 0.4) !important;
-  box-shadow: 0 10px 30px rgba(236, 72, 153, 0.45), 0 0 20px rgba(59, 130, 246, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.6), inset 0 -3px 0 rgba(0, 0, 0, 0.25) !important;
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.customize-tree-btn i {
-  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.4));
-}
-.customize-tree-btn:hover {
-  transform: scale(1.15) translateY(-5px) !important;
-  background: linear-gradient(135deg, #ff007a 0%, #9333ea 35%, #2563eb 70%, #10b981 100%) !important;
-  box-shadow: 0 16px 40px rgba(236, 72, 153, 0.65), 0 0 30px rgba(59, 130, 246, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.8) !important;
-}
-.customizer-btn-badge {
-  position: absolute;
-  bottom: -2px;
-  right: -2px;
-  font-size: 14px;
-  background: rgba(15, 17, 35, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
-  width: 24px;
-  height: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-}
-
-.tree-export-surface {
-  display: inline-block;
-  min-width: 100%;
-  box-sizing: border-box;
-  background: transparent;
-  box-shadow: none !important;
-  border: none;
-  position: relative;
-  padding: 10px 40px 60px;
-}
-
-/* Canvas Detailing Styles (Small, Subtle & Classy) */
-.tree-export-surface.bg-detailing-none {
-  background-image: none;
-}
-.tree-export-surface.bg-detailing-dots,
-.tree-export-surface.bg-detailing-subtle-dots {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.2px, transparent 1.2px);
-  background-size: 24px 24px;
-}
-.tree-export-surface.bg-detailing-stars,
-.tree-export-surface.bg-detailing-constellation {
-  background-image: 
-    radial-gradient(1px 1px at 25px 35px, rgba(255, 255, 255, 0.28), transparent),
-    radial-gradient(1.5px 1.5px at 75px 85px, rgba(167, 139, 250, 0.32), transparent),
-    radial-gradient(1px 1px at 140px 45px, rgba(79, 142, 247, 0.32), transparent),
-    radial-gradient(1.5px 1.5px at 195px 105px, rgba(255, 255, 255, 0.22), transparent);
-  background-size: 240px 160px;
-}
-.tree-export-surface.bg-detailing-grid,
-.tree-export-surface.bg-detailing-blueprint-grid {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 30px 30px;
-}
-
-/* Canvas Frame Styles (Fast, Native DOM Overlays with SVG Corner Motifs) */
-.canvas-frame-overlay {
-  position: absolute;
-  inset: 12px;
-  pointer-events: none;
-  z-index: 1;
-  box-sizing: border-box;
-}
-.frame-corner {
-  position: absolute;
-  width: 44px;
-  height: 44px;
-  pointer-events: none;
-}
-.frame-corner .corner-svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.frame-tl { top: -2px; left: -2px; }
-.frame-tr { top: -2px; right: -2px; }
-.frame-bl { bottom: -2px; left: -2px; }
-.frame-br { bottom: -2px; right: -2px; }
-
-/* 1. Royal Gold */
-.frame-type-ornate-gold {
-  border: 4px solid #f59e0b;
-  outline: 6px solid #78350f;
-  outline-offset: -10px;
-  box-shadow: inset 0 0 28px rgba(245, 158, 11, 0.3), 0 0 35px rgba(245, 158, 11, 0.25) !important;
-}
-.frame-type-ornate-gold .corner-path {
-  fill: #f59e0b;
-}
-.frame-type-ornate-gold .corner-dot {
-  fill: #fef08a;
-}
-
-/* 2. Vintage Filigree */
-.frame-type-heritage-filigree {
-  border: 3px double #fde047;
-  outline: 4px solid #581c87;
-  outline-offset: -8px;
-  box-shadow: inset 0 0 28px rgba(192, 132, 252, 0.25), 0 0 30px rgba(192, 132, 252, 0.2) !important;
-}
-.frame-type-heritage-filigree .corner-path {
-  fill: #ca8a04;
-}
-.frame-type-heritage-filigree .corner-dot {
-  fill: #fde047;
-}
-
-/* 3. Art Deco */
-.frame-type-art-deco {
-  border: 3px solid #eab308;
-  outline: 2px dashed rgba(234, 179, 8, 0.65);
-  outline-offset: -9px;
-  box-shadow: inset 0 0 25px rgba(234, 179, 8, 0.22), 0 0 25px rgba(234, 179, 8, 0.18) !important;
-}
-.frame-type-art-deco .corner-path {
-  fill: #ca8a04;
-}
-.frame-type-art-deco .corner-dot {
-  fill: #fef08a;
-}
-
-/* 4. Classic Wood */
-.frame-type-mahogany-wood {
-  border: 12px solid #290e02;
-  outline: 2.5px solid #ca8a04;
-  outline-offset: -12px;
-  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8), 0 10px 40px rgba(0, 0, 0, 0.6) !important;
-}
-.frame-type-mahogany-wood .corner-path {
-  fill: #ca8a04;
-}
-.frame-type-mahogany-wood .corner-dot {
-  fill: #fef08a;
-}
-
-.tree-bg-glow.anim-paused::before,
-.tree-bg-glow.anim-paused::after {
-  animation: none !important;
-}
-.tree-export-title-banner {
-  padding-top: 10px;
-  padding-bottom: 25px;
-  text-align: center;
-  position: relative;
-  z-index: 2;
-}
-.tree-export-family-crest {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--tree-accent-color, #4f8ef7);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-  margin-bottom: 8px;
-}
-.tree-export-family-crest .crest-icon {
-  font-size: 22px;
-}
-.tree-export-family-title {
-  font-family: "Comfortaa", cursive, sans-serif;
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  color: var(--tree-text-color, #ffffff);
-  text-shadow: var(--tree-text-shadow, 0 2px 10px rgba(0, 0, 0, 0.8));
-  margin: 0 0 8px;
-}
-.tree-export-decor-line {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  max-width: 320px;
-  margin: 0 auto;
-}
-.decor-line-left, .decor-line-right {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--tree-connector-color, #4f8ef7));
-}
-.decor-line-right {
-  background: linear-gradient(90deg, var(--tree-connector-color, #4f8ef7), transparent);
-}
-.decor-diamond {
-  color: var(--tree-connector-color, #4f8ef7);
-  font-size: 12px;
-  filter: var(--tree-connector-glow);
-}
-
-@media (max-width: 768px) {
-  .download-tree-btn {
-    top: 80px;
-    right: 16px;
-    height: 52px;
-    width: 52px;
-    font-size: 20px;
-  }
-  .customize-tree-btn {
-    top: 142px;
-    right: 16px;
-    height: 52px;
-    width: 52px;
-    font-size: 20px;
-  }
-  .tree-export-surface {
-    padding: 20px 20px 60px !important;
-  }
-  .tree-export-family-title {
-    font-size: 18px;
-    letter-spacing: 1px;
-  }
-}
-
-.my-btn {
-  background: linear-gradient(135deg, #4f8ef7, #a78bfa) !important;
-  border: none !important;
-  padding: 14px 40px !important;
-  border-radius: 16px !important;
-  box-shadow: 0 10px 30px rgba(79, 142, 247, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.3), inset 0 -4px 0 rgba(0, 0, 0, 0.2) !important;
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
-  color: #fff !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.5px;
-}
-.my-btn:hover {
-  transform: translateY(-4px) scale(1.05) !important;
-  box-shadow: 0 16px 40px rgba(79, 142, 247, 0.6), inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 -4px 0 rgba(0, 0, 0, 0.25) !important;
-}
-
-.view-controls {
-  position: fixed;
-  right: 24px;
-  left: auto;
-  bottom: 80px;
-  z-index: 11;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.view-control-btn {
-  padding: 0 !important;
-  width: 48px !important;
-  height: 48px !important;
-  border-radius: 50% !important;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: rgba(15, 17, 35, 0.8) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  color: rgba(255,255,255,0.7) !important;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
-  font-size: 20px;
-}
-.view-control-btn.pan-active {
-  background: linear-gradient(135deg, #4f8ef7, #a78bfa) !important;
-  color: white !important;
-  border: none !important;
-  box-shadow: 0 10px 30px rgba(79, 142, 247, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.3), inset 0 -4px 0 rgba(0, 0, 0, 0.2) !important;
 }
 
 .download-msg,
@@ -1895,94 +1225,67 @@ h2 {
   align-items: center;
   justify-content: center;
 }
-
 .download-msg {
-  background: #7ac142;
-  transition: all 1s linear;
+  background: var(--primary);
+  transition: opacity 0.2s ease;
   height: 30px;
-  border-radius: 10px 0px 0px 10px;
-  margin-right: -10px;
-  color: white;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 13px !important;
+  padding: 0 12px;
 }
 
-/* ==========================================================================
-   MainTree Light Theme Overrides
-   ========================================================================== */
-[data-theme="light"] #app,
-.theme-light #app {
-  color: #0f172a !important;
-  background: #f1f5f9 !important;
+.foot {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 8px;
+  color: var(--text-subtle);
+  font-size: 12px;
+  text-align: center;
+  z-index: 10;
+}
+.foot p {
+  margin: 0;
+}
+.foot a {
+  color: var(--primary) !important;
+  margin: 0 0.25em;
 }
 
-[data-theme="light"] .tree-bg-glow,
-.theme-light .tree-bg-glow {
-  background-color: #f1f5f9 !important;
+.f-21 { font-size: 21px; }
+.f-31 { font-size: 31px; }
+.f-26 { font-size: 26px; }
+.f-1 { flex: 1; }
+.flexy { display: flex; align-items: center; }
+.table-data { color: var(--text); }
+.fam-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 80%;
+  color: var(--danger);
+}
+#wrapper {
+  width: 100%;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vsm--mobile-bg {
+  background: var(--surface) !important;
+}
+.vsm--link_hover > i {
+  background-color: transparent !important;
 }
 
-[data-theme="light"] .tree-bg-glow::before,
-.theme-light .tree-bg-glow::before {
-  background: radial-gradient(circle, rgba(79, 142, 247, 0.15), transparent 70%);
-}
-
-[data-theme="light"] .tree-bg-glow::after,
-.theme-light .tree-bg-glow::after {
-  background: radial-gradient(circle, rgba(167, 139, 250, 0.12), transparent 70%);
-}
-
-[data-theme="light"] .minimap-container,
-.theme-light .minimap-container {
-  background: rgba(255, 255, 255, 0.88) !important;
-  border: 1px solid rgba(0, 0, 0, 0.08) !important;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08) !important;
-}
-
-[data-theme="light"] .minimap-title,
-.theme-light .minimap-title {
-  color: #64748b !important;
-}
-
-[data-theme="light"] .view-control-btn,
-.theme-light .view-control-btn {
-  background: rgba(255, 255, 255, 0.88) !important;
-  border: 1px solid rgba(0, 0, 0, 0.08) !important;
-  color: #334155 !important;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06) !important;
-}
-
-[data-theme="light"] .view-control-btn:hover,
-.theme-light .view-control-btn:hover {
-  background: #ffffff !important;
-  color: #4f8ef7 !important;
-  border-color: rgba(79, 142, 247, 0.3) !important;
-}
-
-[data-theme="light"] .foot,
-.theme-light .foot {
-  background: rgba(255, 255, 255, 0.88) !important;
-  border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
-  color: #64748b !important;
-}
-
-[data-theme="light"] .foot a,
-.theme-light .foot a {
-  color: #3b82f6 !important;
-}
-
-[data-theme="light"] .tree-export-surface.bg-detailing-dots,
-.theme-light .tree-export-surface.bg-detailing-dots,
-[data-theme="light"] .tree-export-surface.bg-detailing-subtle-dots,
-.theme-light .tree-export-surface.bg-detailing-subtle-dots {
-  background-image: radial-gradient(rgba(15, 23, 42, 0.12) 1.2px, transparent 1.2px);
-  background-size: 24px 24px;
-}
-
-[data-theme="light"] .tree-export-surface.bg-detailing-grid,
-.theme-light .tree-export-surface.bg-detailing-grid,
-[data-theme="light"] .tree-export-surface.bg-detailing-blueprint-grid,
-.theme-light .tree-export-surface.bg-detailing-blueprint-grid {
-  background-image:
-    linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
-  background-size: 30px 30px;
+@media (max-width: 768px) {
+  .tree-export-surface {
+    padding: 16px 16px 60px !important;
+  }
 }
 </style>

@@ -670,9 +670,9 @@ export default {
 <style>
 /* Main Container - Optimized for high performance and low-end mobile devices */
 .member-form-container {
-  background: #0f1424;
+  background: var(--surface);
   border-radius: 20px;
-  color: #fff;
+  color: var(--text);
   padding: 20px 24px 0 24px;
   box-sizing: border-box;
   width: 100%;
@@ -689,11 +689,11 @@ export default {
 
 @media (min-width: 769px) {
   .member-form-container {
-    background: rgba(15, 20, 36, 0.96);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    background: var(--surface);
+    
+    
+    border: 1px solid var(--surface-2);
+    
   }
 }
 
@@ -741,9 +741,9 @@ export default {
     left: 0 !important;
     right: 0 !important;
     z-index: 50;
-    background: #0f1424 !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.6);
+    background: var(--surface) !important;
+    border-top: 1px solid var(--border);
+    
     padding: 12px 14px max(18px, env(safe-area-inset-bottom)) 14px !important;
     margin-left: -14px !important;
     margin-right: -14px !important;
@@ -758,7 +758,7 @@ export default {
   align-items: center;
   padding-bottom: 14px;
   margin-bottom: 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--surface-2);
   flex-shrink: 0;
 }
 
@@ -785,7 +785,7 @@ export default {
   width: 5px;
 }
 .form-scroll-body::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface-2);
   border-radius: 4px;
 }
 .form-scroll-body::-webkit-scrollbar-thumb {
@@ -806,9 +806,9 @@ export default {
   width: 44px;
   height: 44px;
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(79, 142, 247, 0.2), rgba(167, 139, 250, 0.2));
+  background: var(--surface-2);
   border: 1px solid rgba(79, 142, 247, 0.35);
-  color: #60a5fa;
+  color: var(--primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -824,14 +824,14 @@ export default {
 .header-title {
   font-size: 20px;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--text);
   margin: 0;
   letter-spacing: -0.3px;
 }
 
 .header-sub {
   font-size: 12.5px;
-  color: #94a3b8;
+  color: var(--text-subtle);
   margin: 2px 0 0 0;
 }
 
@@ -839,9 +839,9 @@ export default {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #94a3b8;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-subtle);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -857,8 +857,8 @@ export default {
 
 /* Form Cards */
 .form-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--surface-2);
+  border: 1px solid var(--surface-2);
   border-radius: 16px;
   padding: 18px 16px;
   box-sizing: border-box;
@@ -872,7 +872,7 @@ export default {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.8px;
-  color: #60a5fa;
+  color: var(--primary);
   margin-bottom: 16px;
 }
 .card-banner-icon {
@@ -891,12 +891,12 @@ export default {
   gap: 4px;
   font-size: 12px;
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--text-muted);
   margin-bottom: 6px;
 }
 
 .required-star {
-  color: #f43f5e;
+  color: var(--primary);
   font-size: 13px;
 }
 
@@ -912,7 +912,7 @@ export default {
   display: flex;
   align-items: center;
   background: rgba(10, 14, 26, 0.7);
-  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  border: 1.5px solid var(--border);
   border-radius: 12px;
   min-height: 48px;
   box-sizing: border-box;
@@ -920,13 +920,13 @@ export default {
 }
 
 .input-control:focus-within {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  border-color: var(--primary);
+  
 }
 
 .warning-border:focus-within {
-  border-color: #f59e0b;
-  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+  border-color: var(--primary);
+  
 }
 
 .input-icon {
@@ -940,11 +940,11 @@ export default {
 }
 
 .input-control:focus-within .input-icon {
-  color: #60a5fa;
+  color: var(--primary);
 }
 
 .warning-icon {
-  color: #f59e0b !important;
+  color: var(--primary) !important;
 }
 
 .top-icon {
@@ -957,7 +957,7 @@ export default {
   background: transparent;
   border: none;
   outline: none;
-  color: #fff;
+  color: var(--text);
   font-size: 15px;
   padding: 10px 14px 10px 0;
   box-sizing: border-box;
@@ -965,7 +965,7 @@ export default {
 }
 
 .form-input::placeholder {
-  color: rgba(255, 255, 255, 0.25);
+  color: var(--text-subtle);
 }
 
 .form-textarea {
@@ -995,9 +995,9 @@ input[type="date"].form-input {
   gap: 8px;
   padding: 12px 14px;
   background: rgba(10, 14, 26, 0.7);
-  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  border: 1.5px solid var(--border);
   border-radius: 12px;
-  color: #94a3b8;
+  color: var(--text-subtle);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -1010,16 +1010,16 @@ input[type="date"].form-input {
 
 .gender-male.selected {
   background: rgba(59, 130, 246, 0.15);
-  border-color: #3b82f6;
-  color: #60a5fa;
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+  border-color: var(--primary);
+  color: var(--primary);
+  
 }
 
 .gender-female.selected {
   background: rgba(236, 72, 153, 0.15);
-  border-color: #ec4899;
-  color: #f472b6;
-  box-shadow: 0 4px 12px rgba(236, 72, 153, 0.25);
+  border-color: var(--primary);
+  color: var(--primary);
+  
 }
 
 .check-indicator {
@@ -1040,12 +1040,12 @@ input[type="date"].form-input {
   padding: 16px 16px;
   cursor: pointer;
   user-select: none;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface-2);
   transition: background 0.15s ease;
 }
 
 .collapsible-header:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--surface-2);
 }
 
 .header-main-group {
@@ -1060,7 +1060,7 @@ input[type="date"].form-input {
   border-radius: 12px;
   background: rgba(168, 85, 247, 0.15);
   border: 1px solid rgba(168, 85, 247, 0.3);
-  color: #c084fc;
+  color: var(--primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1076,7 +1076,7 @@ input[type="date"].form-input {
 .collapsible-title {
   font-size: 14.5px;
   font-weight: 700;
-  color: #f1f5f9;
+  color: var(--text);
 }
 
 .collapsible-caption {
@@ -1096,13 +1096,13 @@ input[type="date"].form-input {
   font-weight: 600;
   padding: 3px 9px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #94a3b8;
+  background: var(--surface-2);
+  color: var(--text-subtle);
 }
 
 .counter-badge.has-values {
   background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
+  color: var(--primary);
   border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
@@ -1114,12 +1114,12 @@ input[type="date"].form-input {
 
 .collapsible-card.is-open .chevron-icon {
   transform: rotate(180deg);
-  color: #60a5fa;
+  color: var(--primary);
 }
 
 .collapsible-body {
   padding: 16px 16px 18px 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--surface-2);
 }
 
 .sub-section {
@@ -1127,7 +1127,7 @@ input[type="date"].form-input {
 }
 
 .sub-section:not(:last-child) {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--surface-2);
   margin-bottom: 18px;
 }
 
@@ -1153,9 +1153,9 @@ input[type="date"].form-input {
   gap: 6px;
   padding: 10px 14px;
   background: rgba(10, 14, 26, 0.7);
-  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  border: 1.5px solid var(--border);
   border-radius: 12px;
-  color: #94a3b8;
+  color: var(--text-subtle);
   font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
@@ -1164,16 +1164,16 @@ input[type="date"].form-input {
 
 .life-pill.active-living {
   background: rgba(16, 185, 129, 0.15);
-  border-color: #10b981;
-  color: #34d399;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+  border-color: var(--primary);
+  color: var(--primary);
+  
 }
 
 .life-pill.active-deceased {
   background: rgba(245, 158, 11, 0.15);
-  border-color: #f59e0b;
-  color: #fbbf24;
-  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+  border-color: var(--primary);
+  color: var(--primary);
+  
 }
 
 /* Social Inputs */
@@ -1188,27 +1188,27 @@ input[type="date"].form-input {
 
 .social-control.fb:focus-within {
   border-color: #1877f2;
-  box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.2);
+  
 }
 .icon-fb { color: #1877f2 !important; }
 
 .social-control.insta:focus-within {
   border-color: #e4405f;
-  box-shadow: 0 0 0 3px rgba(228, 64, 95, 0.2);
+  
 }
 .icon-insta { color: #e4405f !important; }
 
 .social-control.twitter:focus-within {
   border-color: #1da1f2;
-  box-shadow: 0 0 0 3px rgba(29, 161, 242, 0.2);
+  
 }
 .icon-twitter { color: #1da1f2 !important; }
 
 .social-control.site:focus-within {
-  border-color: #10b981;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+  border-color: var(--primary);
+  
 }
-.icon-site { color: #10b981 !important; }
+.icon-site { color: var(--primary) !important; }
 
 /* VSelect Dark Overrides */
 .vselect-container {
@@ -1229,7 +1229,7 @@ input[type="date"].form-input {
 .modern-vselect .vs__search,
 .modern-vselect .vs__search:focus,
 .modern-vselect .vs__selected {
-  color: #fff !important;
+  color: var(--text) !important;
   padding: 0 !important;
   margin: 0 !important;
   font-size: 15px;
@@ -1245,24 +1245,24 @@ input[type="date"].form-input {
 
 .modern-vselect .vs__dropdown-menu {
   background: #151b30 !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid var(--border) !important;
   border-radius: 12px !important;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6) !important;
-  color: white !important;
+  
+  color: var(--text) !important;
   margin-top: 6px !important;
   padding: 6px 0 !important;
   max-height: 240px !important;
 }
 
 .modern-vselect .vs__dropdown-option {
-  color: #cbd5e1 !important;
+  color: var(--text-muted) !important;
   padding: 10px 16px !important;
   font-size: 14px !important;
 }
 
 .modern-vselect .vs__dropdown-option--highlight {
   background: rgba(59, 130, 246, 0.2) !important;
-  color: #60a5fa !important;
+  color: var(--primary) !important;
 }
 
 /* Actions Bar - Sticky Bottom */
@@ -1273,11 +1273,11 @@ input[type="date"].form-input {
   left: 0;
   right: 0;
   z-index: 25;
-  background: rgba(15, 20, 36, 0.96);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
+  background: var(--surface);
+  
+  
+  border-top: 1px solid var(--surface-2);
+  
   padding: 14px 0 max(16px, env(safe-area-inset-bottom)) 0;
   margin-top: auto;
 }
@@ -1311,24 +1311,24 @@ input[type="date"].form-input {
 }
 
 .btn-action-cancel {
-  background: rgba(255, 255, 255, 0.06);
-  color: #cbd5e1;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
 }
 .btn-action-cancel:hover {
   background: rgba(255, 255, 255, 0.12);
   color: #fff;
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: var(--border);
 }
 
 .btn-action-save {
-  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  background: var(--primary);
   color: #fff;
   border: none;
-  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.35);
+  
 }
 .btn-action-save:hover {
-  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+  
   transform: translateY(-1px);
 }
 .btn-action-save:disabled {

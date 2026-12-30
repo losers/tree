@@ -601,12 +601,12 @@ export default {
 /* Base Drawer Customization */
 .vue-simple-drawer {
   position: fixed !important;
-  background: rgba(15, 20, 36, 0.94) !important;
-  backdrop-filter: blur(28px) !important;
-  -webkit-backdrop-filter: blur(28px) !important;
-  border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
-  color: #fff;
-  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.6) !important;
+  background: var(--surface) !important;
+  
+  
+  border-left: 1px solid var(--surface-2) !important;
+  color: var(--text);
+  
   width: 440px !important;
   max-width: 100% !important;
   right: 0 !important;
@@ -621,8 +621,8 @@ export default {
 
 .mask {
   z-index: 100 !important;
-  backdrop-filter: blur(6px) !important;
-  -webkit-backdrop-filter: blur(6px) !important;
+  
+  
   background-color: rgba(5, 8, 18, 0.6) !important;
 }
 
@@ -637,42 +637,28 @@ export default {
     bottom: 0 !important;
     border-radius: 24px 24px 0 0 !important;
     border-left: none !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
-    box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.7) !important;
+    border-top: 1px solid var(--border) !important;
+    
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch !important;
   }
 
   .animated.bounceIndown {
-    animation-name: mobileProfileSlideUp !important;
+    
     animation-duration: 0.32s !important;
     animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
   }
 
   .animated.bounceOutdown {
-    animation-name: mobileProfileSlideDown !important;
+    
     animation-duration: 0.25s !important;
     animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1) !important;
   }
 }
 
-@keyframes mobileProfileSlideUp {
-  0% {
-    transform: translate3d(0, 100%, 0);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-}
 
-@keyframes mobileProfileSlideDown {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(0, 100%, 0);
-  }
-}
+
+
 
 .drawer-inner-container {
   position: relative;
@@ -716,9 +702,9 @@ export default {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #94a3b8;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-subtle);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -740,8 +726,8 @@ export default {
   flex-direction: column;
   align-items: center;
   padding: 28px 20px 20px 20px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--surface-2);
 }
 
 /* Avatar & Halo */
@@ -762,16 +748,13 @@ export default {
   width: 124px;
   height: 124px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #4f8ef7, #ec4899, #8b5cf6);
-  filter: blur(12px);
+  background: var(--primary);
+  
   opacity: 0.65;
-  animation: auraPulse 6s ease-in-out infinite alternate;
+  
 }
 
-@keyframes auraPulse {
-  0% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.5; }
-  100% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.8; }
-}
+
 
 .avatar-frame {
   position: relative;
@@ -785,8 +768,8 @@ export default {
   height: 110px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  border: 3px solid var(--border);
+  
 }
 
 .avatar-camera-btn {
@@ -796,7 +779,7 @@ export default {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #4f8ef7, #8b5cf6);
+  background: var(--primary);
   border: 2px solid #0f1424;
   color: #fff;
   display: flex;
@@ -804,8 +787,8 @@ export default {
   justify-content: center;
   font-size: 15px;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(79, 142, 247, 0.4);
-  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .avatar-camera-btn:hover {
   transform: scale(1.12);
@@ -813,20 +796,20 @@ export default {
 
 /* Upload confirm button */
 .upload-confirm-btn {
-  background: linear-gradient(135deg, #10b981, #059669);
+  background: var(--primary);
   color: white;
   border: none;
   border-radius: 99px;
   padding: 6px 18px;
   font-size: 13px;
   font-weight: 600;
-  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+  
   cursor: pointer;
   transition: all 0.2s ease;
 }
 .upload-confirm-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.5);
+  
 }
 
 /* Names Section */
@@ -846,7 +829,7 @@ export default {
 .profile-short-name {
   font-size: 24px;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--text);
   margin: 0;
   letter-spacing: -0.3px;
 }
@@ -862,12 +845,12 @@ export default {
   transition: color 0.2s ease;
 }
 .name-edit-btn:hover {
-  color: #4f8ef7;
+  color: var(--primary);
 }
 
 .profile-full-name {
   font-size: 13.5px;
-  color: #94a3b8;
+  color: var(--text-subtle);
   margin-top: 3px;
   font-weight: 500;
 }
@@ -888,37 +871,37 @@ export default {
   font-weight: 600;
   padding: 3px 10px;
   border-radius: 99px;
-  backdrop-filter: blur(8px);
+  
 }
 
 .badge-male {
   background: rgba(59, 130, 246, 0.15);
   border: 1px solid rgba(59, 130, 246, 0.3);
-  color: #60a5fa;
+  color: var(--primary);
 }
 
 .badge-female {
   background: rgba(236, 72, 153, 0.15);
   border: 1px solid rgba(236, 72, 153, 0.3);
-  color: #f472b6;
+  color: var(--primary);
 }
 
 .badge-relation {
   background: rgba(168, 85, 247, 0.15);
   border: 1px solid rgba(168, 85, 247, 0.3);
-  color: #c084fc;
+  color: var(--primary);
 }
 
 .badge-memorial {
   background: rgba(245, 158, 11, 0.15);
   border: 1px solid rgba(245, 158, 11, 0.3);
-  color: #fbbf24;
+  color: var(--primary);
 }
 
 .badge-spouse {
   background: rgba(244, 63, 94, 0.15);
   border: 1px solid rgba(244, 63, 94, 0.3);
-  color: #fb7185;
+  color: var(--primary);
 }
 
 /* Quick Action Shortcuts Bar */
@@ -927,7 +910,7 @@ export default {
   justify-content: center;
   gap: 16px;
   padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--surface-2);
   width: 100%;
 }
 
@@ -938,7 +921,7 @@ export default {
   gap: 6px;
   background: none;
   border: none;
-  color: #cbd5e1;
+  color: var(--text-muted);
   text-decoration: none !important;
   cursor: pointer;
   transition: transform 0.2s ease;
@@ -962,47 +945,47 @@ export default {
 .icon-timeline {
   background: rgba(99, 102, 241, 0.18);
   border: 1px solid rgba(99, 102, 241, 0.35);
-  color: #818cf8;
+  color: var(--primary);
 }
 .quick-action-item:hover .icon-timeline {
   background: rgba(99, 102, 241, 0.3);
-  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+  
 }
 
 .icon-call {
   background: rgba(16, 185, 129, 0.18);
   border: 1px solid rgba(16, 185, 129, 0.35);
-  color: #34d399;
+  color: var(--primary);
 }
 .quick-action-item:hover .icon-call {
   background: rgba(16, 185, 129, 0.3);
-  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+  
 }
 
 .icon-mail {
   background: rgba(245, 158, 11, 0.18);
   border: 1px solid rgba(245, 158, 11, 0.35);
-  color: #fbbf24;
+  color: var(--primary);
 }
 .quick-action-item:hover .icon-mail {
   background: rgba(245, 158, 11, 0.3);
-  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
+  
 }
 
 .icon-edit {
   background: rgba(59, 130, 246, 0.18);
   border: 1px solid rgba(59, 130, 246, 0.35);
-  color: #60a5fa;
+  color: var(--primary);
 }
 .quick-action-item:hover .icon-edit {
   background: rgba(59, 130, 246, 0.3);
-  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+  
 }
 
 .quick-label {
   font-size: 11.5px;
   font-weight: 500;
-  color: #94a3b8;
+  color: var(--text-subtle);
 }
 
 /* Modern Segmented Navigation */
@@ -1012,10 +995,10 @@ export default {
 
 .segmented-nav {
   display: flex;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--surface-2);
   padding: 4px;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--surface-2);
 }
 
 .segmented-btn {
@@ -1024,7 +1007,7 @@ export default {
   border: none;
   border-radius: 10px;
   background: transparent;
-  color: #94a3b8;
+  color: var(--text-subtle);
   font-weight: 600;
   font-size: 13.5px;
   transition: all 0.25s ease;
@@ -1035,13 +1018,13 @@ export default {
 }
 
 .segmented-btn:hover {
-  color: #e2e8f0;
+  color: var(--text);
 }
 
 .segmented-btn.active {
-  background: linear-gradient(135deg, rgba(79, 142, 247, 0.35), rgba(167, 139, 250, 0.35));
+  background: var(--surface-2);
   color: #fff;
-  box-shadow: 0 4px 16px rgba(79, 142, 247, 0.25);
+  
   border: 1px solid rgba(167, 139, 250, 0.4);
 }
 
@@ -1072,7 +1055,7 @@ export default {
 }
 .loading-hint {
   font-size: 13px;
-  color: #94a3b8;
+  color: var(--text-subtle);
   letter-spacing: 0.3px;
 }
 .modern-loader {
@@ -1089,17 +1072,17 @@ export default {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #4f8ef7;
-  box-shadow: 0 0 16px rgba(79, 142, 247, 0.6);
-  animation: loader-bounce 1s ease-in-out infinite alternate;
+  background: var(--primary);
+  
+  
 }
 .modern-loader::after {
   bottom: 0;
   top: auto;
-  background: #a78bfa;
-  box-shadow: 0 0 16px rgba(167, 139, 250, 0.6);
-  animation-delay: -1s;
+  background: var(--primary);
+  
+  
 }
 @keyframes loader-spin { 100% { transform: rotate(360deg); } }
-@keyframes loader-bounce { 0% { transform: scale(0.6); } 100% { transform: scale(1.2); } }
+
 </style>

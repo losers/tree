@@ -28,7 +28,7 @@ export default new Vuex.Store({
     subtree:{},
     sub_member_data: {},
     subtree_meta: {},
-    theme: (typeof window !== "undefined" && localStorage.getItem("bloodline-theme")) || "dark",
+    theme: (typeof window !== "undefined" && localStorage.getItem("bloodline-theme")) || "light",
     treeCustomization: loadSavedCustomization(),
   },
   mutations: {
@@ -198,7 +198,7 @@ export default new Vuex.Store({
       return state.images;
     },
     getTheme: (state) => {
-      return state.theme || "dark";
+      return state.theme || "light";
     }
   },
   modules: {

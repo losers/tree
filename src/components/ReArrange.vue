@@ -162,22 +162,22 @@ export default {
 
 <style scoped>
 .swap-title {
-  color: #fff;
+  color: var(--text);
   font-weight: 600;
   margin-bottom: 24px;
 }
 .theme-list-group {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--surface-2);
   border-radius: 12px;
   padding: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--surface-2);
   list-style: none;
   margin: 0;
 }
 .theme-list-item {
-  background: rgba(255, 255, 255, 0.05);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--surface-2);
   border-radius: 8px;
   margin-bottom: 8px;
   padding: 12px 16px;
@@ -200,30 +200,30 @@ export default {
 .ghost {
   opacity: 0.4;
   background: rgba(255, 255, 255, 0.15);
-  border: 1px dashed rgba(255, 255, 255, 0.4);
+  border: 1px dashed var(--border);
 }
 .btn-theme-submit {
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  background: var(--primary);
   color: white;
   border: none;
   border-radius: 20px;
   padding: 10px 28px;
   font-weight: 500;
-  transition: all 0.3s;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  
 }
 .btn-theme-submit:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+  
 }
 .btn-theme-cancel {
   background: transparent;
   color: #9ca3af;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--border);
   border-radius: 20px;
   padding: 10px 28px;
   font-weight: 500;
-  transition: all 0.3s;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .btn-theme-cancel:hover {
   background: rgba(255, 255, 255, 0.1);

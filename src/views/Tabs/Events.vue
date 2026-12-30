@@ -54,138 +54,6 @@
         >
           <!-- Top Illustrated Event Scene Banner (Relevant Visual Images & Icons) -->
           <div class="card-scene-banner" :class="'scene-' + getCategorySlug(event)">
-            <!-- 1. BIRTHDAY SCENE: Floating Balloons, Streamers & Party Twinkles -->
-            <svg class="banner-svg" viewBox="0 0 360 115" preserveAspectRatio="none" v-if="event.type == 1">
-              <defs>
-                <linearGradient id="bdayGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#0284c7" stop-opacity="0.38" />
-                  <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.22" />
-                  <stop offset="100%" stop-color="#ec4899" stop-opacity="0.32" />
-                </linearGradient>
-                <radialGradient id="balloon1" cx="35%" cy="35%" r="65%">
-                  <stop offset="0%" stop-color="#67e8f9" />
-                  <stop offset="100%" stop-color="#0284c7" />
-                </radialGradient>
-                <radialGradient id="balloon2" cx="35%" cy="35%" r="65%">
-                  <stop offset="0%" stop-color="#f472b6" />
-                  <stop offset="100%" stop-color="#db2777" />
-                </radialGradient>
-                <radialGradient id="balloon3" cx="35%" cy="35%" r="65%">
-                  <stop offset="0%" stop-color="#fde047" />
-                  <stop offset="100%" stop-color="#d97706" />
-                </radialGradient>
-              </defs>
-              <rect width="360" height="115" fill="url(#bdayGrad)" />
-              <path d="M0,90 Q90,115 180,95 T360,100 L360,115 L0,115 Z" class="svg-wave-bottom" />
-              
-              <!-- Floating Balloons -->
-              <g class="anim-balloon-1">
-                <ellipse cx="44" cy="40" rx="14" ry="17" fill="url(#balloon1)" />
-                <polygon points="44,57 41,61 47,61" fill="#0284c7" />
-                <path d="M44,61 Q48,78 42,95" stroke="rgba(255,255,255,0.35)" fill="none" stroke-width="1.2" />
-              </g>
-              <g class="anim-balloon-2">
-                <ellipse cx="68" cy="32" rx="12" ry="15" fill="url(#balloon2)" />
-                <polygon points="68,47 65,51 71,51" fill="#db2777" />
-                <path d="M68,51 Q63,68 70,92" stroke="rgba(255,255,255,0.35)" fill="none" stroke-width="1.2" />
-              </g>
-              <g class="anim-balloon-3">
-                <ellipse cx="28" cy="46" rx="10" ry="13" fill="url(#balloon3)" />
-                <polygon points="28,59 25,63 31,63" fill="#d97706" />
-                <path d="M28,63 Q33,76 27,95" stroke="rgba(255,255,255,0.35)" fill="none" stroke-width="1.2" />
-              </g>
-
-              <!-- Confetti Ribbons & Twinkles -->
-              <g class="anim-confetti">
-                <path d="M315,15 Q330,32 318,48 T328,78" stroke="#f472b6" fill="none" stroke-width="2.5" stroke-linecap="round" opacity="0.8" />
-                <path d="M338,12 Q322,28 332,44 T324,72" stroke="#38bdf8" fill="none" stroke-width="2" stroke-linecap="round" opacity="0.8" />
-                <circle cx="285" cy="22" r="3" fill="#fbbf24" class="anim-sparkle-1" />
-                <circle cx="342" cy="42" r="2.5" fill="#38bdf8" class="anim-sparkle-2" />
-                <circle cx="295" cy="62" r="3" fill="#f472b6" class="anim-sparkle-3" />
-                <polygon points="120,24 122,29 127,29 123,32 125,37 120,34 115,37 117,32 113,29 118,29" fill="#fef08a" opacity="0.8" class="anim-sparkle-1" />
-                <polygon points="245,28 247,33 252,33 248,36 250,41 245,38 240,41 242,36 238,33 243,33" fill="#38bdf8" opacity="0.75" class="anim-sparkle-2" />
-              </g>
-            </svg>
-
-            <!-- 2. MEMORIAL SCENE: Glowing Candles & Ethereal Peaceful Aura -->
-            <svg class="banner-svg" viewBox="0 0 360 115" preserveAspectRatio="none" v-else-if="event.type == 2">
-              <defs>
-                <linearGradient id="memorialGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#4c1d95" stop-opacity="0.5" />
-                  <stop offset="50%" stop-color="#7c3aed" stop-opacity="0.3" />
-                  <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0.5" />
-                </linearGradient>
-                <radialGradient id="candleAura" cx="50%" cy="40%" r="55%">
-                  <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95" />
-                  <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.5" />
-                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
-                </radialGradient>
-                <linearGradient id="flameGrad" x1="0%" y1="100%" x2="0%" y2="0%">
-                  <stop offset="0%" stop-color="#ef4444" />
-                  <stop offset="50%" stop-color="#f59e0b" />
-                  <stop offset="100%" stop-color="#fef08a" />
-                </linearGradient>
-              </defs>
-              <rect width="360" height="115" fill="url(#memorialGrad)" />
-              <path d="M0,90 Q90,115 180,95 T360,100 L360,115 L0,115 Z" class="svg-wave-bottom" />
-
-              <!-- Left Candle -->
-              <g class="anim-candle-1">
-                <circle cx="48" cy="40" r="22" fill="url(#candleAura)" class="anim-flame-aura" />
-                <rect x="42" y="55" width="12" height="38" rx="3" fill="#e2e8f0" opacity="0.9" />
-                <line x1="48" y1="55" x2="48" y2="49" stroke="#475569" stroke-width="1.5" />
-                <path d="M48,34 Q53,44 48,49 Q43,44 48,34 Z" fill="url(#flameGrad)" class="anim-flame" />
-              </g>
-
-              <!-- Right Candle -->
-              <g class="anim-candle-2">
-                <circle cx="312" cy="42" r="20" fill="url(#candleAura)" class="anim-flame-aura" />
-                <rect x="306" y="58" width="12" height="35" rx="3" fill="#e2e8f0" opacity="0.85" />
-                <line x1="312" y1="58" x2="312" y2="52" stroke="#475569" stroke-width="1.5" />
-                <path d="M312,38 Q317,47 312,52 Q307,47 312,38 Z" fill="url(#flameGrad)" class="anim-flame-delay" />
-              </g>
-
-              <!-- Ethereal Lotus Motif & Peace Stars -->
-              <g class="anim-peace-stars">
-                <circle cx="100" cy="30" r="2" fill="#f8fafc" opacity="0.8" class="anim-sparkle-1" />
-                <circle cx="260" cy="26" r="2.2" fill="#f8fafc" opacity="0.8" class="anim-sparkle-2" />
-                <circle cx="140" cy="52" r="1.5" fill="#c084fc" opacity="0.7" class="anim-sparkle-3" />
-                <path d="M180,26 C174,18 170,32 180,40 C190,32 186,18 180,26 Z" fill="rgba(192, 132, 252, 0.35)" stroke="rgba(192, 132, 252, 0.7)" stroke-width="1" class="anim-flame" />
-              </g>
-            </svg>
-
-            <!-- 3. MILESTONE SCENE: Golden Laurels & Constellations -->
-            <svg class="banner-svg" viewBox="0 0 360 115" preserveAspectRatio="none" v-else>
-              <defs>
-                <linearGradient id="milestoneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#b45309" stop-opacity="0.38" />
-                  <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.25" />
-                  <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.32" />
-                </linearGradient>
-                <radialGradient id="starBurst" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#fef08a" stop-opacity="0.9" />
-                  <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
-                </radialGradient>
-              </defs>
-              <rect width="360" height="115" fill="url(#milestoneGrad)" />
-              <path d="M0,90 Q90,115 180,95 T360,100 L360,115 L0,115 Z" class="svg-wave-bottom" />
-
-              <!-- Left Star Cluster -->
-              <g class="anim-milestone-left">
-                <circle cx="46" cy="40" r="20" fill="url(#starBurst)" class="anim-flame-aura" />
-                <polygon points="46,26 49,35 58,35 51,41 54,50 46,44 38,50 41,41 34,35 43,35" fill="#fbbf24" />
-                <circle cx="22" cy="55" r="2.5" fill="#fde68a" class="anim-sparkle-1" />
-              </g>
-
-              <!-- Right Shooting Star -->
-              <g class="anim-milestone-right">
-                <circle cx="314" cy="38" r="18" fill="url(#starBurst)" class="anim-flame-aura" />
-                <polygon points="314,26 317,34 325,34 319,39 321,47 314,42 307,47 309,39 303,34 311,34" fill="#fbbf24" />
-                <path d="M338,20 L298,52" stroke="rgba(251, 191, 36, 0.45)" stroke-width="1.5" stroke-dasharray="2 3" />
-                <circle cx="338" cy="20" r="2.5" fill="#fef08a" class="anim-sparkle-2" />
-              </g>
-            </svg>
-
             <!-- Floating Top Badges (Category & Relative Date) -->
             <div class="card-header-bar">
               <div class="category-badge" :class="'cat-' + getCategorySlug(event)">
@@ -455,7 +323,7 @@ export default {
     getCategoryTitle(type) {
       if (type === 1) return "Birthday";
       if (type === 2) return "Memorial";
-      return "Milestone";
+      return "Memory";
     },
 
     getCategoryIcon(type) {
@@ -473,7 +341,7 @@ export default {
     getThemeTagText(type) {
       if (type === 1) return "Birthday Celebration";
       if (type === 2) return "In Loving Memory";
-      return "Family Milestone";
+      return "Memory";
     },
 
     getAnniversaryNumber(dateStr) {
@@ -621,7 +489,7 @@ export default {
   justify-content: space-between;
   align-items: center;
   padding: 12px 6px 18px 6px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--surface-2);
 }
 
 .theme-light .top-bar {
@@ -637,7 +505,7 @@ export default {
 .title {
   margin: 0;
   font-size: 26px;
-  color: #4f8ef7;
+  color: var(--primary);
 }
 
 .theme-light .title {
@@ -646,11 +514,11 @@ export default {
 
 .date-text {
   font-size: 14px;
-  color: #a78bfa;
+  color: var(--primary);
 }
 
 .theme-light .date-text {
-  color: #7c3aed;
+  color: var(--primary);
 }
 
 /* ================= Top Right Dropdown ================= */
@@ -665,19 +533,19 @@ export default {
 }
 
 .theme-dark .filter-select {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
   color: #f1f5f9;
 }
 
 .theme-dark .filter-select:hover,
 .theme-dark .filter-select:focus {
   background: rgba(255, 255, 255, 0.12);
-  border-color: #4f8ef7;
+  border-color: var(--primary);
 }
 
 .theme-dark .filter-select option {
-  background: #0f1123;
+  background: var(--surface);
   color: #f1f5f9;
 }
 
@@ -685,7 +553,7 @@ export default {
   background: #ffffff;
   border: 1px solid #cbd5e1;
   color: #1e293b;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  
 }
 
 .theme-light .filter-select:hover,
@@ -717,37 +585,28 @@ export default {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  animation: cardFadeUp 0.5s ease both;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  
+  
+  
   min-height: 380px;
 }
 
-@keyframes cardFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+
 
 /* Theme Dark Card Base */
 .theme-dark .event-card-modern {
-  background: rgba(15, 17, 35, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
-  color: #f8fafc;
+  background: var(--surface);
+  border: 1px solid var(--surface-2);
+  
+  color: var(--text);
 }
 
 /* Theme Light Card Base */
 .theme-light .event-card-modern {
   background: rgba(255, 255, 255, 0.92);
   border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+  
   color: #1e293b;
 }
 
@@ -757,48 +616,47 @@ export default {
 }
 
 .theme-dark .card-type-bday:hover {
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5), 0 0 30px rgba(56, 189, 248, 0.25);
+  
   border-color: rgba(56, 189, 248, 0.4);
 }
 
 .theme-dark .card-type-memorial:hover {
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5), 0 0 30px rgba(168, 85, 247, 0.25);
+  
   border-color: rgba(168, 85, 247, 0.4);
 }
 
 .theme-dark .card-type-milestone:hover {
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5), 0 0 30px rgba(245, 158, 11, 0.25);
+  
   border-color: rgba(245, 158, 11, 0.4);
 }
 
 .theme-light .card-type-bday:hover {
-  box-shadow: 0 20px 40px rgba(37, 99, 235, 0.15);
+  
   border-color: rgba(37, 99, 235, 0.3);
 }
 
 .theme-light .card-type-memorial:hover {
-  box-shadow: 0 20px 40px rgba(124, 58, 237, 0.15);
+  
   border-color: rgba(124, 58, 237, 0.3);
 }
 
 .theme-light .card-type-milestone:hover {
-  box-shadow: 0 20px 40px rgba(217, 119, 6, 0.15);
+  
   border-color: rgba(217, 119, 6, 0.3);
 }
 
 /* Today Special Card Treatment */
 .card-is-today {
-  border: 2px solid #f59e0b !important;
-  box-shadow: 0 0 35px rgba(245, 158, 11, 0.35) !important;
+  border: 2px solid var(--primary) !important;
+  
 }
 
 /* ================= Top Illustrated Scene Banner ================= */
 .card-scene-banner {
   position: relative;
-  width: 100%;
-  height: 115px;
-  overflow: hidden;
-  z-index: 1;
+  padding: 12px 14px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
 }
 
 .banner-svg {
@@ -811,7 +669,7 @@ export default {
 }
 
 .svg-wave-bottom {
-  fill: rgba(15, 17, 35, 0.75);
+  fill: var(--surface);
   transition: fill 0.3s ease;
 }
 
@@ -822,71 +680,54 @@ export default {
 /* SVG Scene Micro-Animations */
 .anim-balloon-1 {
   transform-origin: 44px 95px;
-  animation: balloonSway 3.6s ease-in-out infinite alternate;
+  
 }
 
 .anim-balloon-2 {
   transform-origin: 68px 92px;
-  animation: balloonSway 4.2s ease-in-out infinite alternate-reverse;
+  
 }
 
 .anim-balloon-3 {
   transform-origin: 28px 95px;
-  animation: balloonSway 3.8s ease-in-out infinite alternate;
+  
 }
 
-@keyframes balloonSway {
-  0% { transform: rotate(-6deg); }
-  100% { transform: rotate(6deg); }
-}
+
 
 .anim-flame {
   transform-origin: center bottom;
-  animation: flameDance 1.8s ease-in-out infinite alternate;
+  
 }
 
 .anim-flame-delay {
   transform-origin: center bottom;
-  animation: flameDance 2.1s ease-in-out 0.4s infinite alternate;
+  
 }
 
-@keyframes flameDance {
-  0% { transform: scale(1) skewX(-1.5deg); }
-  30% { transform: scale(1.08, 0.93) skewX(2deg); }
-  60% { transform: scale(0.95, 1.05) skewX(-2deg); }
-  100% { transform: scale(1) skewX(0); }
-}
+
 
 .anim-flame-aura {
-  animation: auraPulse 2.4s ease-in-out infinite alternate;
+  
 }
 
-@keyframes auraPulse {
-  0% { opacity: 0.65; transform: scale(0.92); }
-  100% { opacity: 1; transform: scale(1.12); }
-}
 
-.anim-sparkle-1 { animation: sparkle 2s ease-in-out infinite alternate; }
-.anim-sparkle-2 { animation: sparkle 2.6s ease-in-out 0.4s infinite alternate; }
-.anim-sparkle-3 { animation: sparkle 1.9s ease-in-out 0.8s infinite alternate; }
 
-@keyframes sparkle {
-  0% { opacity: 0.3; transform: scale(0.8); }
-  100% { opacity: 1; transform: scale(1.25); }
-}
+.anim-sparkle-1 {  }
+.anim-sparkle-2 {  }
+.anim-sparkle-3 {  }
+
+
 
 .anim-milestone-left {
-  animation: starFloat 3s ease-in-out infinite alternate;
+  
 }
 
 .anim-milestone-right {
-  animation: starFloat 3.5s ease-in-out 0.5s infinite alternate;
+  
 }
 
-@keyframes starFloat {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(-3px); }
-}
+
 
 /* Card Header Bar (Badges over the scene banner) */
 .card-header-bar {
@@ -909,7 +750,7 @@ export default {
   font-weight: 700;
   letter-spacing: 0.4px;
   text-transform: uppercase;
-  backdrop-filter: blur(10px);
+  
 }
 
 .cat-bday {
@@ -945,7 +786,7 @@ export default {
 .theme-light .cat-milestone {
   background: rgba(255, 255, 255, 0.85);
   color: #92400e;
-  border-color: #fcd34d;
+  border-color: var(--primary);
 }
 
 /* Date / Relative Time Badge */
@@ -961,10 +802,10 @@ export default {
   border-radius: 20px;
   font-size: 11.5px;
   font-weight: 700;
-  backdrop-filter: blur(10px);
-  background: rgba(15, 17, 35, 0.5);
+  
+  background: var(--surface);
   color: #f1f5f9;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--border);
   transition: all 0.2s ease;
 }
 
@@ -995,9 +836,9 @@ export default {
   border-radius: 20px;
   font-size: 11.5px;
   font-weight: 800;
-  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  background: var(--danger);
   color: #ffffff;
-  box-shadow: 0 0 16px rgba(245, 158, 11, 0.7);
+  
   letter-spacing: 0.6px;
 }
 
@@ -1006,19 +847,10 @@ export default {
   height: 7px;
   background: #ffffff;
   border-radius: 50%;
-  animation: beaconPulse 1.2s infinite ease-in-out;
+  
 }
 
-@keyframes beaconPulse {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.4);
-    opacity: 0.4;
-  }
-}
+
 
 /* Card Main Content */
 .card-main-content {
@@ -1049,24 +881,24 @@ export default {
   border-radius: 50%;
   overflow: hidden;
   border: 3.5px solid #38bdf8;
-  background: #0f1123;
-  box-shadow: 0 0 24px rgba(56, 189, 248, 0.5);
-  transition: all 0.3s ease;
+  background: var(--surface);
+  
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .card-type-memorial .avatar-ring {
-  border-color: #c084fc;
-  box-shadow: 0 0 24px rgba(192, 132, 252, 0.5);
+  border-color: var(--primary);
+  
 }
 
 .card-type-milestone .avatar-ring {
-  border-color: #f59e0b;
-  box-shadow: 0 0 24px rgba(245, 158, 11, 0.5);
+  border-color: var(--primary);
+  
 }
 
 .card-is-today .avatar-ring {
-  border-color: #f59e0b !important;
-  box-shadow: 0 0 30px rgba(245, 158, 11, 0.8) !important;
+  border-color: var(--primary) !important;
+  
 }
 
 .avatar-ring img {
@@ -1093,8 +925,8 @@ export default {
   font-size: 13px;
   color: white;
   border: 2.5px solid #0f1123;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-  animation: glyphBounce 3s infinite ease-in-out;
+  
+  
 }
 
 .theme-light .avatar-glyph {
@@ -1102,21 +934,18 @@ export default {
 }
 
 .glyph-bday {
-  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  background: var(--primary);
 }
 
 .glyph-memorial {
-  background: linear-gradient(135deg, #7c3aed, #c084fc);
+  background: var(--primary);
 }
 
 .glyph-milestone {
-  background: linear-gradient(135deg, #d97706, #fbbf24);
+  background: var(--primary);
 }
 
-@keyframes glyphBounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
-}
+
 
 /* Category Theme Tag */
 .event-theme-tag {
@@ -1137,13 +966,13 @@ export default {
 
 .tag-memorial {
   background: rgba(168, 85, 247, 0.12);
-  color: #c084fc;
+  color: var(--primary);
   border: 1px solid rgba(168, 85, 247, 0.25);
 }
 
 .tag-milestone {
   background: rgba(245, 158, 11, 0.12);
-  color: #fbbf24;
+  color: var(--primary);
   border: 1px solid rgba(245, 158, 11, 0.25);
 }
 
@@ -1162,7 +991,7 @@ export default {
 .theme-light .tag-milestone {
   background: #fffbeb;
   color: #b45309;
-  border-color: #fde68a;
+  border-color: var(--primary);
 }
 
 /* Member Name */
@@ -1185,11 +1014,11 @@ export default {
 }
 
 .card-type-memorial:hover .member-name {
-  color: #c084fc;
+  color: var(--primary);
 }
 
 .card-type-milestone:hover .member-name {
-  color: #fbbf24;
+  color: var(--primary);
 }
 
 .theme-light .member-name {
@@ -1215,7 +1044,7 @@ export default {
   padding: 6px 16px;
   border-radius: 16px;
   margin-bottom: 8px;
-  backdrop-filter: blur(8px);
+  
 }
 
 .anniv-bday {
@@ -1239,7 +1068,7 @@ export default {
 }
 
 .anniv-memorial .anniv-number {
-  color: #c084fc;
+  color: var(--primary);
 }
 
 .theme-light .anniv-bday .anniv-number {
@@ -1247,7 +1076,7 @@ export default {
 }
 
 .theme-light .anniv-memorial .anniv-number {
-  color: #7c3aed;
+  color: var(--primary);
 }
 
 .anniv-label {
@@ -1260,7 +1089,7 @@ export default {
 .milestone-headline {
   font-size: 16.5px;
   font-weight: 700;
-  color: #fbbf24;
+  color: var(--primary);
   margin-bottom: 6px;
   display: -webkit-box;
   -webkit-line-clamp: 1;
@@ -1277,7 +1106,7 @@ export default {
 .milestone-snippet {
   font-size: 13px;
   line-height: 1.45;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-muted);
   margin-bottom: 8px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -1293,7 +1122,7 @@ export default {
 
 .event-date-subtext {
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--text-muted);
   font-weight: 500;
   display: flex;
   align-items: center;
@@ -1323,9 +1152,9 @@ export default {
   font-weight: 600;
   cursor: pointer;
   outline: none;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(255, 255, 255, 0.06);
-  color: #f8fafc;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
   transition: all 0.25s ease;
 }
 
@@ -1335,42 +1164,42 @@ export default {
 }
 
 .card-type-bday .btn-action-view:hover {
-  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  background: var(--primary);
   color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.4);
+  
   transform: translateY(-2px);
 }
 
 .card-type-memorial .btn-action-view {
   border-color: rgba(168, 85, 247, 0.35);
-  color: #c084fc;
+  color: var(--primary);
 }
 
 .card-type-memorial .btn-action-view:hover {
-  background: linear-gradient(135deg, #7c3aed, #c084fc);
+  background: var(--primary);
   color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.4);
+  
   transform: translateY(-2px);
 }
 
 .card-type-milestone .btn-action-view {
   border-color: rgba(245, 158, 11, 0.35);
-  color: #fbbf24;
+  color: var(--primary);
 }
 
 .card-type-milestone .btn-action-view:hover {
-  background: linear-gradient(135deg, #d97706, #fbbf24);
+  background: var(--primary);
   color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.4);
+  
   transform: translateY(-2px);
 }
 
 .theme-light .btn-action-view {
   background: #f1f5f9;
-  border-color: #cbd5e1;
+  border-color: var(--text-muted);
   color: #334155;
 }
 
@@ -1381,17 +1210,17 @@ export default {
   width: 36px;
   height: 36px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--surface-2);
   border: 1px solid rgba(245, 158, 11, 0.35);
-  color: #fbbf24;
+  color: var(--primary);
   text-decoration: none;
   transition: all 0.25s ease;
 }
 
 .btn-action-timeline:hover {
-  background: #f59e0b;
+  background: var(--primary);
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
+  
   transform: translateY(-2px);
 }
 
@@ -1401,12 +1230,12 @@ export default {
 }
 
 .empty-img {
-  filter: drop-shadow(0 0 20px rgba(167, 139, 250, 0.4));
+  
   opacity: 0.85;
 }
 
 .empty-title {
-  color: #4f8ef7;
+  color: var(--primary);
 }
 
 .theme-light .empty-title {
@@ -1414,7 +1243,7 @@ export default {
 }
 
 .empty-subtitle {
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-muted);
   font-size: 15px;
 }
 
@@ -1432,6 +1261,6 @@ export default {
   width: 3rem;
   height: 3rem;
   border-width: 0.25em;
-  color: #4f8ef7;
+  color: var(--primary);
 }
 </style>

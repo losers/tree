@@ -2,64 +2,54 @@
   <div class="list-wrapper">
     <!-- Info Banner -->
     <div class="info-banner">
-      <div class="banner-icon">💡</div>
-      <div class="banner-content">
-        <h4 class="banner-title">How to create a Demo Family?</h4>
-        <ol class="banner-list">
-          <li>Create a normal family tree.</li>
-          <li>Email surname to <a href="mailto:hello@bloodline.app" class="banner-link">hello@bloodline.app</a> along with your details.</li>
-        </ol>
-      </div>
+      <h4 class="banner-title">Want to add an example tree?</h4>
+      <p class="banner-text">
+        Create a normal family tree, then email the family name to
+        <a href="mailto:hello@bloodline.app" class="banner-link">hello@bloodline.app</a>.
+      </p>
     </div>
 
     <!-- Loader -->
     <div v-if="loading" class="loader-wrap">
-      <div class="loader-spinner"></div>
+      <div class="spinner-border"></div>
     </div>
 
     <!-- Demo Families List -->
-    <div v-else class="family-grid">
-      <div 
-        v-for="data in info" 
-        :key="data.id" 
+    <div v-else-if="info.length > 0" class="family-grid">
+      <div
+        v-for="data in info"
+        :key="data.id"
         class="family-card"
         @click="goto(data.surname)"
       >
-        <div class="card-glow"></div>
-        <div class="card-content">
-          <div class="card-header">
-            <div class="demo-icon">
-              <span>🗂️</span>
-            </div>
-            <div class="lock-status status-unlocked">
-              <span class="status-icon">🔓</span>
-            </div>
-          </div>
-          
+        <div class="title-row">
           <h3 class="family-title">{{ data.title }}</h3>
-          
-          <div v-if="data.contras" class="contributors-wrap">
-            <span class="contri-label">Contributors:</span>
-            <div class="contri-list">
-              <span v-for="(contra, i) in data.contras" :key="i" class="contri-item">
-                <a :href="contra.link" @click.stop target="_blank">{{ contra.name }}</a><span v-if="i < data.contras.length - 1">,</span>
-              </span>
-            </div>
-          </div>
+          <span class="status-tag">Open</span>
+        </div>
+
+        <div v-if="data.contras" class="contributors-wrap">
+          <span class="contri-label">Added by:</span>
+          <span v-for="(contra, i) in data.contras" :key="i" class="contri-item">
+            <a :href="contra.link" @click.stop target="_blank">{{ contra.name }}</a><span v-if="i < data.contras.length - 1">, </span>
+          </span>
         </div>
       </div>
     </div>
 
+    <div v-else class="empty-msg">
+      No example families yet.
+    </div>
+
     <!-- Load More -->
     <div v-if="hasNext && info.length !== 0" class="load-more-wrap">
-      <button 
-        type="button" 
-        @click="loadMore" 
-        class="btn-load-more" 
-        :class="{ 'is-loading': loadingMore }"
+      <button
+        type="button"
+        @click="loadMore"
+        class="btn-load-more"
+        :disabled="loadingMore"
       >
-        <span v-if="!loadingMore">Load More Demo Families &darr;</span>
-        <div v-else class="loader-spinner-small"></div>
+        <span v-if="!loadingMore">Load more</span>
+        <span v-else>Loading...</span>
       </button>
     </div>
   </div>
@@ -87,7 +77,7 @@ export default {
     getAllList(page) {
       let url = `${ProdData.getHostURL()}/meta?type=2`;
       if (page) {
-        url += `?page=${page}`;
+        url += `&page=${page}`;
       }
       axios
         .get(url)
@@ -121,198 +111,88 @@ export default {
 }
 
 .info-banner {
-  display: flex;
-  gap: 16px;
-  background: rgba(79, 142, 247, 0.08);
-  border: 1px solid rgba(79, 142, 247, 0.2);
-  border-radius: 16px;
-  padding: 20px;
-  margin-bottom: 32px;
-  text-align: left;
-}
-
-.banner-icon {
-  font-size: 24px;
-  background: rgba(79, 142, 247, 0.15);
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 12px;
-  flex-shrink: 0;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
 }
 
 .banner-title {
-  margin: 0 0 12px;
-  font-size: 16px;
+  margin: 0 0 4px;
+  font-size: 15px;
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
-.banner-list {
+.banner-text {
   margin: 0;
-  padding-left: 20px;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--text-muted);
   font-size: 14px;
-  line-height: 1.6;
 }
 
 .banner-link {
-  color: #7eb3ff;
-  text-decoration: none;
-}
-
-.banner-link:hover {
+  color: var(--primary);
   text-decoration: underline;
 }
 
 .loader-wrap {
   display: flex;
   justify-content: center;
-  padding: 60px 0;
-}
-
-.loader-spinner {
-  width: 40px;
-  height: 40px;
-  border: 3px solid rgba(79, 142, 247, 0.2);
-  border-top-color: #4f8ef7;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-}
-
-.loader-spinner-small {
-  width: 20px;
-  height: 20px;
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  border-top-color: #fff;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  margin: 0 auto;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
+  padding: 48px 0;
 }
 
 .family-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
 }
 
 .family-card {
-  position: relative;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
-  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
   cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.card-glow {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 100%;
-  background: radial-gradient(circle at 50% 0%, rgba(79, 142, 247, 0.15) 0%, transparent 60%);
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
+  transition: border-color 0.15s ease;
 }
 
 .family-card:hover {
-  transform: translateY(-4px);
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(79, 142, 247, 0.3);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  border-color: var(--primary);
 }
 
-.family-card:hover .card-glow {
-  opacity: 1;
-}
-
-.card-content {
-  position: relative;
-  z-index: 2;
-  flex: 1;
+.title-row {
   display: flex;
-  flex-direction: column;
-}
-
-.card-header {
-  display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 24px;
-}
-
-.demo-icon {
-  width: 44px;
-  height: 44px;
-  background: rgba(79, 142, 247, 0.1);
-  border: 1px solid rgba(79, 142, 247, 0.2);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-}
-
-.lock-status {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-}
-
-.status-unlocked {
-  background: rgba(34, 197, 94, 0.15);
-  color: #4ade80;
-  border: 1px solid rgba(34, 197, 94, 0.3);
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
 .family-title {
-  font-size: 22px;
-  font-weight: 700;
-  color: #fff;
-  margin: 0 0 24px;
-  letter-spacing: -0.5px;
-  flex: 1;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+}
+
+.status-tag {
+  font-size: 12px;
+  color: var(--primary);
+  font-weight: 500;
 }
 
 .contributors-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.03);
-  padding: 12px;
-  border-radius: 12px;
+  font-size: 13px;
+  color: var(--text-subtle);
 }
 
 .contri-label {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.4);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.contri-list {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.8);
+  margin-right: 4px;
 }
 
 .contri-item a {
-  color: #7eb3ff;
+  color: var(--primary);
   text-decoration: none;
 }
 
@@ -320,27 +200,39 @@ export default {
   text-decoration: underline;
 }
 
+.empty-msg {
+  text-align: center;
+  padding: 40px 16px;
+  color: var(--text-subtle);
+  font-size: 14px;
+}
+
 .load-more-wrap {
   display: flex;
   justify-content: center;
-  margin-top: 40px;
+  margin-top: 28px;
 }
 
 .btn-load-more {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #fff;
-  padding: 12px 24px;
-  border-radius: 50px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  padding: 9px 22px;
+  border-radius: 8px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.3s ease;
-  min-width: 180px;
+  min-width: 140px;
 }
 
-.btn-load-more:hover:not(.is-loading) {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.3);
+.btn-load-more:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+@media (max-width: 768px) {
+  .family-grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

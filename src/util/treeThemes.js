@@ -1,12 +1,10 @@
 /**
  * treeThemes.js
- * Clean & Simple Customization Configuration for Bloodline Family Tree
+ * Simple layout settings for the family tree
  */
 
 export const BORDER_STYLES = [
-  { id: "glow", label: "Neon Glow" },
-  { id: "clean", label: "Subtle Line" },
-  { id: "gold", label: "Gold Rim" },
+  { id: "clean", label: "Thin Line" },
   { id: "double", label: "Double Line" },
   { id: "dashed", label: "Dashed" },
   { id: "none", label: "None" },
@@ -14,37 +12,36 @@ export const BORDER_STYLES = [
 
 export const BG_DETAILINGS = [
   { id: "none", label: "None" },
-  { id: "dots", label: "Dots Pattern" },
-  { id: "stars", label: "Star Dust" },
-  { id: "grid", label: "Minimal Grid" },
+  { id: "dots", label: "Dots" },
+  { id: "grid", label: "Grid" },
 ];
 
 export const CANVAS_FRAMES = [
   { id: "none", label: "None" },
-  { id: "ornate-gold", label: "Royal Gold" },
-  { id: "heritage-filigree", label: "Vintage Filigree" },
-  { id: "art-deco", label: "Art Deco" },
-  { id: "mahogany-wood", label: "Classic Wood" },
+  { id: "ornate-gold", label: "Classic Frame" },
+  { id: "heritage-filigree", label: "Simple Border" },
+  { id: "art-deco", label: "Modern Frame" },
+  { id: "mahogany-wood", label: "Wood Frame" },
 ];
 
 export const DEFAULT_CUSTOMIZATION = {
-  hasBox: false,              // true: wrap in box, false: classic tree
-  boxOrientation: "vertical", // 'vertical' (photo on top) or 'horizontal' (photo on side)
-  cardStyle: "classic",       // 'classic', 'fade-box', 'side-box'
-  boxRadius: 14,              // 0px to 28px
-  boxBorderStyle: "clean",    // border style for boxes
-  photoSize: 64,              // 44px to 100px
-  photoRadius: 50,            // 0% (square) to 50% (circle)
-  imageBorderStyle: "glow",   // border style for images
-  nodeHGap: 18,               // 8px to 40px
-  nodeVGap: 50,               // 30px to 80px
-  mateGap: 20,                // 10px to 40px
-  bgDetailing: "none",        // canvas background detailing ('none', 'dots', 'stars', 'grid')
-  canvasFrame: "none",        // canvas frame ('none', 'ornate-gold', 'heritage-filigree', 'art-deco', 'mahogany-wood')
-  bgAnimation: true,          // ambient floating animation toggle
+  hasBox: true,
+  boxOrientation: "vertical",
+  cardStyle: "fade-box",
+  boxRadius: 10,
+  boxBorderStyle: "clean",
+  photoSize: 60,
+  photoRadius: 50,
+  imageBorderStyle: "clean",
+  nodeHGap: 18,
+  nodeVGap: 48,
+  mateGap: 20,
+  bgDetailing: "none",
+  canvasFrame: "none",
+  bgAnimation: false,
 };
 
-const STORAGE_KEY = "bloodline_tree_custom_v5";
+const STORAGE_KEY = "bloodline_tree_custom_v6";
 
 export function computeCardStyle(hasBox, boxOrientation) {
   if (!hasBox) return "classic";
@@ -62,11 +59,12 @@ export function loadSavedCustomization() {
           parsed.boxOrientation = parsed.cardStyle === "side-box" ? "horizontal" : "vertical";
         }
         parsed.cardStyle = computeCardStyle(parsed.hasBox, parsed.boxOrientation);
+        parsed.bgAnimation = false;
         return { ...DEFAULT_CUSTOMIZATION, ...parsed };
       }
     }
   } catch (e) {
-    console.error("Error loading tree customization:", e);
+    console.error("Error loading tree settings:", e);
   }
   return { ...DEFAULT_CUSTOMIZATION };
 }
@@ -75,19 +73,20 @@ export function saveCustomizationToStorage(customization) {
   try {
     if (typeof window !== "undefined" && window.localStorage) {
       customization.cardStyle = computeCardStyle(customization.hasBox, customization.boxOrientation);
+      customization.bgAnimation = false;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(customization));
     }
   } catch (e) {
-    console.error("Error saving tree customization:", e);
+    console.error("Error saving tree settings:", e);
   }
 }
 
 export function generateTreeCssVars(customization) {
-  const photoSize = Number(customization.photoSize) || 64;
+  const photoSize = Number(customization.photoSize) || 60;
   const photoRadius = customization.photoRadius !== undefined ? Number(customization.photoRadius) : 50;
-  const boxRadius = customization.boxRadius !== undefined ? Number(customization.boxRadius) : 14;
+  const boxRadius = customization.boxRadius !== undefined ? Number(customization.boxRadius) : 10;
   const nodeHGap = Number(customization.nodeHGap) || 18;
-  const nodeVGap = Number(customization.nodeVGap) || 50;
+  const nodeVGap = Number(customization.nodeVGap) || 48;
   const mateGap = Number(customization.mateGap) || 20;
   const cardStyle = computeCardStyle(customization.hasBox, customization.boxOrientation);
 
@@ -110,11 +109,11 @@ export function generateTreeCssVars(customization) {
     "--tree-mate-gap": `${mateGap}px`,
     "--tree-mate-line-top": mateLineTop,
     "--tree-connector-width": "2px",
-    "--tree-connector-color": "rgba(79, 142, 247, 0.7)",
-    "--tree-connector-glow": "drop-shadow(0 0 4px rgba(79, 142, 247, 0.8))",
-    "--tree-card-bg": "rgba(15, 17, 35, 0.95)",
-    "--tree-text-color": "#ffffff",
-    "--tree-text-shadow": "0 2px 4px rgba(0, 0, 0, 0.6)",
-    "--tree-accent-color": "#4f8ef7",
+    "--tree-connector-color": "var(--border-strong)",
+    "--tree-connector-glow": "none",
+    "--tree-card-bg": "var(--surface)",
+    "--tree-text-color": "var(--text)",
+    "--tree-text-shadow": "none",
+    "--tree-accent-color": "var(--primary)",
   };
 }

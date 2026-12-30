@@ -3,76 +3,40 @@
     <div class="menu" @click.self="closeMenu">
       <div class="drawer" @click.self="closeMenu">
         <div class="app-menu">
+          <div class="drawer-header">
+            <span class="bloodline-title">Bloodline</span>
+            <button class="drawer-close-btn" @click="closeMenu" aria-label="Close menu">
+              <i class="icofont-close-line"></i>
+            </button>
+          </div>
           <ul class="menu-links" @click="closeMenu">
-            <div class="bloodline-title">BLOODLINE</div>
-            <router-link
-              :to="{
-                name: 'Home',
-              }"
-              class="menu-item-link"
-              ><li>
-                <i class="icofont-arrow-left drawer-icons"></i>All Families
-              </li></router-link
-            >
-            <router-link
-              :to="{
-                name: 'MainTree',
-                params: { id: $route.params.id },
-              }"
-              class="menu-item-link"
-              ><li>
-                <i class="icofont-tree drawer-icons"></i>Main Tree
-              </li></router-link
-            >
-            <router-link
-              :to="{
-                name: 'RelationFinder',
-              }"
-              class="menu-item-link"
-              ><li>
-                <i class="icofont-search-2 drawer-icons"></i>Relation Finder
-              </li>
+            <router-link :to="{ name: 'Home' }" class="menu-item-link">
+              <li><i class="icofont-arrow-left drawer-icons"></i>All Families</li>
             </router-link>
-
+            <router-link :to="{ name: 'MainTree', params: { id: $route.params.id } }" class="menu-item-link">
+              <li><i class="icofont-tree drawer-icons"></i>Family Tree</li>
+            </router-link>
+            <router-link :to="{ name: 'RelationFinder' }" class="menu-item-link">
+              <li><i class="icofont-search-2 drawer-icons"></i>Find Relation</li>
+            </router-link>
             <router-link :to="{ name: 'PartialTree' }" class="menu-item-link">
-              <li>
-                <i class="icofont-newsvine drawer-icons"></i>Partial Tree
-              </li></router-link
-            >
-
-            <router-link :to="{ name: 'Events' }" class="menu-item-link"
-              ><li>
-                <i class="icofont-ui-calendar drawer-icons"></i>Events
-              </li></router-link
-            >
-
-            <router-link :to="{ name: 'FamilyTimeline' }" class="menu-item-link"
-              ><li><i class="icofont-sand-clock drawer-icons"></i>Family Timeline</li></router-link
-            >
-
-            <router-link :to="{ name: 'Quiz' }" class="menu-item-link"
-              ><li><i class="icofont-brain drawer-icons"></i>Family Quiz</li></router-link
-            >
-
-            <router-link :to="{ name: 'Donations' }" class="menu-item-link"
-              ><li>
-                <i class="icofont-ui-love text-danger drawer-icons"></i
-                >Donations
-              </li></router-link
-            >
-
-            <router-link :to="{ name: 'Settings' }" v-if="isEditable" class="menu-item-link"
-              ><li>
-                <i class="icofont-gear drawer-icons"></i>Settings
-              </li></router-link
-            >
+              <li><i class="icofont-site-map drawer-icons"></i>Small Tree</li>
+            </router-link>
+            <router-link :to="{ name: 'Events' }" class="menu-item-link">
+              <li><i class="icofont-ui-calendar drawer-icons"></i>Events</li>
+            </router-link>
+            <router-link :to="{ name: 'FamilyTimeline' }" class="menu-item-link">
+              <li><i class="icofont-sand-clock drawer-icons"></i>Timeline</li>
+            </router-link>
+            <router-link :to="{ name: 'Quiz' }" class="menu-item-link">
+              <li><i class="icofont-brain drawer-icons"></i>Quiz</li>
+            </router-link>
+            <router-link :to="{ name: 'Settings' }" v-if="isEditable" class="menu-item-link">
+              <li><i class="icofont-gear drawer-icons"></i>Settings</li>
+            </router-link>
           </ul>
         </div>
-        <div class="bg-menu" @click="closeMenu">
-          <button class="drawer-close-circle" aria-label="Close menu">
-            <i class="icofont-close-line"></i>
-          </button>
-        </div>
+        <div class="bg-menu" @click="closeMenu"></div>
       </div>
     </div>
     <div class="menu-icon" @click="openMenu"><i class="icofont-navigation-menu"></i></div>
@@ -141,16 +105,13 @@ export default {
   height: 100%;
   overflow: hidden;
   pointer-events: none;
-  margin: 0;
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.15s ease;
   z-index: 200;
 }
 .menu.fadeMe {
   opacity: 1;
-  background-color: rgba(5, 8, 18, 0.65);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background-color: rgba(15, 23, 42, 0.45);
 }
 
 .drawer {
@@ -161,8 +122,7 @@ export default {
   height: 100%;
   display: flex;
   transform: translateX(-100%);
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-  margin: 0;
+  transition: transform 0.2s ease;
 }
 .drawer.drawer-trasform {
   pointer-events: auto;
@@ -170,145 +130,93 @@ export default {
 }
 
 .app-menu {
-  background: rgba(15, 17, 35, 0.88);
-  backdrop-filter: blur(40px);
-  -webkit-backdrop-filter: blur(40px);
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
   width: 78%;
-  max-width: 320px;
+  max-width: 280px;
   height: 100%;
-  box-shadow: 12px 0 50px rgba(0, 0, 0, 0.6);
   overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
 .bg-menu {
   flex: 1;
   height: 100%;
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-end;
 }
 
-.drawer-close-circle {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #fff;
+.drawer-header {
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  margin: 18px 16px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-.drawer-close-circle:active {
-  transform: scale(0.92);
-  background: rgba(255, 255, 255, 0.2);
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
 }
 
 .bloodline-title {
-  color: #a78bfa;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  margin: 28px 20px 14px;
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
-  font-family: 'Inter', sans-serif;
-  opacity: 0;
-  transform: translateX(-18px);
-  transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform, opacity;
 }
-.drawer-trasform .bloodline-title {
-  opacity: 1;
-  transform: translateX(0);
-  transition-delay: 0.04s;
+
+.drawer-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
 }
 
 ul.menu-links {
-  padding: 0;
+  padding: 8px;
   margin: 0;
   list-style: none;
 }
 
 .menu-item-link {
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--text-muted);
   font-size: 15px;
-  font-family: 'Inter', sans-serif;
   font-weight: 500;
   text-decoration: none !important;
   display: block;
 }
 
 li {
-  position: relative;
   display: flex;
-  justify-content: start;
   align-items: center;
-  padding: 13px 18px;
-  margin: 5px 12px;
-  border-radius: 14px;
-  opacity: 0;
-  transform: translateX(-24px);
-  transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1), transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, box-shadow 0.2s ease;
-  will-change: transform, opacity;
-}
-
-/* Staggered left-to-right cascades when drawer opens */
-.drawer-trasform li {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.drawer-trasform a.menu-item-link:nth-of-type(1) li { transition-delay: 0.07s; }
-.drawer-trasform a.menu-item-link:nth-of-type(2) li { transition-delay: 0.11s; }
-.drawer-trasform a.menu-item-link:nth-of-type(3) li { transition-delay: 0.15s; }
-.drawer-trasform a.menu-item-link:nth-of-type(4) li { transition-delay: 0.19s; }
-.drawer-trasform a.menu-item-link:nth-of-type(5) li { transition-delay: 0.23s; }
-.drawer-trasform a.menu-item-link:nth-of-type(6) li { transition-delay: 0.27s; }
-.drawer-trasform a.menu-item-link:nth-of-type(7) li { transition-delay: 0.31s; }
-.drawer-trasform a.menu-item-link:nth-of-type(8) li { transition-delay: 0.35s; }
-
-/* When closed, snap back immediately with 0 delay so next open is clean */
-.drawer:not(.drawer-trasform) li,
-.drawer:not(.drawer-trasform) .bloodline-title {
-  transition-duration: 0.1s !important;
-  transition-delay: 0s !important;
+  padding: 11px 14px;
+  margin: 2px 0;
+  border-radius: 8px;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .router-link-exact-active li {
-  background: linear-gradient(90deg, rgba(79, 142, 247, 0.25), transparent);
-  border-left: 3px solid #4f8ef7;
-  color: #fff;
-  text-shadow: 0 0 10px rgba(79, 142, 247, 0.8);
-  box-shadow: inset 20px 0 40px -20px rgba(79, 142, 247, 0.4);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
 }
 
 .drawer-icons {
-  background: transparent;
-  color: #a78bfa;
-  margin-right: 14px;
-  font-size: 20px;
-  transition: all 0.25s ease;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
+  margin-right: 12px;
+  font-size: 18px;
+  width: 22px;
+  text-align: center;
+  color: var(--text-subtle);
 }
 
-li:hover,
-li:active {
-  background: linear-gradient(90deg, rgba(79, 142, 247, 0.15), transparent);
-  color: #fff;
+.router-link-exact-active .drawer-icons {
+  color: var(--primary);
 }
-li:hover .drawer-icons,
-li:active .drawer-icons {
-  color: #4f8ef7;
-  transform: scale(1.15) rotate(4deg);
+
+li:hover {
+  background: var(--surface-2);
+  color: var(--text);
 }
 
 .menu-icon {
@@ -316,8 +224,9 @@ li:active .drawer-icons {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  color: var(--text);
 }
 .icofont-navigation-menu {
-  font-size: 24px;
+  font-size: 22px;
 }
 </style>

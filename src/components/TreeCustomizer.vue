@@ -1,35 +1,24 @@
 <template>
   <div class="customizer-overlay" v-if="isOpen">
-    <!-- Backdrop -->
     <div class="customizer-backdrop" @click="close"></div>
 
-    <!-- Clean Single Screen Panel -->
     <div class="customizer-card" :class="{ 'mobile-card': $device && $device.mobile }">
-      <!-- Header -->
       <div class="card-header">
-        <h4 class="card-title">Customize Tree</h4>
-        <button class="btn-close" @click="close" title="Close">
+        <h4 class="card-title">Tree Look</h4>
+        <button class="btn-close" @click="close" title="Close" aria-label="Close">
           <i class="icofont-close-line"></i>
         </button>
       </div>
 
-      <!-- Settings Body (3 Logical Sections) -->
       <div class="card-body">
-
-        <!-- ============================================================
-             SECTION 1: NODE BOX STYLE
-             ============================================================ -->
+        <!-- Box Style -->
         <div class="setting-section">
-          <div class="section-heading">
-            <i class="icofont-ui-browser heading-icon"></i>
-            <span>Box Style</span>
-          </div>
+          <div class="section-heading">Card Box</div>
 
-          <!-- Wrap in Box Toggle -->
           <div class="switch-row">
             <div>
-              <div class="switch-title">Wrap in Card Box</div>
-              <div class="switch-desc">Enclose members inside structured card boxes</div>
+              <div class="switch-title">Show boxes</div>
+              <div class="switch-desc">Put each person inside a simple card</div>
             </div>
             <label class="toggle-switch">
               <input
@@ -41,76 +30,62 @@
             </label>
           </div>
 
-          <!-- When Box is Turned On: Orientation, Box Radius, and Box Border Style -->
-          <transition name="fade">
-            <div v-if="customization.hasBox" class="box-subsettings mt-3">
-              <!-- Orientation Selection (Vertical vs Horizontal) -->
-              <label class="section-label">Orientation</label>
-              <div class="btn-toggle-pair">
-                <button
-                  type="button"
-                  class="toggle-choice-btn"
-                  :class="{ active: customization.boxOrientation === 'vertical' }"
-                  @click="updateProperty('boxOrientation', 'vertical')"
-                >
-                  <i class="icofont-navigation-menu mr-1"></i>
-                  Vertical (Stacked)
-                </button>
-                <button
-                  type="button"
-                  class="toggle-choice-btn"
-                  :class="{ active: customization.boxOrientation === 'horizontal' }"
-                  @click="updateProperty('boxOrientation', 'horizontal')"
-                >
-                  <i class="icofont-curved-right mr-1"></i>
-                  Horizontal (Side)
-                </button>
-              </div>
-
-              <!-- Box Border Radius -->
-              <div class="section-row mt-3">
-                <label class="section-label">Box Radius</label>
-                <span class="val-badge">{{ customization.boxRadius }}px</span>
-              </div>
-              <input
-                type="range"
-                min="0"
-                max="28"
-                step="2"
-                :value="customization.boxRadius"
-                @input="updateProperty('boxRadius', Number($event.target.value))"
-                class="clean-slider"
-              />
-
-              <!-- Box Border Style -->
-              <label class="section-label mt-3">Box Border Style</label>
-              <div class="pill-group">
-                <button
-                  v-for="b in borderStyles"
-                  :key="'box-' + b.id"
-                  class="pill-btn"
-                  :class="{ active: customization.boxBorderStyle === b.id }"
-                  @click="updateProperty('boxBorderStyle', b.id)"
-                >
-                  {{ b.label }}
-                </button>
-              </div>
+          <div v-if="customization.hasBox" class="box-subsettings mt-3">
+            <label class="section-label">Layout</label>
+            <div class="btn-toggle-pair">
+              <button
+                type="button"
+                class="toggle-choice-btn"
+                :class="{ active: customization.boxOrientation === 'vertical' }"
+                @click="updateProperty('boxOrientation', 'vertical')"
+              >
+                Top &amp; Bottom
+              </button>
+              <button
+                type="button"
+                class="toggle-choice-btn"
+                :class="{ active: customization.boxOrientation === 'horizontal' }"
+                @click="updateProperty('boxOrientation', 'horizontal')"
+              >
+                Side by Side
+              </button>
             </div>
-          </transition>
+
+            <div class="section-row mt-3">
+              <label class="section-label">Corner roundness</label>
+              <span class="val-badge">{{ customization.boxRadius }}px</span>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="28"
+              step="2"
+              :value="customization.boxRadius"
+              @input="updateProperty('boxRadius', Number($event.target.value))"
+              class="clean-slider"
+            />
+
+            <label class="section-label mt-3">Box border</label>
+            <div class="pill-group">
+              <button
+                v-for="b in borderStyles"
+                :key="'box-' + b.id"
+                class="pill-btn"
+                :class="{ active: customization.boxBorderStyle === b.id }"
+                @click="updateProperty('boxBorderStyle', b.id)"
+              >
+                {{ b.label }}
+              </button>
+            </div>
+          </div>
         </div>
 
-        <!-- ============================================================
-             SECTION 2: IMAGE STYLE
-             ============================================================ -->
+        <!-- Photo Style -->
         <div class="setting-section">
-          <div class="section-heading">
-            <i class="icofont-image heading-icon"></i>
-            <span>Image Style</span>
-          </div>
+          <div class="section-heading">Photos</div>
 
-          <!-- Photo Size -->
           <div class="section-row">
-            <label class="section-label">Photo Size</label>
+            <label class="section-label">Photo size</label>
             <span class="val-badge">{{ customization.photoSize }}px</span>
           </div>
           <input
@@ -123,10 +98,9 @@
             class="clean-slider"
           />
 
-          <!-- Image Border Radius (Always visible) -->
           <div class="section-row mt-3">
-            <label class="section-label">Image Border Radius</label>
-            <span class="val-badge">{{ customization.photoRadius }}% ({{ imageRadiusLabel }})</span>
+            <label class="section-label">Photo shape</label>
+            <span class="val-badge">{{ imageRadiusLabel }}</span>
           </div>
           <input
             type="range"
@@ -138,8 +112,7 @@
             class="clean-slider"
           />
 
-          <!-- Image Border Style -->
-          <label class="section-label mt-3">Image Border Style</label>
+          <label class="section-label mt-3">Photo border</label>
           <div class="pill-group">
             <button
               v-for="b in borderStyles"
@@ -153,17 +126,11 @@
           </div>
         </div>
 
-        <!-- ============================================================
-             SECTION 3: CANVAS SETTINGS
-             ============================================================ -->
+        <!-- Spacing & Background -->
         <div class="setting-section">
-          <div class="section-heading">
-            <i class="icofont-paint-brush heading-icon"></i>
-            <span>Canvas Settings</span>
-          </div>
+          <div class="section-heading">Spacing &amp; Background</div>
 
-          <!-- Background Detailing -->
-          <label class="section-label">Background Detailing</label>
+          <label class="section-label">Background</label>
           <div class="pill-group">
             <button
               v-for="d in bgDetailings"
@@ -176,8 +143,7 @@
             </button>
           </div>
 
-          <!-- Canvas Decorative Frame -->
-          <label class="section-label mt-3">Decorative Frame</label>
+          <label class="section-label mt-3">Frame</label>
           <div class="pill-group">
             <button
               v-for="f in canvasFrames"
@@ -190,9 +156,8 @@
             </button>
           </div>
 
-          <!-- Tree Spacing: Horizontal -->
           <div class="section-row mt-3">
-            <label class="section-label">Node Spacing (Horizontal)</label>
+            <label class="section-label">Side spacing</label>
             <span class="val-badge">{{ customization.nodeHGap }}px</span>
           </div>
           <input
@@ -205,9 +170,8 @@
             class="clean-slider"
           />
 
-          <!-- Tree Spacing: Vertical -->
           <div class="section-row mt-3">
-            <label class="section-label">Level Spacing (Vertical)</label>
+            <label class="section-label">Row spacing</label>
             <span class="val-badge">{{ customization.nodeVGap }}px</span>
           </div>
           <input
@@ -219,30 +183,12 @@
             @input="updateProperty('nodeVGap', Number($event.target.value))"
             class="clean-slider"
           />
-
-          <!-- Background Ambient Animation -->
-          <div class="switch-row mt-3">
-            <div>
-              <div class="switch-title">Ambient Background Glow</div>
-              <div class="switch-desc">Soft, floating atmospheric light</div>
-            </div>
-            <label class="toggle-switch">
-              <input
-                type="checkbox"
-                :checked="customization.bgAnimation"
-                @change="updateProperty('bgAnimation', $event.target.checked)"
-              />
-              <span class="toggle-slider"></span>
-            </label>
-          </div>
         </div>
-
       </div>
 
-      <!-- Footer Buttons -->
       <div class="card-footer">
         <button class="footer-btn btn-reset" @click="resetDefaults">
-          Reset to Default
+          Reset
         </button>
         <button class="footer-btn btn-done" @click="close">
           Done
@@ -313,29 +259,25 @@ export default {
   z-index: 1050;
   display: flex;
   justify-content: flex-end;
-  pointer-events: auto;
 }
 
 .customizer-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(2px);
+  background: rgba(15, 23, 42, 0.4);
 }
 
 .customizer-card {
   position: relative;
-  width: 360px;
+  width: 340px;
   max-width: 92vw;
   height: 100%;
-  background: #0f121d;
-  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface);
+  border-left: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  box-shadow: -10px 0 35px rgba(0, 0, 0, 0.55);
-  color: #fff;
+  color: var(--text);
   z-index: 2;
-  animation: slideRight 0.25s ease-out;
 }
 
 .customizer-card.mobile-card {
@@ -345,69 +287,54 @@ export default {
   max-height: 85vh;
   margin-top: auto;
   border-left: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 20px 20px 0 0;
-  animation: slideUp 0.25s ease-out;
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
 }
 
-@keyframes slideRight {
-  from { transform: translateX(100%); }
-  to { transform: translateX(0); }
-}
-
-@keyframes slideUp {
-  from { transform: translateY(100%); }
-  to { transform: translateY(0); }
-}
-
-/* Header */
 .card-header {
-  padding: 16px 20px 14px;
+  padding: 14px 18px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--border);
 }
 
 .card-title {
   margin: 0;
   font-size: 16px;
   font-weight: 700;
-  color: #fff;
-  letter-spacing: 0.3px;
+  color: var(--text);
 }
 
 .btn-close {
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-subtle);
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   font-size: 18px;
-  transition: all 0.2s ease;
 }
 
 .btn-close:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background: var(--surface-2);
+  color: var(--text);
 }
 
-/* Body */
 .card-body {
   flex: 1;
   overflow-y: auto;
-  padding: 16px 20px;
+  padding: 16px 18px;
 }
 
 .setting-section {
-  margin-bottom: 22px;
+  margin-bottom: 20px;
   padding-bottom: 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid var(--border);
 }
 
 .setting-section:last-child {
@@ -416,28 +343,18 @@ export default {
   padding-bottom: 0;
 }
 
-/* Section Heading */
 .section-heading {
-  display: flex;
-  align-items: center;
-  gap: 8px;
   font-size: 14px;
   font-weight: 700;
-  color: #fff;
-  letter-spacing: 0.4px;
+  color: var(--text);
   margin-bottom: 12px;
-}
-
-.heading-icon {
-  font-size: 15px;
-  color: #4f8ef7;
 }
 
 .section-label {
   display: block;
   font-size: 12px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--text-muted);
   margin-bottom: 6px;
 }
 
@@ -445,7 +362,7 @@ export default {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .section-row .section-label {
@@ -453,15 +370,11 @@ export default {
 }
 
 .val-badge {
-  font-size: 11px;
-  font-weight: 700;
-  color: #4f8ef7;
-  background: rgba(79, 142, 247, 0.15);
-  padding: 2px 7px;
-  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
 }
 
-/* Toggle choice pair */
 .btn-toggle-pair {
   display: flex;
   gap: 8px;
@@ -471,98 +384,72 @@ export default {
   flex: 1;
   padding: 8px 10px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 12px;
-  font-weight: 600;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.toggle-choice-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
 }
 
 .toggle-choice-btn.active {
-  background: rgba(79, 142, 247, 0.2);
-  border-color: #4f8ef7;
-  color: #60a5fa;
-  box-shadow: 0 0 10px rgba(79, 142, 247, 0.25);
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
 .box-subsettings {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg);
   padding: 12px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  border: 1px solid var(--border);
 }
 
-/* Pill Group for Border Styles & Detailing */
 .pill-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 6px;
 }
 
 .pill-btn {
-  padding: 5px 11px;
-  font-size: 11px;
-  font-weight: 600;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.75);
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
   cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.pill-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
 }
 
 .pill-btn.active {
-  background: #4f8ef7;
-  color: #fff;
-  border-color: #4f8ef7;
-  box-shadow: 0 2px 8px rgba(79, 142, 247, 0.4);
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
 }
 
-/* Range Sliders */
 .clean-slider {
   width: 100%;
-  height: 5px;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.15);
-  outline: none;
   cursor: pointer;
-  accent-color: #4f8ef7;
-  margin: 6px 0 0;
+  accent-color: var(--primary);
 }
 
-/* Switch Rows */
 .switch-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 4px;
+  gap: 12px;
 }
 
 .switch-title {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 .switch-desc {
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.5);
-  margin-top: 1px;
+  font-size: 12px;
+  color: var(--text-subtle);
 }
 
 .toggle-switch {
@@ -583,9 +470,9 @@ export default {
   position: absolute;
   cursor: pointer;
   inset: 0;
-  background-color: rgba(255, 255, 255, 0.18);
-  transition: 0.25s;
+  background-color: var(--border-strong);
   border-radius: 22px;
+  transition: background-color 0.15s ease;
 }
 
 .toggle-slider:before {
@@ -595,64 +482,49 @@ export default {
   width: 16px;
   left: 3px;
   bottom: 3px;
-  background-color: white;
-  transition: 0.25s;
+  background-color: #ffffff;
   border-radius: 50%;
+  transition: transform 0.15s ease;
 }
 
 .toggle-switch input:checked + .toggle-slider {
-  background: #4f8ef7;
+  background: var(--primary);
 }
 
 .toggle-switch input:checked + .toggle-slider:before {
   transform: translateX(18px);
 }
 
-/* Footer */
 .card-footer {
-  padding: 14px 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 18px;
+  border-top: 1px solid var(--border);
   display: flex;
-  gap: 12px;
-  background: rgba(0, 0, 0, 0.2);
+  gap: 10px;
+  background: var(--surface);
 }
 
 .footer-btn {
   flex: 1;
-  padding: 10px 0;
+  padding: 9px 0;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
-  border: none;
+  border: 1px solid transparent;
 }
 
 .btn-reset {
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.btn-reset:hover {
-  background: rgba(255, 255, 255, 0.14);
-  color: #fff;
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--text);
 }
 
 .btn-done {
-  background: #4f8ef7;
-  color: #fff;
-  box-shadow: 0 4px 14px rgba(79, 142, 247, 0.35);
+  background: var(--primary);
+  color: #ffffff;
 }
 
 .btn-done:hover {
-  background: #3b82f6;
-  transform: translateY(-1px);
-}
-
-.fade-enter-active, .fade-leave-active {
-  transition: opacity 0.2s;
-}
-.fade-enter, .fade-leave-to {
-  opacity: 0;
+  background: var(--primary-hover);
 }
 </style>

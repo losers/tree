@@ -234,44 +234,34 @@ export default {
 
 <style scoped>
 .icofont-long-arrow-left {
-  color: indianred !important;
-  font-size: 40px;
-  top: -89px;
-  margin-left: -150px;
+  color: var(--danger) !important;
+  font-size: 32px;
+  top: -80px;
+  margin-left: -140px;
 }
 .object {
-  animation: MoveUpDown 1s linear infinite;
   position: relative;
-  color: rgb(132, 129, 129);
-}
-@keyframes MoveUpDown {
-  0%,
-  100% {
-    left: -5px;
-  }
-  50% {
-    left: 0px;
-  }
+  color: var(--text-subtle);
 }
 .avat-exit {
   width: 5em !important;
   height: 5em !important;
-  box-shadow: 0px 2px 35px -5px rgba(224, 103, 103, 1) !important;
+  border: 2px solid var(--danger) !important;
 }
 .crown-man {
   transform: rotate(-50deg);
   margin-left: -88px;
-  font-size: 40px;
+  font-size: 36px;
   position: absolute;
   z-index: 10;
-  margin-top: -30px;
-  color: indianred;
+  margin-top: -28px;
+  color: var(--primary);
 }
 .red-circle {
-  border: 3px solid red !important;
+  border: 2px solid var(--danger) !important;
 }
 .green-circle {
-  border: 2px solid var(--tree-accent-color, rgba(244, 114, 182, 0.8));
+  border: 2px solid var(--primary) !important;
 }
 table {
   border-collapse: separate !important;
@@ -282,7 +272,7 @@ table {
 td {
   position: relative;
   vertical-align: top;
-  padding: 0 var(--tree-node-h-gap, 18px) var(--tree-node-v-gap, 50px) var(--tree-node-h-gap, 18px);
+  padding: 0 var(--tree-node-h-gap, 18px) var(--tree-node-v-gap, 48px) var(--tree-node-h-gap, 18px);
   text-align: center;
 }
 
@@ -304,14 +294,13 @@ td {
   height: 100%;
   box-sizing: border-box;
   border: var(--tree-connector-width, 2px) solid;
-  border-color: var(--tree-connector-color, rgba(79, 142, 247, 0.6)) var(--tree-connector-color, rgba(79, 142, 247, 0.6)) transparent transparent;
+  border-color: var(--border-strong) var(--border-strong) transparent transparent;
   transform: rotateZ(135deg);
   transform-origin: 50% 50% 0;
-  transition: all ease 300ms;
-  filter: var(--tree-connector-glow, drop-shadow(0 0 4px rgba(79, 142, 247, 0.8)));
+  transition: transform 0.15s ease, border-color 0.15s ease;
 }
 .extend_handle:hover:before {
-  border-color: var(--tree-accent-color, #a78bfa) var(--tree-accent-color, #a78bfa) transparent transparent;
+  border-color: var(--primary) var(--primary) transparent transparent;
 }
 .extend .extend_handle:before {
   transform: rotateZ(-45deg);
@@ -323,9 +312,8 @@ td {
   left: 50%;
   bottom: 15px;
   height: 15px;
-  border-left: var(--tree-connector-width, 2px) solid var(--tree-connector-color, rgba(79, 142, 247, 0.6));
+  border-left: var(--tree-connector-width, 2px) solid var(--border-strong);
   transform: translate3d(-1px, 0, 0);
-  filter: var(--tree-connector-glow, drop-shadow(0 0 4px rgba(79, 142, 247, 0.8)));
 }
 
 .childLevel::before {
@@ -334,9 +322,8 @@ td {
   left: 50%;
   bottom: 100%;
   height: 15px;
-  border-left: var(--tree-connector-width, 2px) solid var(--tree-connector-color, rgba(79, 142, 247, 0.6));
+  border-left: var(--tree-connector-width, 2px) solid var(--border-strong);
   transform: translate3d(-1px, 0, 0);
-  filter: var(--tree-connector-glow, drop-shadow(0 0 4px rgba(79, 142, 247, 0.8)));
 }
 .childLevel::after {
   content: "";
@@ -344,8 +331,7 @@ td {
   left: 0;
   right: 0;
   top: -15px;
-  border-top: var(--tree-connector-width, 2px) solid var(--tree-connector-color, rgba(79, 142, 247, 0.6));
-  filter: var(--tree-connector-glow, drop-shadow(0 0 4px rgba(79, 142, 247, 0.8)));
+  border-top: var(--tree-connector-width, 2px) solid var(--border-strong);
 }
 .childLevel:first-child:before,
 .childLevel:last-child:before {
@@ -355,22 +341,22 @@ td {
   left: 50%;
   height: 15px;
   border: var(--tree-connector-width, 2px) solid;
-  border-color: var(--tree-connector-color, rgba(79, 142, 247, 0.6)) transparent transparent var(--tree-connector-color, rgba(79, 142, 247, 0.6));
-  border-radius: 12px 0 0 0;
+  border-color: var(--border-strong) transparent transparent var(--border-strong);
+  border-radius: 10px 0 0 0;
   transform: translate3d(1px, 0, 0);
 }
 .childLevel:last-child:after {
   right: 50%;
   height: 15px;
   border: var(--tree-connector-width, 2px) solid;
-  border-color: var(--tree-connector-color, rgba(79, 142, 247, 0.6)) var(--tree-connector-color, rgba(79, 142, 247, 0.6)) transparent transparent;
-  border-radius: 0 12px 0 0;
+  border-color: var(--border-strong) var(--border-strong) transparent transparent;
+  border-radius: 0 10px 0 0;
   transform: translate3d(-1px, 0, 0);
 }
 .childLevel:first-child.childLevel:last-child::after {
   left: auto;
   border-radius: 0;
-  border-color: transparent var(--tree-connector-color, rgba(79, 142, 247, 0.6)) transparent transparent;
+  border-color: transparent var(--border-strong) transparent transparent;
   transform: translate3d(1px, 0, 0);
 }
 
@@ -396,32 +382,27 @@ td {
   display: inline-block;
   z-index: 2;
   width: var(--tree-card-width, 100px);
-  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   cursor: pointer;
 }
-.person:hover {
-  transform: translateY(-8px) scale(1.04);
-  z-index: 10;
+.person:hover .card-box,
+.person:hover .avat {
+  border-color: var(--primary) !important;
 }
 
-/* ==========================================================================
-   CARD BOX STYLES (NO SQUARE OUTLINE AROUND CIRCLE)
-   ========================================================================== */
 .card-box {
-  background: var(--tree-card-bg, rgba(15, 17, 35, 0.96));
-  border-radius: var(--tree-box-radius, 14px);
+  background: var(--surface);
+  border-radius: var(--tree-box-radius, 10px);
   padding: 10px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
   position: relative;
   overflow: hidden;
   width: 100%;
+  transition: border-color 0.15s ease;
 }
 
-/* All Photo Wrappers strictly follow --tree-photo-radius without extra outer borders */
 .fade-photo-wrap,
 .side-photo-wrap,
 .frame-photo-wrap,
@@ -432,16 +413,15 @@ td {
   position: relative;
 }
 
-/* 1. Fade Box */
 .fade-box-inner {
   padding-top: 10px;
   padding-bottom: 10px;
 }
 .fade-photo-wrap {
-  width: var(--tree-photo-size, 64px);
-  height: var(--tree-photo-size, 64px);
+  width: var(--tree-photo-size, 60px);
+  height: var(--tree-photo-size, 60px);
   margin: 0 auto 6px;
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--surface-2);
 }
 .fade-photo-img {
   width: 100%;
@@ -450,12 +430,9 @@ td {
   display: block;
   border-radius: inherit;
 }
-.photo-fade-mask {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(to bottom, transparent 35%, var(--tree-card-bg, rgba(15, 17, 35, 0.95)) 100%);
-  pointer-events: none;
+.photo-fade-mask,
+.side-photo-fade-mask {
+  display: none;
 }
 .fade-box-content {
   width: 100%;
@@ -465,9 +442,8 @@ td {
 }
 .fade-name {
   font-size: 13px;
-  font-weight: 700;
-  color: var(--tree-text-color, #ffffff) !important;
-  text-shadow: var(--tree-text-shadow, 0 2px 4px rgba(0, 0, 0, 0.6));
+  font-weight: 600;
+  color: var(--text) !important;
   line-height: 1.3;
   margin: 0;
   white-space: normal;
@@ -479,18 +455,17 @@ td {
   -webkit-box-orient: vertical;
 }
 
-/* 2. Side Box */
 .side-box-inner {
   flex-direction: row;
-  padding: 8px 12px;
+  padding: 8px 10px;
   gap: 10px;
   text-align: left;
 }
 .side-photo-wrap {
-  width: var(--tree-photo-size, 54px);
-  height: var(--tree-photo-size, 54px);
+  width: var(--tree-photo-size, 52px);
+  height: var(--tree-photo-size, 52px);
   flex-shrink: 0;
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--surface-2);
 }
 .side-photo-img {
   width: 100%;
@@ -499,36 +474,27 @@ td {
   display: block;
   border-radius: inherit;
 }
-.side-photo-fade-mask {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(to right, transparent 35%, var(--tree-card-bg, rgba(15, 17, 35, 0.95)) 100%);
-  pointer-events: none;
-}
 .side-box-content {
   flex: 1;
   min-width: 0;
 }
 .side-name {
   font-size: 13px;
-  font-weight: 700;
-  color: var(--tree-text-color, #ffffff) !important;
-  text-shadow: var(--tree-text-shadow, 0 2px 4px rgba(0, 0, 0, 0.6));
+  font-weight: 600;
+  color: var(--text) !important;
   line-height: 1.3;
   white-space: normal;
   word-break: break-word;
 }
 
-/* 3. Frame Box */
 .frame-box-inner {
   padding: 10px;
 }
 .frame-photo-wrap {
-  width: var(--tree-photo-size, 64px);
-  height: var(--tree-photo-size, 64px);
+  width: var(--tree-photo-size, 60px);
+  height: var(--tree-photo-size, 60px);
   margin-bottom: 6px;
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--surface-2);
 }
 .frame-photo-img {
   width: 100%;
@@ -538,19 +504,18 @@ td {
   border-radius: inherit;
 }
 .frame-name-badge {
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--surface-2);
   border-radius: 6px;
   padding: 3px 8px;
   width: 100%;
 }
 .frame-name {
   font-size: 12px;
-  font-weight: 700;
-  color: var(--tree-text-color, #ffffff) !important;
+  font-weight: 600;
+  color: var(--text) !important;
   line-height: 1.3;
 }
 
-/* 4. Classic Node (Original) */
 .classic-node-inner {
   width: 100%;
   display: flex;
@@ -559,10 +524,10 @@ td {
 }
 .classic-node-inner .avat {
   display: block;
-  width: var(--tree-photo-size, 64px);
-  height: var(--tree-photo-size, 64px);
+  width: var(--tree-photo-size, 60px);
+  height: var(--tree-photo-size, 60px);
   margin: auto;
-  background: rgba(15, 17, 35, 0.8);
+  background: var(--surface-2);
 }
 .classic-node-inner .avat img {
   width: 100%;
@@ -572,71 +537,46 @@ td {
   border-radius: inherit;
 }
 .classic-node-inner .name {
-  min-height: 2em;
+  min-height: 1.8em;
   line-height: 1.3em;
   padding-top: 6px;
   width: 100%;
-  color: var(--tree-text-color, #fff);
-  font-weight: 700;
-  text-shadow: var(--tree-text-shadow, 0 2px 4px rgba(0, 0, 0, 0.6));
+  color: var(--text);
+  font-weight: 600;
   font-size: 13px;
   word-break: break-word;
 }
 
-/* ==========================================================================
-   IMAGE BORDER STYLES (Adapts to round or square seamlessly)
-   ========================================================================== */
-.img-border-glow {
-  border: 2px solid #4f8ef7 !important;
-  box-shadow: 0 0 12px rgba(79, 142, 247, 0.65) !important;
-}
-.img-border-clean {
-  border: 1.5px solid rgba(255, 255, 255, 0.45) !important;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
-}
+/* Flat image borders */
+.img-border-glow,
+.img-border-clean,
 .img-border-gold {
-  border: 2px solid #f59e0b !important;
-  box-shadow: 0 0 10px rgba(245, 158, 11, 0.45) !important;
+  border: 1.5px solid var(--border-strong) !important;
 }
 .img-border-double {
-  border: 3.5px double rgba(167, 139, 250, 0.95) !important;
-  box-shadow: 0 0 8px rgba(167, 139, 250, 0.3) !important;
+  border: 3px double var(--border-strong) !important;
 }
 .img-border-dashed {
-  border: 2px dashed rgba(79, 142, 247, 0.85) !important;
-  box-shadow: 0 0 8px rgba(79, 142, 247, 0.25) !important;
+  border: 1.5px dashed var(--primary) !important;
 }
 .img-border-none {
   border: none !important;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
 }
 
-/* ==========================================================================
-   BOX BORDER STYLES (Applies to outer card-box)
-   ========================================================================== */
-.box-border-glow {
-  border: 1.5px solid #4f8ef7 !important;
-  box-shadow: 0 0 18px rgba(79, 142, 247, 0.35), 0 4px 16px rgba(0, 0, 0, 0.5) !important;
-}
-.box-border-clean {
-  border: 1.5px solid rgba(255, 255, 255, 0.14) !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
-}
+/* Flat box borders */
+.box-border-glow,
+.box-border-clean,
 .box-border-gold {
-  border: 1.5px solid #f59e0b !important;
-  box-shadow: 0 0 14px rgba(245, 158, 11, 0.3), 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+  border: 1px solid var(--border) !important;
 }
 .box-border-double {
-  border: 3.5px double rgba(167, 139, 250, 0.7) !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+  border: 3px double var(--border-strong) !important;
 }
 .box-border-dashed {
-  border: 1.5px dashed rgba(79, 142, 247, 0.6) !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+  border: 1px dashed var(--primary) !important;
 }
 .box-border-none {
   border: none !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
 }
 
 /* Mate connector line */
@@ -646,12 +586,10 @@ td {
   left: 20%;
   right: 20%;
   top: var(--tree-mate-line-top, 35px);
-  border-top: var(--tree-connector-width, 2px) solid var(--tree-connector-color, rgba(79, 142, 247, 0.6));
+  border-top: var(--tree-connector-width, 2px) solid var(--border-strong);
   z-index: 1;
-  filter: var(--tree-connector-glow, drop-shadow(0 0 4px rgba(79, 142, 247, 0.8)));
 }
 
-/* Landscape */
 .landscape {
   transform: translate(-100%, 0) rotate(-90deg);
   transform-origin: 100% 0;

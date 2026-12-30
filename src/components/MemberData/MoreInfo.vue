@@ -114,7 +114,7 @@
       </div>
       <div class="timeline-cta-body">
         <div class="timeline-cta-title">Personal Timeline</div>
-        <div class="timeline-cta-sub">View life events & milestones</div>
+        <div class="timeline-cta-sub">See life events</div>
       </div>
       <i class="icofont-arrow-right timeline-cta-arrow"></i>
     </router-link>
@@ -137,7 +137,7 @@ export default {
   font-size: 11.5px;
   text-transform: uppercase;
   letter-spacing: 0.8px;
-  color: rgba(255, 255, 255, 0.45);
+  color: var(--text-muted);
   font-weight: 700;
   margin-bottom: 8px;
   display: flex;
@@ -157,9 +157,9 @@ export default {
   gap: 10px;
   padding: 10px 14px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(10px);
+  background: var(--surface-2);
+  border: 1px solid var(--surface-2);
+  
 }
 
 .tile-icon {
@@ -175,7 +175,7 @@ export default {
 
 .birth-tile .tile-icon {
   background: rgba(46, 213, 115, 0.15);
-  color: #2ed573;
+  color: var(--primary);
 }
 
 .death-tile .tile-icon {
@@ -189,7 +189,7 @@ export default {
 
 .tile-label {
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.45);
+  color: var(--text-muted);
   text-transform: uppercase;
   font-weight: 600;
 }
@@ -197,7 +197,7 @@ export default {
 .tile-value {
   font-size: 13.5px;
   font-weight: 600;
-  color: #fff;
+  color: var(--text);
 }
 
 /* Info List */
@@ -212,16 +212,16 @@ export default {
   align-items: center;
   gap: 12px;
   padding: 10px 14px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-2);
+  border: 1px solid var(--surface-2);
   border-radius: 14px;
   text-decoration: none;
   transition: all 0.25s ease;
-  backdrop-filter: blur(10px);
+  
 }
 
 .info-row-tile:not(.no-hover):hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--surface-2);
   border-color: rgba(79, 142, 247, 0.35);
   transform: translateY(-2px);
 }
@@ -249,7 +249,7 @@ export default {
 
 .icon-location {
   background: rgba(79, 142, 247, 0.15);
-  color: #4f8ef7;
+  color: var(--primary);
 }
 
 .row-content {
@@ -260,7 +260,7 @@ export default {
 
 .row-label {
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.45);
+  color: var(--text-muted);
   text-transform: uppercase;
   font-weight: 600;
 }
@@ -268,7 +268,7 @@ export default {
 .row-value {
   font-size: 13.5px;
   font-weight: 500;
-  color: #fff;
+  color: var(--text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -276,20 +276,20 @@ export default {
 
 .row-action-icon {
   font-size: 16px;
-  color: rgba(255, 255, 255, 0.3);
+  color: var(--text-subtle);
   transition: all 0.2s ease;
 }
 
 .info-row-tile:hover .row-action-icon {
-  color: #4f8ef7;
+  color: var(--primary);
   transform: scale(1.1);
 }
 
 /* Bio Card */
 .bio-card {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-left: 3px solid #a78bfa;
+  background: var(--surface-2);
+  border: 1px solid var(--surface-2);
+  border-left: 3px solid var(--primary);
   border-radius: 12px;
   padding: 12px 14px;
   text-align: left;
@@ -298,7 +298,7 @@ export default {
 .bio-text {
   font-size: 13px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--text-muted);
   font-style: italic;
 }
 
@@ -317,9 +317,9 @@ export default {
   align-items: center;
   justify-content: center;
   font-size: 18px;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
   text-decoration: none;
   transition: all 0.25s ease;
 }
@@ -328,10 +328,10 @@ export default {
   transform: translateY(-3px) scale(1.08);
 }
 
-.fb-pill:hover { background: #1877f2; border-color: #1877f2; box-shadow: 0 6px 16px rgba(24, 119, 242, 0.4); }
-.insta-pill:hover { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); border-color: transparent; box-shadow: 0 6px 16px rgba(214, 36, 159, 0.4); }
-.twitter-pill:hover { background: #1da1f2; border-color: #1da1f2; box-shadow: 0 6px 16px rgba(29, 161, 242, 0.4); }
-.site-pill:hover { background: #a78bfa; border-color: #a78bfa; box-shadow: 0 6px 16px rgba(167, 139, 250, 0.4); }
+.fb-pill:hover { background: #1877f2; border-color: #1877f2;  }
+.insta-pill:hover { background: var(--primary); border-color: transparent;  }
+.twitter-pill:hover { background: #1da1f2; border-color: #1da1f2;  }
+.site-pill:hover { background: var(--primary); border-color: var(--primary);  }
 
 /* Timeline CTA Banner */
 .timeline-cta-banner {
@@ -340,33 +340,33 @@ export default {
   gap: 12px;
   margin-top: 14px;
   padding: 14px 16px;
-  background: linear-gradient(135deg, rgba(79, 142, 247, 0.15), rgba(167, 139, 250, 0.15));
+  background: var(--surface-2);
   border: 1px solid rgba(79, 142, 247, 0.3);
   border-radius: 16px;
   text-decoration: none;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  backdrop-filter: blur(12px);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  
 }
 
 .timeline-cta-banner:hover {
   transform: translateY(-2px);
   border-color: rgba(79, 142, 247, 0.6);
-  box-shadow: 0 8px 24px rgba(79, 142, 247, 0.25);
-  background: linear-gradient(135deg, rgba(79, 142, 247, 0.22), rgba(167, 139, 250, 0.22));
+  
+  background: var(--surface-2);
 }
 
 .timeline-cta-icon {
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #4f8ef7, #a78bfa);
+  background: var(--primary);
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 19px;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(79, 142, 247, 0.4);
+  
 }
 
 .timeline-cta-body {
@@ -375,20 +375,20 @@ export default {
 }
 
 .timeline-cta-title {
-  color: #fff;
+  color: var(--text);
   font-weight: 700;
   font-size: 14.5px;
   line-height: 1.25;
 }
 
 .timeline-cta-sub {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--text-muted);
   font-size: 12px;
   margin-top: 2px;
 }
 
 .timeline-cta-arrow {
-  color: #4f8ef7;
+  color: var(--primary);
   font-size: 18px;
   transition: transform 0.25s ease;
 }

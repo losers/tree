@@ -1,24 +1,26 @@
 import Vue from 'vue'
 import App from './App.vue'
 import router from "../../router";
-import VueParticles from 'vue-particles';
 import axios from "axios";
-import 'typeface-comfortaa'
 import device from "vue-device-detector"
 import VModal from "vue-js-modal";
 import store from '../../store'
-import '../../..//node_modules/timeline-vuejs/dist/timeline-vuejs.css'
-import VueConfetti from 'vue-confetti';
+import '../../../node_modules/timeline-vuejs/dist/timeline-vuejs.css'
 import linkify from "vue-linkify";
 
 Vue.directive("linkified", linkify);
-Vue.use(VueConfetti);
-Vue.use(VueParticles)
 Vue.use(device)
 Vue.use(VModal, {
   dynamic: true,
   injectModalsContainer: true
 });
+
+// Provide safe no-op for any legacy $confetti calls so components never throw
+Vue.prototype.$confetti = {
+  start() {},
+  stop() {},
+  update() {}
+};
 
 Vue.config.productionTip = false
 axios.defaults.withCredentials = true;

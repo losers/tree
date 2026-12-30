@@ -1,17 +1,14 @@
 <template>
   <div class="tabbar-wrap">
-    <nav class="tabs-glass">
+    <nav class="tabs-bar">
       <router-link to="" class="tab-item" exact-active-class="tab-active">
-        <span class="tab-icon">👥</span>
-        <span class="tab-label">All</span>
+        All
       </router-link>
       <router-link to="#demo" class="tab-item" :class="{ 'tab-active': $route.hash === '#demo' }">
-        <span class="tab-icon">💡</span>
-        <span class="tab-label">Demo</span>
+        Examples
       </router-link>
       <router-link to="#super" class="tab-item" :class="{ 'tab-active': $route.hash === '#super' }">
-        <span class="tab-icon">⚡</span>
-        <span class="tab-label">Super</span>
+        Featured
       </router-link>
     </nav>
   </div>
@@ -30,53 +27,36 @@ export default {
   padding: 24px 0 0;
 }
 
-.tabs-glass {
+.tabs-bar {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 50px;
-  padding: 6px;
-  backdrop-filter: blur(20px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px;
 }
 
 .tab-item {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 10px 24px;
-  border-radius: 50px;
-  color: rgba(255, 255, 255, 0.45);
+  padding: 8px 18px;
+  border-radius: 6px;
+  color: var(--text-muted);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  font-family: 'Inter', sans-serif;
-  letter-spacing: 0.2px;
+  transition: background-color 0.15s ease, color 0.15s ease;
   user-select: none;
 }
 
 .tab-item:hover {
-  color: rgba(255, 255, 255, 0.75);
-  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  background: var(--surface-2);
   text-decoration: none;
 }
 
 .tab-active {
-  background: linear-gradient(135deg, rgba(79, 142, 247, 0.3) 0%, rgba(138, 79, 247, 0.25) 100%);
-  border: 1px solid rgba(79, 142, 247, 0.35);
-  color: #fff !important;
+  background: var(--primary);
+  color: #ffffff !important;
   text-decoration: none !important;
-  box-shadow: 0 4px 20px rgba(79, 142, 247, 0.2);
-}
-
-.tab-icon {
-  font-size: 15px;
-  line-height: 1;
-}
-
-.tab-label {
-  letter-spacing: 0.3px;
 }
 </style>

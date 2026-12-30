@@ -137,7 +137,7 @@ export default {
 .auth-container {
   padding: 24px;
   font-family: 'Inter', sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 
 .modal-header {
@@ -150,14 +150,14 @@ export default {
   font-weight: 800;
   letter-spacing: -0.5px;
   margin: 0;
-  color: #fff;
+  color: var(--text);
 }
 
 .subtitle {
   display: block;
   font-size: 15px;
   font-weight: 500;
-  color: #a78bfa;
+  color: var(--primary);
   margin-top: 6px;
 }
 
@@ -167,7 +167,7 @@ export default {
   right: 0;
   background: transparent;
   border: none;
-  color: rgba(255,255,255,0.4);
+  color: var(--text-muted);
   font-size: 28px;
   line-height: 1;
   cursor: pointer;
@@ -189,19 +189,19 @@ export default {
 .modern-label {
   font-size: 13px;
   font-weight: 600;
-  color: rgba(255,255,255,0.7);
+  color: var(--text-muted);
   letter-spacing: 0.3px;
 }
 
 .modern-input {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.1);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 14px 16px;
-  color: #fff;
+  color: var(--text);
   font-size: 16px;
   letter-spacing: 2px;
-  transition: all 0.3s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   font-family: inherit;
   width: 100%;
 }
@@ -210,11 +210,11 @@ export default {
   outline: none;
   border-color: rgba(79, 142, 247, 0.5);
   background: rgba(79, 142, 247, 0.05);
-  box-shadow: 0 0 0 4px rgba(79, 142, 247, 0.1);
+  
 }
 
 .modern-input::placeholder {
-  color: rgba(255,255,255,0.3);
+  color: var(--text-subtle);
   letter-spacing: normal;
 }
 
@@ -234,7 +234,7 @@ export default {
   right: 12px;
   background: transparent;
   border: none;
-  color: rgba(255,255,255,0.4);
+  color: var(--text-muted);
   cursor: pointer;
   padding: 4px;
   border-radius: 6px;
@@ -248,8 +248,8 @@ export default {
 
 /* Contact Box */
 .contact-box {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-2);
+  border: 1px solid var(--surface-2);
   border-radius: 12px;
   padding: 16px;
 }
@@ -257,7 +257,7 @@ export default {
 .contact-header {
   font-size: 13px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 12px;
@@ -278,17 +278,17 @@ export default {
 }
 
 .contact-label {
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--text-muted);
   width: 60px;
 }
 
 .contact-value {
-  color: #fff;
+  color: var(--text);
   font-weight: 500;
 }
 
 .contact-link {
-  color: #7eb3ff;
+  color: var(--primary);
   text-decoration: none;
   font-weight: 500;
 }
@@ -321,7 +321,7 @@ export default {
 .btn-ghost {
   background: transparent;
   border: none;
-  color: rgba(255,255,255,0.5);
+  color: var(--text-muted);
   font-size: 14px;
   font-weight: 600;
   padding: 12px 20px;
@@ -331,12 +331,12 @@ export default {
 }
 
 .btn-ghost:hover {
-  background: rgba(255,255,255,0.05);
+  background: var(--surface-2);
   color: #fff;
 }
 
 .btn-primary-filled {
-  background: linear-gradient(135deg, #4f8ef7 0%, #a78bfa 100%);
+  background: var(--primary);
   border: none;
   color: #fff;
   font-size: 15px;
@@ -344,21 +344,21 @@ export default {
   padding: 14px 28px;
   border-radius: 14px;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 14px rgba(79, 142, 247, 0.3);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  
   display: flex;
   align-items: center;
 }
 
 .btn-primary-filled:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(79, 142, 247, 0.4);
+  
 }
 
 .btn-primary-filled:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-  box-shadow: none;
+  
 }
 
 /* Animations */
@@ -370,15 +370,10 @@ export default {
 }
 
 .shake-anim {
-  animation: shake 0.6s cubic-bezier(.36,.07,.19,.97) both;
+  
 }
 
-@keyframes shake {
-  10%, 90% { transform: translate3d(-1px, 0, 0); }
-  20%, 80% { transform: translate3d(2px, 0, 0); }
-  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
-  40%, 60% { transform: translate3d(4px, 0, 0); }
-}
+
 
 /* Mobile Responsiveness */
 @media (max-width: 640px) {

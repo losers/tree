@@ -174,7 +174,7 @@
                   class="btn-revoke-text"
                   @click="share.showConfirmDelete = true"
                 >
-                  <i class="icofont-trash mr-1"></i> Revoke Link
+                  <i class="icofont-trash mr-1"></i> Turn off Link
                 </button>
               </div>
 
@@ -210,10 +210,10 @@
                   </div>
                 </div>
 
-                <!-- Revoke Confirmation (Inline, Minimal) -->
+                <!-- Turn off Confirmation (Inline, Minimal) -->
                 <div v-if="share.showConfirmDelete" class="revoke-inline-bar mt-2 d-flex align-items-center justify-content-between p-2 flex-wrap gap-2">
                   <span class="text-danger" style="font-size: 13px;">
-                    Revoke this link immediately?
+                    Turn off this link immediately?
                   </span>
                   <div>
                     <button
@@ -224,7 +224,7 @@
                       style="border-radius: 8px; font-size: 12px;"
                     >
                       <span v-if="share.isDeleting" class="spinner-border spinner-border-sm mr-1"></span>
-                      Yes, Revoke
+                      Yes, Turn off
                     </button>
                     <button
                       type="button"
@@ -473,7 +473,7 @@ export default {
         .catch((err) => {
           this.share.error =
             (err.response && err.response.data && err.response.data.message) ||
-            "Failed to revoke share link";
+            "Failed to turn off share link";
         })
         .finally(() => {
           this.share.isDeleting = false;
@@ -552,12 +552,12 @@ export default {
 
 <style scoped>
 .glass-card {
-  background: rgba(15, 17, 35, 0.65);
-  backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface);
+  
+  border: 1px solid var(--surface-2);
   border-radius: 24px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
-  color: white;
+  
+  color: var(--text);
   margin: 0 auto;
   max-width: 800px;
 }
@@ -569,75 +569,71 @@ export default {
 .contact-details span {
   margin-left: 10px;
   font-size: 15px;
-  color: rgba(255,255,255,0.4);
+  color: var(--text-muted);
 }
 .danger-zone {
   background-color: rgba(255, 71, 87, 0.05);
   border: 2px solid rgba(255, 71, 87, 0.3);
   border-radius: 16px;
-  animation: pulse-danger 3s infinite;
-  box-shadow: 0 0 20px rgba(255, 71, 87, 0.1);
+  
+  
 }
 
-@keyframes pulse-danger {
-  0% { border-color: rgba(255, 71, 87, 0.3); box-shadow: 0 0 20px rgba(255, 71, 87, 0.1); }
-  50% { border-color: rgba(255, 71, 87, 0.6); box-shadow: 0 0 30px rgba(255, 71, 87, 0.2); }
-  100% { border-color: rgba(255, 71, 87, 0.3); box-shadow: 0 0 20px rgba(255, 71, 87, 0.1); }
-}
+
 
 .form-inline {
   margin-top: 20px;
 }
 .form-label {
-  color: rgba(255,255,255,0.8);
+  color: var(--text-muted);
   font-weight: 500;
 }
 .dark-input {
-  background: rgba(0,0,0,0.2) !important;
+  background: var(--surface-2) !important;
   border: 1px solid rgba(79, 142, 247, 0.3) !important;
-  color: #fff !important;
+  color: var(--text) !important;
   border-radius: 12px;
   padding: 12px 16px;
-  transition: all 0.3s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .dark-input:focus {
-  border-color: #4f8ef7 !important;
-  box-shadow: 0 0 10px rgba(79, 142, 247, 0.4) !important;
+  border-color: var(--primary) !important;
+  
   outline: none;
 }
 .dark-input:disabled {
-  background: rgba(255,255,255,0.05) !important;
-  color: rgba(255,255,255,0.5) !important;
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
   cursor: not-allowed;
-  border-color: rgba(255,255,255,0.1) !important;
+  border-color: var(--border) !important;
 }
 .dark-input::placeholder {
-  color: rgba(255,255,255,0.3);
+  color: var(--text-subtle);
 }
 .dark-input-btn {
-  background: rgba(0,0,0,0.2);
+  background: var(--surface-2);
   border: 1px solid rgba(79, 142, 247, 0.3);
   border-left: none;
-  color: #4f8ef7;
+  color: var(--primary);
   border-radius: 0 12px 12px 0;
-  transition: all 0.3s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .dark-input-btn:hover {
   background: rgba(79, 142, 247, 0.1);
   color: #fff;
 }
 .dark-input:focus + .input-group-append .dark-input-btn {
-  border-color: #4f8ef7;
-  box-shadow: 2px 0 10px rgba(79, 142, 247, 0.4);
+  border-color: var(--primary);
+  
 }
 
 .my-btn {
-  background: linear-gradient(135deg, #4f8ef7, #a78bfa) !important;
+  background: var(--primary) !important;
   border: none !important;
   padding: 12px 32px !important;
   border-radius: 12px !important;
-  box-shadow: 0 10px 30px rgba(79, 142, 247, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.3), inset 0 -4px 0 rgba(0, 0, 0, 0.2) !important;
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   color: #fff !important;
   font-weight: 700 !important;
   letter-spacing: 0.5px;
@@ -645,22 +641,22 @@ export default {
 }
 .my-btn:hover:not(:disabled) {
   transform: translateY(-4px) scale(1.05) !important;
-  box-shadow: 0 16px 40px rgba(79, 142, 247, 0.6), inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 -4px 0 rgba(0, 0, 0, 0.25) !important;
+  
 }
 .my-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
   transform: none !important;
-  box-shadow: none !important;
+  
 }
 
 .my-btn-danger {
-  background: linear-gradient(135deg, #ff4757, #ff6b81) !important;
+  background: var(--danger) !important;
   border: none !important;
   padding: 12px 32px !important;
   border-radius: 12px !important;
-  box-shadow: 0 10px 30px rgba(255, 71, 87, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.3), inset 0 -4px 0 rgba(0, 0, 0, 0.2) !important;
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   color: #fff !important;
   font-weight: 700 !important;
   letter-spacing: 0.5px;
@@ -668,23 +664,23 @@ export default {
 }
 .my-btn-danger:hover:not(:disabled) {
   transform: translateY(-4px) scale(1.02) !important;
-  box-shadow: 0 16px 40px rgba(255, 71, 87, 0.6), inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 -4px 0 rgba(0, 0, 0, 0.25) !important;
+  
 }
 .my-btn-danger:disabled {
   opacity: 0.5;
   cursor: not-allowed;
   transform: none !important;
-  box-shadow: none !important;
+  
 }
 
 /* Family Share Link Styling */
 .border-top-dark {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--surface-2);
 }
 .btn-revoke-text {
   background: none;
   border: none;
-  color: #ff4757;
+  color: var(--danger);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -692,11 +688,11 @@ export default {
   transition: all 0.2s ease;
 }
 .btn-revoke-text:hover {
-  color: #ff6b81;
+  color: var(--danger);
   text-decoration: underline;
 }
 .copy-share-btn {
-  background: linear-gradient(135deg, #4f8ef7, #a78bfa);
+  background: var(--primary);
   color: #fff;
   border: none;
   font-weight: 600;
@@ -715,7 +711,7 @@ export default {
 }
 .btn-generate-simple {
   background: rgba(79, 142, 247, 0.15);
-  color: #4f8ef7;
+  color: var(--primary);
   border: 1px solid rgba(79, 142, 247, 0.35);
   padding: 10px 20px;
   border-radius: 12px;
@@ -727,7 +723,7 @@ export default {
 .btn-generate-simple:hover:not(:disabled) {
   background: rgba(79, 142, 247, 0.25);
   color: #fff;
-  border-color: #4f8ef7;
+  border-color: var(--primary);
 }
 .btn-generate-simple:disabled {
   opacity: 0.5;

@@ -20,7 +20,7 @@
       style="
         border: solid 1px indianred;
         color: indianred;
-        box-shadow: 3px 3px 8px 0px indianred;
+        
         margin: 40px;
       "
     >
@@ -35,7 +35,7 @@
         height="60px"
         width="80%"
         style="
-          box-shadow: 6px 6px 8px 0px rgba(0, 0, 0, 0.75);
+          
           border-radius: 10px;
         "
       />

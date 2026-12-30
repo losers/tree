@@ -180,7 +180,7 @@ export default {
         };
       }
       return {
-        label: "Milestone",
+        label: "Memory",
         icon: "icofont-star-alt-1",
         pillClass: "pill-milestone",
         cardClass: "card-milestone",
@@ -222,9 +222,9 @@ export default {
       this.$root.$emit("edit-timeline", eventData, shared);
     },
     getBackgroundColour(color) {
-      if (this.isBirthday) return "background: linear-gradient(135deg, #ec4899, #f59e0b)";
-      if (this.isDemise) return "background: linear-gradient(135deg, #f59e0b, #d97706)";
-      if (this.isWedding) return "background: linear-gradient(135deg, #f43f5e, #ec4899)";
+      if (this.isBirthday) return "background: var(--primary)";
+      if (this.isDemise) return "background: var(--danger)";
+      if (this.isWedding) return "background: var(--primary)";
       return color ? `background:${color}` : `background:${this.colorDots}`;
     },
     getFormattedDate(item) {
@@ -251,7 +251,7 @@ export default {
 }
 
 .timeline-item .item:hover {
-  border-left-color: #60a5fa;
+  border-left-color: var(--primary);
 }
 
 /* Timeline Dot */
@@ -269,7 +269,7 @@ export default {
   height: 16px;
   border-radius: 50%;
   border: 3px solid #0a0d1a;
-  background: #3b82f6;
+  background: var(--primary);
   transition: all 0.25s ease;
   position: relative;
   z-index: 2;
@@ -284,7 +284,7 @@ export default {
   height: 24px;
   border-radius: 50%;
   background: rgba(79, 142, 247, 0.3);
-  filter: blur(4px);
+  
   opacity: 0;
   transition: opacity 0.25s ease;
   z-index: 1;
@@ -292,26 +292,26 @@ export default {
 
 .timeline-item .item:hover .dot {
   transform: scale(1.25);
-  box-shadow: 0 0 16px rgba(79, 142, 247, 0.8);
+  
 }
 .timeline-item .item:hover .dot-halo {
   opacity: 1;
 }
 
-.dot-bday { background: linear-gradient(135deg, #ec4899, #f59e0b) !important; }
-.dot-demise { background: linear-gradient(135deg, #f59e0b, #d97706) !important; }
-.dot-anniv { background: linear-gradient(135deg, #f43f5e, #ec4899) !important; }
+.dot-bday { background: var(--primary) !important; }
+.dot-demise { background: var(--primary) !important; }
+.dot-anniv { background: var(--danger) !important; }
 
 /* Content Card */
 .timeline-item .item-content-card {
-  background: rgba(15, 20, 36, 0.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface);
+  
+  
+  border: 1px solid var(--surface-2);
   border-radius: 18px;
   padding: 20px 22px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
-  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   margin-top: -6px;
   position: relative;
   overflow: hidden;
@@ -321,22 +321,22 @@ export default {
 .timeline-item .item:hover .item-content-card {
   transform: translateY(-3px);
   background: rgba(18, 24, 44, 0.85);
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
-  border-color: rgba(255, 255, 255, 0.16);
+  
+  border-color: var(--border);
 }
 
 /* Card Theming */
 .card-bday {
-  border-left: 3px solid #ec4899 !important;
+  border-left: 3px solid var(--primary) !important;
 }
 .card-demise {
-  border-left: 3px solid #f59e0b !important;
+  border-left: 3px solid var(--primary) !important;
 }
 .card-anniv {
-  border-left: 3px solid #f43f5e !important;
+  border-left: 3px solid var(--primary) !important;
 }
 .card-milestone {
-  border-left: 3px solid #60a5fa !important;
+  border-left: 3px solid var(--primary) !important;
 }
 
 /* Card Top Row */
@@ -355,7 +355,7 @@ export default {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1px;
-  color: #94a3b8;
+  color: var(--text-subtle);
 }
 
 .card-meta-tags {
@@ -378,31 +378,31 @@ export default {
 .pill-bday {
   background: rgba(236, 72, 153, 0.18);
   border: 1px solid rgba(236, 72, 153, 0.35);
-  color: #f472b6;
+  color: var(--primary);
 }
 
 .pill-demise {
   background: rgba(245, 158, 11, 0.18);
   border: 1px solid rgba(245, 158, 11, 0.35);
-  color: #fbbf24;
+  color: var(--primary);
 }
 
 .pill-anniv {
   background: rgba(244, 63, 94, 0.18);
   border: 1px solid rgba(244, 63, 94, 0.35);
-  color: #fb7185;
+  color: var(--primary);
 }
 
 .pill-milestone {
   background: rgba(59, 130, 246, 0.18);
   border: 1px solid rgba(59, 130, 246, 0.35);
-  color: #60a5fa;
+  color: var(--primary);
 }
 
 .card-edit-btn {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #94a3b8;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-subtle);
   border-radius: 8px;
   width: 28px;
   height: 28px;
@@ -415,8 +415,8 @@ export default {
 }
 .card-edit-btn:hover {
   background: rgba(79, 142, 247, 0.2);
-  color: #60a5fa;
-  border-color: #60a5fa;
+  color: var(--primary);
+  border-color: var(--primary);
   transform: scale(1.1);
 }
 
@@ -425,7 +425,7 @@ export default {
   margin: 0 0 8px 0;
   font-size: 20px;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--text);
   letter-spacing: -0.2px;
   text-align: left;
 }
@@ -433,14 +433,14 @@ export default {
 .timeline-item .description-item {
   font-size: 14.5px;
   line-height: 1.6;
-  color: #cbd5e1;
+  color: var(--text-muted);
   margin: 0;
   white-space: pre-line;
   text-align: left;
 }
 
 .timeline-item .description-item a {
-  color: #818cf8 !important;
+  color: var(--primary) !important;
   text-decoration: underline;
   font-weight: 600;
 }
@@ -453,14 +453,14 @@ export default {
   flex-wrap: wrap;
   gap: 6px;
   padding-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--surface-2);
 }
 
 .sharing-with .key,
 .shared-by .key {
   font-size: 12px;
   font-weight: 600;
-  color: #94a3b8;
+  color: var(--text-subtle);
   display: flex;
   align-items: center;
 }
@@ -473,10 +473,10 @@ export default {
 
 .pill-badge {
   padding: 3px 10px;
-  background: linear-gradient(135deg, rgba(79, 142, 247, 0.2), rgba(167, 139, 250, 0.2));
+  background: var(--surface-2);
   border: 1px solid rgba(79, 142, 247, 0.35);
   border-radius: 99px;
-  color: #e2e8f0 !important;
+  color: var(--text) !important;
   font-size: 12px;
   font-weight: 500;
   text-decoration: none !important;
@@ -484,8 +484,8 @@ export default {
 }
 
 .pill-badge:hover {
-  background: linear-gradient(135deg, rgba(79, 142, 247, 0.35), rgba(167, 139, 250, 0.35));
-  border-color: #a78bfa;
+  background: var(--surface-2);
+  border-color: var(--primary);
   transform: translateY(-1px);
 }
 </style>

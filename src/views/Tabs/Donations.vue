@@ -22,7 +22,7 @@
         <div class="glass-card row m-0 p-4">
           <!-- Donations BG Image -->
           <div class="col-sm-12 col-md-6 p-4" v-if="!$device.mobile">
-            <img src="@/assets/donations_her.png" width="80%" style="filter: drop-shadow(0 0 30px rgba(167, 139, 250, 0.3));" />
+            <img src="@/assets/donations_her.png" width="80%" style=");" />
           </div>
 
           <!-- Donations Right Side Content -->
@@ -314,7 +314,7 @@ export default {
           symbol: currencyToSymbolMap["INR"],
         },
       },
-      modalStyles: 'background: transparent; box-shadow: none;'
+      modalStyles: 'background: transparent; '
     };
   },
   mounted() {
@@ -431,25 +431,25 @@ export default {
   text-align: center;
 }
 .glass-card {
-  background: rgba(15, 17, 35, 0.65);
-  backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface);
+  
+  border: 1px solid var(--surface-2);
   border-radius: 24px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  
   color: white;
 }
 .glass-card-inner {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--surface-2);
+  border: 1px solid var(--surface-2);
   border-radius: 16px;
 }
 .glass-card-solid {
   background: rgba(25, 27, 45, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--surface-2);
   border-radius: 12px;
 }
 .select-currency {
-  background: rgba(0,0,0,0.2) !important;
+  background: var(--surface-2) !important;
   border: 1px solid rgba(79, 142, 247, 0.3) !important;
   color: #fff !important;
   border-radius: 12px 0px 0px 12px;
@@ -461,15 +461,15 @@ export default {
   -moz-text-align-last: center;
 }
 .select-currency:focus {
-  border-color: #4f8ef7 !important;
-  box-shadow: 0 0 10px rgba(79, 142, 247, 0.3) !important;
+  border-color: var(--primary) !important;
+  
 }
 .select-currency option {
-  background: #0f1123;
+  background: var(--surface);
   color: white;
 }
 .amount-input-box {
-  background: rgba(0,0,0,0.2) !important;
+  background: var(--surface-2) !important;
   border: 1px solid rgba(79, 142, 247, 0.3) !important;
   border-left: none !important;
   color: #fff !important;
@@ -479,12 +479,12 @@ export default {
   font-size: 1.1em;
 }
 .amount-input-box:focus {
-  border-color: #4f8ef7 !important;
-  box-shadow: 0 0 10px rgba(79, 142, 247, 0.3) !important;
+  border-color: var(--primary) !important;
+  
   outline: none;
 }
 .amount-input-box::placeholder {
-  color: rgba(255,255,255,0.4);
+  color: var(--text-muted);
 }
 .transaction-username {
   width: 90%;
@@ -499,28 +499,28 @@ export default {
   padding: 15px 20px;
 }
 .faq-header {
-  color: #4f8ef7;
+  color: var(--primary);
   font-size: 18px;
-  transition: all 0.3s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .faq-header:hover {
-  color: #a78bfa;
+  color: var(--primary);
 }
 .faq-body {
   padding: 0 20px 20px 20px;
-  color: rgba(255,255,255,0.7);
+  color: var(--text-muted);
   line-height: 1.6;
 }
 
 .btn.focus,
 .btn:focus {
-  box-shadow: none;
+  
 }
 
 .transaction-box {
   margin: 10px;
   padding: 20px 10px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  
   transition: transform 0.3s ease;
 }
 .transaction-box:hover {
@@ -532,11 +532,11 @@ export default {
   color: white;
   padding: 10px;
   font-size: 24px;
-  transition: all 0.3s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .nav-arrow:hover {
-  background: #4f8ef7;
-  box-shadow: 0 0 15px rgba(79, 142, 247, 0.5);
+  background: var(--primary);
+  
 }
 #histories {
   overflow: auto;
@@ -547,12 +547,12 @@ export default {
 }
 
 .my-btn {
-  background: linear-gradient(135deg, #4f8ef7, #a78bfa) !important;
+  background: var(--primary) !important;
   border: none !important;
   padding: 12px 32px !important;
   border-radius: 12px !important;
-  box-shadow: 0 10px 30px rgba(79, 142, 247, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.3), inset 0 -4px 0 rgba(0, 0, 0, 0.2) !important;
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   color: #fff !important;
   font-weight: 700 !important;
   letter-spacing: 0.5px;
@@ -560,20 +560,20 @@ export default {
 }
 .my-btn:hover {
   transform: translateY(-4px) scale(1.05) !important;
-  box-shadow: 0 16px 40px rgba(79, 142, 247, 0.6), inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 -4px 0 rgba(0, 0, 0, 0.25) !important;
+  
 }
 .my-btn-outline-small {
   background: transparent;
-  border: 1px solid #4f8ef7;
+  border: 1px solid var(--primary);
   padding: 6px 12px;
   border-radius: 6px;
-  color: #4f8ef7;
+  color: var(--primary);
   font-size: 14px;
-  transition: all 0.3s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   display: inline-block;
 }
 .my-btn-outline-small:hover {
   background: rgba(79, 142, 247, 0.1);
-  box-shadow: 0 0 10px rgba(79, 142, 247, 0.3);
+  
 }
 </style>

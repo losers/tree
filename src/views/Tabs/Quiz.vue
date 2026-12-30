@@ -9,7 +9,7 @@
             <div class="icon-circle mr-3">🧠</div>
             <div>
               <h3 class="font-weight-bold mb-1 title-text">Family Quiz</h3>
-              <p class="text-muted mb-0 small">Test your knowledge of family heritage & kinship</p>
+              <p class="text-muted mb-0 small">How well do you know your family?</p>
             </div>
           </div>
         </div>
@@ -43,7 +43,7 @@
 
           <!-- Demo active notification bar -->
           <div v-if="useDemo" class="demo-notice-bar d-flex align-items-center justify-content-between mb-3 px-3 py-2 rounded">
-            <span class="small font-weight-bold text-primary">🌟 Currently using Sterling Dynasty Demo Family</span>
+            <span class="small font-weight-bold text-primary">🌟 Using example family</span>
             <button class="btn btn-sm btn-outline-primary" @click="disableDemoFamily">
               Use My Tree
             </button>
@@ -497,9 +497,7 @@ export default {
     this.initTreeData();
   },
   beforeDestroy() {
-    if (this.$confetti) {
-      this.$confetti.stop();
-    }
+    
   },
   methods: {
     async initTreeData() {
@@ -602,7 +600,7 @@ export default {
       this.useDemo = true;
       this.graph = new KinshipGraph(demoFamilyTree, demoMemberDetails, {});
       this.memberCount = this.graph.members.length;
-      this.activeTreeTitle = 'Sterling Dynasty (Demo)';
+      this.activeTreeTitle = 'Example Family';
       this.generator = new QuizGenerator(this.graph, this.activeTreeTitle);
       this.autoAdjustMode();
     },
@@ -677,10 +675,6 @@ export default {
       if (isCorrect) {
         this.score += 10 + (this.streak * 2);
         this.streak++;
-        if (this.$confetti) {
-          this.$confetti.start({ particles: [{ type: 'circle', size: 6 }], defaultColors: ['#6366f1', '#ec4899', '#10b981', '#f59e0b'] });
-          setTimeout(() => this.$confetti.stop(), 900);
-        }
       } else {
         this.streak = 0;
       }
@@ -723,11 +717,6 @@ export default {
     finishQuiz() {
       this.durationSeconds = Math.round((new Date() - this.startTime) / 1000);
       this.gameState = 'report';
-
-      if (this.accuracyPercent >= 60 && this.$confetti) {
-        this.$confetti.start({ defaultColors: ['#6366f1', '#ec4899', '#10b981', '#f59e0b', '#38bdf8'] });
-        setTimeout(() => this.$confetti.stop(), 2500);
-      }
     },
 
     openPersonProfile(personId) {
@@ -1036,16 +1025,16 @@ export default {
 /* Glass card container */
 .glass-card {
   background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(14px);
+  
   border-radius: 24px;
   border: 1px solid rgba(226, 232, 240, 0.8);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+  
   width: 100%;
 }
 .theme-dark .glass-card {
-  background: rgba(30, 41, 59, 0.92);
+  background: var(--surface);
   border-color: rgba(51, 65, 85, 0.8);
-  color: #f8fafc;
+  color: var(--text);
 }
 
 .setup-wrapper, .play-wrapper, .report-wrapper {
@@ -1063,10 +1052,10 @@ export default {
 }
 
 .title-text {
-  color: #4f46e5;
+  color: var(--primary);
 }
 .theme-dark .title-text {
-  color: #818cf8;
+  color: var(--primary);
 }
 
 /* Status Banner */
@@ -1075,10 +1064,10 @@ export default {
   align-items: center;
   padding: 16px 20px;
   border-radius: 18px;
-  color: white;
+  color: var(--text);
 }
 .banner-warning {
-  background: linear-gradient(135deg, #d97706, #f59e0b);
+  background: var(--primary);
 }
 .banner-circle {
   width: 44px;
@@ -1124,10 +1113,10 @@ export default {
 }
 .mode-card:hover {
   transform: translateY(-2px);
-  border-color: #6366f1;
+  border-color: var(--primary);
 }
 .mode-card.active {
-  border-color: #4f46e5;
+  border-color: var(--primary);
   background: rgba(99, 102, 241, 0.08);
 }
 .mode-card.locked {
@@ -1158,22 +1147,22 @@ export default {
 .theme-dark .count-btn {
   background: #0f172a;
   border-color: #334155;
-  color: #cbd5e1;
+  color: var(--text-muted);
 }
 .count-btn.active {
-  background: #4f46e5;
+  background: var(--primary);
   color: white;
-  border-color: #4f46e5;
+  border-color: var(--primary);
 }
 
 /* Start button */
 .start-btn {
-  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  background: var(--primary);
   border: none;
   border-radius: 16px;
   font-weight: 800;
   padding: 14px;
-  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+  
 }
 
 /* Play Screen styles */
@@ -1186,13 +1175,13 @@ export default {
   background: #334155;
 }
 .custom-progress .progress-bar {
-  background: #6366f1;
+  background: var(--primary);
   border-radius: 6px;
   transition: width 0.3s;
 }
 
 .streak-pill {
-  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  background: var(--danger);
   color: white;
   font-weight: 800;
   font-size: 13px;
@@ -1244,7 +1233,7 @@ export default {
   border-color: #334155;
 }
 .option-card:hover {
-  border-color: #818cf8;
+  border-color: var(--primary);
 }
 .option-prefix {
   width: 34px;
@@ -1255,12 +1244,12 @@ export default {
   align-items: center;
   justify-content: center;
   font-weight: 800;
-  color: #4f46e5;
+  color: var(--primary);
   margin-right: 14px;
   flex-shrink: 0;
 }
 .theme-dark .option-prefix {
-  color: #818cf8;
+  color: var(--primary);
 }
 .option-label {
   flex-grow: 1;
@@ -1272,11 +1261,11 @@ export default {
 }
 
 .option-card.opt-correct {
-  border-color: #10b981;
+  border-color: var(--primary);
   background: rgba(16, 185, 129, 0.12);
 }
 .option-card.opt-wrong {
-  border-color: #ef4444;
+  border-color: var(--danger);
   background: rgba(239, 68, 68, 0.12);
 }
 .option-card.opt-dimmed {
@@ -1293,15 +1282,15 @@ export default {
 }
 .fb-correct {
   background: rgba(16, 185, 129, 0.14);
-  border: 1px solid #10b981;
+  border: 1px solid var(--primary);
   color: #065f46;
 }
 .theme-dark .fb-correct {
-  color: #6ee7b7;
+  color: var(--primary);
 }
 .fb-wrong {
   background: rgba(239, 68, 68, 0.14);
-  border: 1px solid #ef4444;
+  border: 1px solid var(--danger);
   color: #991b1b;
 }
 .theme-dark .fb-wrong {
@@ -1314,7 +1303,7 @@ export default {
 }
 
 .next-btn {
-  background: #4f46e5;
+  background: var(--primary);
   border: none;
   border-radius: 16px;
   font-weight: 800;
@@ -1327,12 +1316,12 @@ export default {
   padding: 18px;
   background: #ffffff;
   color: #0f172a;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  
 }
 .theme-dark .quiz-export-container {
   background: #0f172a;
-  color: #f8fafc;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  color: var(--text);
+  
 }
 
 .pdf-branding-header {
@@ -1342,27 +1331,27 @@ export default {
   color: #1e293b;
 }
 .theme-dark .brand-title {
-  color: #f8fafc;
+  color: var(--text);
 }
 .brand-subtitle {
   color: #64748b;
 }
 .theme-dark .brand-subtitle {
-  color: #94a3b8;
+  color: var(--text-subtle);
 }
 
 .scorecard-banner {
-  background: linear-gradient(135deg, #4f46e5, #7c3aed, #db2777);
+  background: var(--primary);
   border-radius: 24px;
   padding: 28px;
   color: white;
-  box-shadow: 0 14px 34px rgba(79, 70, 229, 0.35);
+  
 }
 .badge-emoji {
   font-size: 52px;
 }
 .stats-box {
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--surface-2);
   border-radius: 18px;
   display: flex;
   align-items: center;
@@ -1398,7 +1387,7 @@ export default {
   color: #0f172a;
 }
 .theme-dark .breakdown-title {
-  color: #f8fafc;
+  color: var(--text);
 }
 
 /* Review cards */
@@ -1411,9 +1400,9 @@ export default {
   page-break-inside: avoid;
 }
 .theme-dark .review-card {
-  background: #1e293b;
+  background: var(--surface);
   border-color: #334155;
-  color: #f8fafc;
+  color: var(--text);
 }
 .rev-correct {
   border-color: rgba(16, 185, 129, 0.5);
@@ -1429,7 +1418,7 @@ export default {
   line-height: 1.4;
 }
 .theme-dark .rev-question-title {
-  color: #f8fafc;
+  color: var(--text);
 }
 
 .answer-label {
@@ -1437,19 +1426,19 @@ export default {
   font-weight: 600;
 }
 .theme-dark .answer-label {
-  color: #94a3b8;
+  color: var(--text-subtle);
 }
 .answer-val-correct {
-  color: #059669;
+  color: var(--primary);
 }
 .theme-dark .answer-val-correct {
-  color: #34d399;
+  color: var(--primary);
 }
 .answer-val-wrong {
   color: #dc2626;
 }
 .theme-dark .answer-val-wrong {
-  color: #f87171;
+  color: var(--danger);
 }
 
 /* Explanation Box */
@@ -1468,7 +1457,7 @@ export default {
   font-weight: 700;
 }
 .theme-dark .explanation-header {
-  color: #a5b4fc;
+  color: var(--primary);
 }
 .explanation-text {
   line-height: 1.5;
@@ -1476,7 +1465,7 @@ export default {
   font-weight: 500;
 }
 .theme-dark .explanation-text {
-  color: #f1f5f9;
+  color: var(--text);
 }
 
 /* Clickable Person Links */
@@ -1497,12 +1486,12 @@ export default {
   color: #1e1b4b;
 }
 .theme-dark ::v-deep .person-ref-link {
-  color: #93c5fd;
+  color: var(--primary);
   background: rgba(30, 58, 138, 0.55);
 }
 .theme-dark ::v-deep .person-ref-link:hover {
   background: rgba(59, 130, 246, 0.4);
-  color: #ffffff;
+  color: var(--text);
 }
 
 /* Dedicated Person Chips Row */
@@ -1522,7 +1511,7 @@ export default {
   font-weight: 600;
 }
 .theme-dark .chips-label {
-  color: #94a3b8;
+  color: var(--text-subtle);
 }
 .person-chip-btn {
   background: #f1f5f9;
@@ -1539,11 +1528,11 @@ export default {
 .theme-dark .person-chip-btn {
   background: #0f172a;
   border-color: #475569;
-  color: #f1f5f9;
+  color: var(--text);
 }
 .person-chip-btn:hover {
-  background: #4f46e5;
-  border-color: #4f46e5;
+  background: var(--primary);
+  border-color: var(--primary);
   color: white;
 }
 .person-chip-btn:hover i {
@@ -1575,21 +1564,21 @@ export default {
   }
 }
 .challenge-btn {
-  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  background: var(--primary);
   color: #ffffff;
   border: none;
   border-radius: 14px;
   font-weight: 700;
   font-size: 14px;
   padding: 12px 14px;
-  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+  
   transition: all 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .challenge-btn:hover {
-  background: linear-gradient(135deg, #4338ca, #4f46e5);
+  background: var(--primary);
   color: #ffffff;
   transform: translateY(-1px);
 }
@@ -1599,8 +1588,8 @@ export default {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(4px);
+  background: var(--surface);
+  
   z-index: 1050;
   display: flex;
   align-items: center;
@@ -1625,7 +1614,7 @@ export default {
 .theme-dark .challenge-input {
   background: #0f172a;
   border-color: #334155;
-  color: #f8fafc;
+  color: var(--text);
 }
 
 /* ==================== MOBILE RESPONSIVE OPTIMIZATIONS ==================== */

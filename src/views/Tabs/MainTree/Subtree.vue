@@ -167,7 +167,7 @@ export default {
   position: fixed;
   width: 100%;
   z-index: 10;
-  box-shadow: -1px 3px 20px -10px rgba(163, 163, 163, 0.75);
+  
   padding: 5px !important;
   background-color: white;
   display: flex;
@@ -180,6 +180,6 @@ export default {
   overflow: auto;
   border-radius: 20px;
   margin: 25% 5% 0px;
-  box-shadow: rgb(185 185 185 / 75%) 0px 0px 10px 0px;
+  
 }
 </style>

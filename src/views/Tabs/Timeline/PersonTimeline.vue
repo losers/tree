@@ -438,9 +438,9 @@ export default {
   gap: 8px;
   padding: 6px 14px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #94a3b8 !important;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-subtle) !important;
   font-size: 13px;
   font-weight: 600;
   text-decoration: none !important;
@@ -450,7 +450,7 @@ export default {
 .hero-back-pill:hover {
   background: rgba(79, 142, 247, 0.15);
   border-color: rgba(79, 142, 247, 0.35);
-  color: #fff !important;
+  color: var(--text) !important;
   transform: translateX(-3px);
 }
 
@@ -466,14 +466,14 @@ export default {
   width: 52px;
   height: 52px;
   border-radius: 16px;
-  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  background: var(--primary);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 24px;
   font-weight: 800;
   color: #fff;
-  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+  
   flex-shrink: 0;
 }
 
@@ -496,7 +496,7 @@ export default {
 .ptimeline-hero-title {
   font-size: 28px;
   font-weight: 800;
-  color: #f8fafc;
+  color: var(--text);
   letter-spacing: -0.5px;
   margin: 0;
   text-align: left;
@@ -509,14 +509,14 @@ export default {
   border-radius: 99px;
   background: rgba(79, 142, 247, 0.15);
   border: 1px solid rgba(79, 142, 247, 0.3);
-  color: #60a5fa;
+  color: var(--primary);
   font-size: 12px;
   font-weight: 700;
 }
 
 .ptimeline-hero-fullname {
   font-size: 14px;
-  color: #94a3b8;
+  color: var(--text-subtle);
   margin: 4px 0 0 0;
   font-weight: 500;
   text-align: left;
@@ -584,21 +584,21 @@ export default {
   gap: 12px;
   padding: 14px 20px;
   border-radius: 16px;
-  backdrop-filter: blur(20px);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
-  animation: toastIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  
+  
+  
 }
 
 .toast-success {
   background: rgba(16, 185, 129, 0.9);
   color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--border);
 }
 
 .toast-error {
   background: rgba(239, 68, 68, 0.9);
   color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--border);
 }
 
 .toast-icon {
@@ -611,14 +611,11 @@ export default {
   font-size: 13.5px;
 }
 
-@keyframes toastIn {
-  from { opacity: 0; transform: translateY(-20px) scale(0.95); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
+
 
 .toast-slide-enter-active,
 .toast-slide-leave-active {
-  transition: all 0.3s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .toast-slide-enter,
 .toast-slide-leave-to {
@@ -628,9 +625,9 @@ export default {
 
 /* Empty State Card */
 .empty-timeline-card {
-  background: rgba(15, 20, 36, 0.7);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface);
+  
+  border: 1px solid var(--surface-2);
   border-radius: 24px;
   padding: 40px 32px;
   text-align: center;
@@ -645,7 +642,7 @@ export default {
   border-radius: 50%;
   background: rgba(167, 139, 250, 0.15);
   border: 1px solid rgba(167, 139, 250, 0.3);
-  color: #a78bfa;
+  color: var(--primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -656,13 +653,13 @@ export default {
 .empty-title {
   font-size: 22px;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--text);
   margin: 0;
 }
 
 .empty-subtitle {
   font-size: 14px;
-  color: #94a3b8;
+  color: var(--text-subtle);
   max-width: 440px;
   margin: 8px 0 0 0;
   line-height: 1.5;
@@ -683,8 +680,8 @@ export default {
   gap: 14px;
   padding: 14px 16px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--surface-2);
+  border: 1px solid var(--surface-2);
 }
 
 .guide-icon {
@@ -700,22 +697,22 @@ export default {
 
 .icon-heart {
   background: rgba(236, 72, 153, 0.15);
-  color: #f472b6;
+  color: var(--primary);
 }
 
 .icon-share {
   background: rgba(59, 130, 246, 0.15);
-  color: #60a5fa;
+  color: var(--primary);
 }
 
 .guide-text {
   display: flex;
   flex-direction: column;
   font-size: 13px;
-  color: #94a3b8;
+  color: var(--text-subtle);
 }
 .guide-text strong {
-  color: #e2e8f0;
+  color: var(--text);
   font-size: 13.5px;
   margin-bottom: 2px;
 }
@@ -728,8 +725,8 @@ export default {
   right: 0;
   padding: 16px 20px;
   background: rgba(10, 13, 26, 0.95);
-  backdrop-filter: blur(20px);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  
+  border-top: 1px solid var(--border);
   z-index: 99;
 }
 
@@ -740,12 +737,12 @@ export default {
   justify-content: center;
   padding: 14px 24px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  background: var(--primary);
   border: none;
   color: #fff;
   font-size: 16px;
   font-weight: 700;
-  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+  
   cursor: pointer;
 }
 
@@ -762,7 +759,7 @@ export default {
   width: 48px;
   height: 48px;
   border: 3px solid rgba(79, 142, 247, 0.2);
-  border-top-color: #4f8ef7;
+  border-top-color: var(--primary);
   border-radius: 50%;
   animation: loader-spin 1s linear infinite;
 }

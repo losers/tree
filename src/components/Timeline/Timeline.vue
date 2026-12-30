@@ -174,7 +174,7 @@ export default {
   margin-right: 10px;
 }
 .list-anim-enter-active, .list-anim-leave-active {
-  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .list-anim-enter, .list-anim-leave-to {
   opacity: 0;

@@ -2,7 +2,7 @@
   <div class="add-family-container">
     <div class="modal-header">
       <h3 v-if="!created && !isDelete && !payload" class="modal-title">
-        Create Your Legacy
+        Create Your Family
         <span v-if="surname" class="subtitle">for {{ surname }}</span>
       </h3>
       <h3 v-if="!created && !isDelete && payload" class="modal-title">
@@ -63,7 +63,7 @@
             <input
               type="text"
               class="modern-input"
-              placeholder="e.g. The Windsor Dynasty"
+              placeholder="e.g. The Smith Family"
               required
               v-model="title"
             />
@@ -395,19 +395,19 @@ export default {
 /* Global override for the modal container to match dark theme */
 .glass-modal {
   background: rgba(10, 11, 24, 0.85) !important;
-  backdrop-filter: blur(24px) !important;
-  -webkit-backdrop-filter: blur(24px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  
+  
+  border: 1px solid var(--surface-2) !important;
   border-radius: 24px !important;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6) !important;
-  color: #ffffff !important;
+  
+  color: var(--text) !important;
 }
 /* Specifically override swipeable-bottom-sheet internals for mobile if needed */
 .bottom-sheet__card {
-  background: #0a0b18 !important;
+  background: var(--surface) !important;
   border-top-left-radius: 24px !important;
   border-top-right-radius: 24px !important;
-  border-top: 1px solid rgba(255,255,255,0.08) !important;
+  border-top: 1px solid var(--surface-2) !important;
 }
 .bottom-sheet__pan {
   background-color: rgba(255,255,255,0.2) !important;
@@ -419,7 +419,7 @@ export default {
 .add-family-container {
   padding: 24px;
   font-family: 'Inter', sans-serif;
-  color: #fff;
+  color: var(--text);
 }
 
 .modal-header {
@@ -434,24 +434,24 @@ export default {
   font-weight: 800;
   letter-spacing: -0.5px;
   margin: 0;
-  color: #fff;
+  color: var(--text);
 }
 
 .subtitle {
   display: block;
   font-size: 14px;
   font-weight: 500;
-  color: #7eb3ff;
+  color: var(--primary);
   margin-top: 4px;
 }
 
 .danger-text {
-  color: #f87171;
+  color: var(--danger);
 }
 
 .desc-text {
   font-size: 14px;
-  color: rgba(255,255,255,0.5);
+  color: var(--text-muted);
   line-height: 1.6;
 }
 
@@ -466,7 +466,7 @@ export default {
 .btn-close {
   background: transparent;
   border: none;
-  color: rgba(255,255,255,0.4);
+  color: var(--text-muted);
   font-size: 28px;
   line-height: 1;
   cursor: pointer;
@@ -503,18 +503,18 @@ export default {
 .modern-label {
   font-size: 13px;
   font-weight: 600;
-  color: rgba(255,255,255,0.7);
+  color: var(--text-muted);
   letter-spacing: 0.3px;
 }
 
 .modern-input {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.1);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 12px 16px;
-  color: #fff;
+  color: var(--text);
   font-size: 14px;
-  transition: all 0.3s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   font-family: inherit;
   width: 100%;
 }
@@ -523,11 +523,11 @@ export default {
   outline: none;
   border-color: rgba(79, 142, 247, 0.5);
   background: rgba(79, 142, 247, 0.05);
-  box-shadow: 0 0 0 4px rgba(79, 142, 247, 0.1);
+  
 }
 
 .modern-input::placeholder {
-  color: rgba(255,255,255,0.3);
+  color: var(--text-subtle);
 }
 
 .modern-input:disabled {
@@ -551,7 +551,7 @@ export default {
   right: 12px;
   background: transparent;
   border: none;
-  color: rgba(255,255,255,0.4);
+  color: var(--text-muted);
   cursor: pointer;
   padding: 4px;
   border-radius: 6px;
@@ -566,7 +566,7 @@ export default {
 /* Warnings and Errors */
 .warning-text {
   font-size: 13px;
-  color: #fbbf24;
+  color: var(--primary);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -574,7 +574,7 @@ export default {
 
 .error-text {
   font-size: 13px;
-  color: #f87171;
+  color: var(--danger);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -598,7 +598,7 @@ export default {
   align-items: center;
   text-align: center;
   margin: 12px 0;
-  color: rgba(255,255,255,0.3);
+  color: var(--text-subtle);
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
@@ -609,7 +609,7 @@ export default {
 .modern-divider::after {
   content: '';
   flex: 1;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid var(--border);
 }
 
 .modern-divider:not(:empty)::before {
@@ -631,9 +631,9 @@ export default {
 
 .btn-ghost {
   flex: 1;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #cbd5e1;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
   font-size: 15px;
   font-weight: 700;
   padding: 13px 20px;
@@ -649,12 +649,12 @@ export default {
 .btn-ghost:hover {
   background: rgba(255, 255, 255, 0.12);
   color: #fff;
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: var(--border);
 }
 
 .btn-primary-filled {
   flex: 1.5;
-  background: linear-gradient(135deg, #4f8ef7 0%, #a78bfa 100%);
+  background: var(--primary);
   border: none;
   color: #fff;
   font-size: 15px;
@@ -664,7 +664,7 @@ export default {
   border-radius: 12px;
   cursor: pointer;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 16px rgba(79, 142, 247, 0.35);
+  
   display: flex;
   align-items: center;
   justify-content: center;
@@ -672,13 +672,13 @@ export default {
 
 .btn-primary-filled:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(79, 142, 247, 0.5);
+  
 }
 
 .btn-primary-filled:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-  box-shadow: none;
+  
   transform: none;
 }
 
@@ -686,7 +686,7 @@ export default {
   flex: 1;
   background: rgba(239, 68, 68, 0.08);
   border: 1px solid rgba(239, 68, 68, 0.35);
-  color: #f87171;
+  color: var(--danger);
   font-size: 15px;
   font-weight: 700;
   padding: 13px 20px;
@@ -706,7 +706,7 @@ export default {
 }
 
 .btn-danger-filled {
-  background: #ef4444;
+  background: var(--danger);
   border: none;
   color: #fff;
   font-size: 15px;
@@ -714,13 +714,13 @@ export default {
   padding: 14px 28px;
   border-radius: 12px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .btn-danger-filled:hover:not(:disabled) {
   background: #dc2626;
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.3);
+  
 }
 
 .btn-danger-filled:disabled {
@@ -739,7 +739,7 @@ export default {
   width: 40px;
   height: 40px;
   border: 3px solid rgba(79, 142, 247, 0.2);
-  border-top-color: #4f8ef7;
+  border-top-color: var(--primary);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -750,10 +750,10 @@ export default {
 
 /* Animations */
 .slide-fade-enter-active {
-  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .slide-fade-leave-active {
-  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .slide-fade-enter, .slide-fade-leave-to {
   transform: translateX(10px);
@@ -768,15 +768,10 @@ export default {
 }
 
 .shake-anim {
-  animation: shake 0.6s cubic-bezier(.36,.07,.19,.97) both;
+  
 }
 
-@keyframes shake {
-  10%, 90% { transform: translate3d(-1px, 0, 0); }
-  20%, 80% { transform: translate3d(2px, 0, 0); }
-  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
-  40%, 60% { transform: translate3d(4px, 0, 0); }
-}
+
 
 /* Surname Suggestions Capsules */
 .surname-suggestions-box {
@@ -784,7 +779,7 @@ export default {
   flex-direction: column;
   gap: 6px;
   margin-top: 8px;
-  animation: fadeIn 0.3s ease;
+  
 }
 
 .suggestion-tag-label {
@@ -792,7 +787,7 @@ export default {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: #a78bfa;
+  color: var(--primary);
   display: flex;
   align-items: center;
 }
@@ -810,19 +805,19 @@ export default {
   border-radius: 99px;
   background: rgba(79, 142, 247, 0.15);
   border: 1px solid rgba(79, 142, 247, 0.35);
-  color: #93c5fd;
+  color: var(--primary);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .capsule-pill-btn:hover {
-  background: linear-gradient(135deg, rgba(79, 142, 247, 0.3), rgba(167, 139, 250, 0.3));
-  border-color: #818cf8;
+  background: var(--surface-2);
+  border-color: var(--primary);
   color: #fff;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(79, 142, 247, 0.3);
+  
 }
 
 .capsule-pill-btn:active {

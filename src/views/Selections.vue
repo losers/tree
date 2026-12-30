@@ -1,18 +1,15 @@
 <template>
   <div style="height: 100%" class="selections-wrapper bloodline-app" :class="isDark ? 'theme-dark' : 'theme-light'">
     <!-- Top Navigation Bar -->
-    <div class="navbar" :class="[{ 'updating-navbar': title.isClkd }, { 'navbar-hidden': isModalActive }]">
-      <div class="navbar-animated-border"></div>
-
+    <div class="navbar" :class="[{ 'navbar-hidden': isModalActive }]">
       <!-- Back Btn for Subtree -->
       <div
         v-if="$device.mobile && $route.params.subtree_id && !title.isClkd"
         class="back-btn"
       >
-        <router-link
-          :to="{ name: 'MainTree', params: { id: $route.params.id } }"
-          ><i class="icofont-arrow-left"></i>Home</router-link
-        >
+        <router-link :to="{ name: 'MainTree', params: { id: $route.params.id } }">
+          <i class="icofont-arrow-left"></i> Home
+        </router-link>
       </div>
 
       <!-- Drawer Icon for Mobile -->
@@ -21,72 +18,65 @@
       </div>
 
       <!-- Main Title -->
-      <div v-if="!title.isClkd" class="title cursor" @click="titleClk">
-        <div class="title-text title-gradient">
+      <div v-if="!title.isClkd" class="title cursor" @click="titleClk" :title="isEditable ? 'Click to rename' : ''">
+        <div class="title-text">
           {{ storeTitle }}
         </div>
       </div>
 
       <!-- Title Update Input Box -->
       <div v-else class="title-edit-wrap">
-        <!-- Cross Icon -->
-        <i class="icofont-close-line cursor" @click="title.isClkd = false" style="color: #ff4757; justify-self: start;"></i>
-
-        <!-- Input Box -->
+        <i class="icofont-close-line cursor" @click="title.isClkd = false" style="color: var(--danger); justify-self: start; font-size: 20px;"></i>
         <input
           v-model="title.input"
           class="titleInput"
           style="width: 100%;"
           autofocus
+          @keyup.enter="titleUpdate"
         />
-
-        <!-- Ticker Icon -->
         <i
           class="icofont-check cursor"
           v-if="!title.isUpdating"
           @click="titleUpdate"
-          style="color: #2ed573; justify-self: end;"
+          style="color: var(--primary); justify-self: end; font-size: 20px;"
         ></i>
-
-        <!-- Loader Circular -->
         <div
           v-else
           class="spinner-border spinner-border-sm"
-          style="width: 1rem; height: 1rem; color: #2ed573; justify-self: end;"
+          style="justify-self: end;"
         ></div>
       </div>
     </div>
 
-    <!-- Laptop Top Side Navigation Bar -->
+    <!-- Desktop Side Navigation Bar -->
     <div v-if="!$device.mobile" class="h-100">
       <SidebarMenu
         :menu="menu"
         :theme="isDark ? 'black-theme' : 'white-theme'"
         @toggle-collapse="onToggleCollapse"
-        :width="'300px'"
-        :widthCollapsed="'75px'"
-        style="box-shadow: 2px 0px 10px 0px rgba(135, 135, 135, 1)"
+        :width="'240px'"
+        :widthCollapsed="'68px'"
       >
         <div slot="footer">
           <theme-toggle :is-collapsed="isCollapsed" @theme-changed="onThemeChanged" />
         </div>
-        <span slot="toggle-icon"
-          ><i class="icofont-arrow-left"></i><i class="icofont-arrow-right"></i
-        ></span>
+        <span slot="toggle-icon">
+          <i class="icofont-arrow-left"></i><i class="icofont-arrow-right"></i>
+        </span>
       </SidebarMenu>
 
       <router-view
         style="
-          transition: all 400ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
-          padding-top: 100px;
-          padding-bottom: 50px;
+          transition: margin-left 0.15s ease;
+          padding-top: 84px;
+          padding-bottom: 40px;
         "
-        :style="{ 'margin-left': isCollapsed ? '107px' : '340px' }"
+        :style="{ 'margin-left': isCollapsed ? '84px' : '256px' }"
       ></router-view>
     </div>
 
     <!-- Mobile Router View -->
-    <router-view v-else style="padding-top: 100px" class="h100"></router-view>
+    <router-view v-else style="padding-top: 76px" class="h100"></router-view>
   </div>
 </template>
 
@@ -101,7 +91,7 @@ import ProdData from "../data";
 
 export default {
   async mounted() {
-    const savedTheme = localStorage.getItem("bloodline-theme") || "dark";
+    const savedTheme = localStorage.getItem("bloodline-theme") || "light";
     Store.commit("setTheme", savedTheme);
 
     const surname = this.$route.params.id;
@@ -161,32 +151,10 @@ export default {
       }
       Store.dispatch("treeSetup", surname).then(function () {});
     }
-    this.handleScroll = () => {
-      try {
-        const nav = document.querySelector(".navbar");
-        if (!nav) return;
-        const scrolled =
-          (document.body && document.body.scrollTop > 40) ||
-          (document.documentElement && document.documentElement.scrollTop > 40);
-        if (scrolled) {
-          nav.classList.add("add-border");
-        } else {
-          nav.classList.remove("add-border");
-        }
-      } catch (error) {
-        // ignore
-      }
-    };
-    window.addEventListener("scroll", this.handleScroll, { passive: true });
-  },
-  beforeDestroy() {
-    if (this.handleScroll) {
-      window.removeEventListener("scroll", this.handleScroll);
-    }
   },
   computed: {
     currentTheme() {
-      return Store.state.theme || "dark";
+      return Store.state.theme || "light";
     },
     isDark() {
       return this.currentTheme === "dark";
@@ -248,17 +216,17 @@ export default {
         },
         {
           href: `/${this.$route.params.id}`,
-          title: "Main Tree",
+          title: "Family Tree",
           icon: "icofont-tree",
         },
         {
           href: `/${this.$route.params.id}/relation-finder`,
-          title: "Relation Finder",
+          title: "Find Relation",
           icon: "icofont-search-2",
         },
         {
           href: `/${this.$route.params.id}/partial-tree`,
-          title: "Partial Tree",
+          title: "Small Tree",
           icon: "icofont-site-map",
         },
         {
@@ -268,32 +236,18 @@ export default {
         },
         {
           href: `/${this.$route.params.id}/timeline`,
-          title: "Family Timeline",
+          title: "Timeline",
           icon: "icofont-sand-clock",
         },
         {
           href: `/${this.$route.params.id}/quiz`,
-          title: "Family Quiz",
+          title: "Quiz",
           icon: "icofont-brain",
         },
-        // {
-        //   href: `/${this.$route.params.id}/records`,
-        //   title: "Records",
-        //   icon: "icofont-listine-dots",
-        // },
-        // {
-        //   href: `/${this.$route.params.id}/donations`,
-        //   title: "Donations",
-        //   icon: "icofont-ui-love text-danger",
-        // },
         {
           href: `/${this.$route.params.id}/settings`,
           title: "Settings",
           icon: "icofont-gear",
-          // disabled: !Store.state.is_session,
-          // badge: {
-          //   class: !this.isEditable ? "icofont-lock" : "",
-          // },
         },
       ],
     };
@@ -302,9 +256,7 @@ export default {
   methods: {
     titleUpdate() {
       this.title.isUpdating = true;
-      let url = `${ProdData.getHostURL()}/meta/${
-        this.$route.params.id
-      }/update-title`;
+      let url = `${ProdData.getHostURL()}/meta/${this.$route.params.id}/update-title`;
       let params = {
         title: this.title.input,
       };
@@ -344,410 +296,211 @@ export default {
 </script>
 
 <style scoped>
+.selections-wrapper {
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
 .cursor {
   cursor: pointer;
 }
-.title {
-  flex: 1 1 auto;
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  align-self: stretch !important;
-  font-size: 22px;
-  font-weight: 700;
-  text-align: center;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  padding: 0 54px;
-  box-sizing: border-box;
-  margin: 0 !important;
-  line-height: 1;
-}
-.title-text {
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
-  text-align: center;
-  max-width: 100%;
-  display: inline-block;
-  line-height: normal;
-  margin: 0;
-  padding: 0;
-}
-.title-edit-wrap {
-  width: 100%;
-  height: 100%;
-  align-self: stretch;
-  display: grid !important;
-  grid-template-columns: 40px 1fr 40px;
-  align-items: center;
-  padding: 0 20px;
-  box-sizing: border-box;
-}
+
 .navbar {
   display: flex !important;
   flex-wrap: nowrap !important;
   justify-content: center !important;
   align-items: center !important;
-  background: rgba(15, 17, 35, 0.65);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border-radius: 50px;
-  height: 60px;
-  min-height: 60px;
-  max-height: 60px;
-  color: #fff;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  height: 52px;
+  color: var(--text);
   position: fixed;
-  top: 16px;
+  top: 12px;
   left: 50%;
   transform: translateX(-50%);
-  width: calc(100% - 32px);
-  max-width: 800px;
+  width: calc(100% - 24px);
+  max-width: 720px;
   z-index: 50;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   padding: 0 16px !important;
   box-sizing: border-box;
 }
+
 .navbar-hidden {
   z-index: 0 !important;
 }
-.add-border {
-  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
-  background: rgba(10, 12, 25, 0.85) !important;
+
+.title {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 48px;
+  color: var(--text);
 }
 
-.drawer-icon {
-  position: absolute;
-  left: 18px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 10;
-  line-height: 1;
-}
-
-.back-btn {
-  position: absolute;
-  left: 18px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  align-items: center;
-  z-index: 10;
-  line-height: 1;
-}
-
-@media (max-width: 768px) {
-  .navbar {
-    height: 52px;
-    min-height: 52px;
-    max-height: 52px;
-    top: 12px;
-    width: calc(100% - 24px);
-    padding: 0 12px !important;
-  }
-
-  .title {
-    font-size: 18px;
-    padding: 0 46px;
-  }
-
-  .drawer-icon {
-    left: 14px;
-  }
-
-  .back-btn {
-    left: 14px;
-  }
-}
-a {
-  color: #a78bfa !important;
-  transition: color 0.3s ease;
-}
-a:hover {
-  color: #4f8ef7 !important;
-}
-.subtree-titlebg {
-  background-color: indianred;
-  padding: 6px;
-  border-radius: 10px;
-  color: white;
-  margin-top: 5px;
-  box-shadow: 0px 3px 5px 0px rgba(255, 120, 120, 1);
-}
-.subtree-title {
+.title-text {
   text-overflow: ellipsis;
   overflow: hidden;
-  flex: 1 1 0%;
   white-space: nowrap;
-  text-align: center;
-  width: 60%;
-  margin-left: 20%;
-}
-.subtree-members {
-  float: right;
-  position: relative;
-  top: -30px;
-  right: 10px;
+  max-width: 100%;
 }
 
-/* Sidebar Overrides for Floating Modern Theme */
+.title-edit-wrap {
+  width: 100%;
+  display: grid !important;
+  grid-template-columns: 32px 1fr 32px;
+  align-items: center;
+  gap: 8px;
+}
+
+.titleInput {
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 4px 10px;
+  font-size: 15px;
+  outline: none;
+}
+
+.titleInput:focus {
+  border-color: var(--primary);
+}
+
+.drawer-icon,
+.back-btn {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  z-index: 10;
+}
+
+.back-btn a {
+  color: var(--primary) !important;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* Simple flat sidebar */
 ::v-deep .v-sidebar-menu {
-  background: rgba(15, 17, 35, 0.65) !important;
-  backdrop-filter: blur(24px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  height: calc(100vh - 32px) !important;
-  margin: 16px !important;
-  border-radius: 24px !important;
-  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.05) !important;
-  padding-top: 16px !important;
-}
-::v-deep .v-sidebar-menu.vsm_collapsed {
-  width: 75px !important;
-  max-width: 75px !important;
-  min-width: 75px !important;
-}
-::v-deep .v-sidebar-menu.vsm_collapsed .vsm--list {
-  width: 75px !important;
-  max-width: 75px !important;
+  background: var(--surface) !important;
+  border-right: 1px solid var(--border) !important;
+  height: 100vh !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding-top: 12px !important;
 }
 
-/* Reset focus outlines on all links */
+::v-deep .v-sidebar-menu.vsm_collapsed {
+  width: 68px !important;
+  max-width: 68px !important;
+  min-width: 68px !important;
+}
+
 ::v-deep .v-sidebar-menu .vsm--link:focus,
 ::v-deep .v-sidebar-menu .vsm--link:focus-visible {
   outline: none !important;
 }
 
-/* List item links */
 ::v-deep .v-sidebar-menu .vsm--list .vsm--link {
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
-  margin: 4px 12px !important;
-  border-radius: 12px !important;
-  overflow: hidden;
-}
-::v-deep .v-sidebar-menu .vsm--list .vsm--link_active {
-  background: linear-gradient(90deg, rgba(79, 142, 247, 0.25), transparent) !important;
-  border-left: 3px solid #4f8ef7 !important;
-  box-shadow: inset 20px 0 40px -20px rgba(79, 142, 247, 0.4) !important;
+  margin: 2px 8px !important;
+  border-radius: 8px !important;
+  color: var(--text-muted) !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
 }
 
-/* Hover transitions: slide on expanded, stay centered on collapsed */
-::v-deep .v-sidebar-menu.vsm_expanded .vsm--list .vsm--link_hover {
-  background: linear-gradient(90deg, rgba(79, 142, 247, 0.15), transparent) !important;
-  transform: translateX(6px);
+::v-deep .v-sidebar-menu .vsm--list .vsm--link_active {
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+  border-left: none !important;
+  box-shadow: none !important;
 }
-::v-deep .v-sidebar-menu.vsm_collapsed .vsm--list .vsm--link_hover {
-  background: linear-gradient(90deg, rgba(79, 142, 247, 0.15), transparent) !important;
+
+::v-deep .v-sidebar-menu .vsm--list .vsm--link_active .vsm--title,
+::v-deep .v-sidebar-menu .vsm--list .vsm--link_active .vsm--icon {
+  color: var(--primary) !important;
+}
+
+::v-deep .v-sidebar-menu .vsm--list .vsm--link_hover {
+  background: var(--surface-2) !important;
   transform: none !important;
 }
 
-/* Icon centering and sizing in collapsed state */
 ::v-deep .v-sidebar-menu.vsm_collapsed .vsm--list .vsm--link {
   padding: 10px 0 !important;
   justify-content: center !important;
 }
+
 ::v-deep .v-sidebar-menu.vsm_collapsed .vsm--list .vsm--icon {
   margin-right: 0 !important;
 }
-::v-deep .v-sidebar-menu .vsm--link_hover .vsm--icon {
-  transform: scale(1.15) rotate(5deg) !important;
-  color: #4f8ef7 !important;
+
+::v-deep .v-sidebar-menu .vsm--icon {
+  background-color: transparent !important;
+  color: var(--text-subtle) !important;
+  font-size: 18px !important;
 }
 
-/* Mobile hover flyout item & background reset */
+::v-deep .v-sidebar-menu .vsm--title {
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  color: var(--text) !important;
+}
+
+::v-deep .v-sidebar-menu .vsm--header {
+  color: var(--primary) !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  margin-top: 6px !important;
+  padding: 8px 16px !important;
+}
+
+::v-deep .v-sidebar-menu .vsm--toggle-btn {
+  background: transparent !important;
+  border-top: 1px solid var(--border) !important;
+  color: var(--text-subtle) !important;
+  border-radius: 0 !important;
+}
+
+::v-deep .v-sidebar-menu .vsm--toggle-btn:hover {
+  background: var(--surface-2) !important;
+  color: var(--primary) !important;
+}
+
 ::v-deep .v-sidebar-menu .vsm--mobile-item {
   background: transparent !important;
-  pointer-events: auto !important;
 }
+
 ::v-deep .v-sidebar-menu .vsm--mobile-item > .vsm--item > .vsm--link {
   margin: 0 !important;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
-  transform: none !important;
-  padding: 0 16px !important;
-  height: 50px !important;
-  line-height: 50px !important;
+  padding: 0 14px !important;
+  height: 44px !important;
+  line-height: 44px !important;
   display: flex !important;
   align-items: center !important;
-  outline: none !important;
 }
+
 ::v-deep .v-sidebar-menu .vsm--mobile-bg {
-  background: rgba(15, 17, 35, 0.95) !important;
-  backdrop-filter: blur(24px) !important;
-  border-radius: 12px !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
-}
-::v-deep .v-sidebar-menu .vsm--icon {
-  background-color: transparent !important;
-  color: #a78bfa !important;
-  font-size: 20px !important;
-  transition: all 0.4s ease !important;
-}
-::v-deep .v-sidebar-menu .vsm--title {
-  font-family: 'Inter', sans-serif !important;
-  font-weight: 600 !important;
-  color: rgba(255,255,255,0.9) !important;
-  letter-spacing: 0.3px !important;
-}
-::v-deep .v-sidebar-menu .vsm--header {
-  color: #a78bfa !important;
-  font-family: 'Inter', sans-serif !important;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-weight: 800 !important;
-  font-size: 12px !important;
-  margin-top: 10px !important;
-}
-
-::v-deep .v-sidebar-menu .vsm--toggle-btn {
-  background: transparent !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
-  border-radius: 0 0 24px 24px !important;
-  color: #a78bfa !important;
-  transition: all 0.3s ease !important;
-}
-::v-deep .v-sidebar-menu .vsm--toggle-btn:hover {
-  background: rgba(79, 142, 247, 0.1) !important;
-  color: #4f8ef7 !important;
-}
-
-.title-gradient {
-  background: linear-gradient(135deg, #4f8ef7 0%, #a78bfa 50%, #60a5fa 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: gradientShift 4s ease-in-out infinite alternate;
-}
-
-@keyframes gradientShift {
-  from { filter: hue-rotate(0deg); }
-  to   { filter: hue-rotate(30deg); }
-}
-
-.navbar-animated-border {
-  position: absolute;
-  inset: 0;
-  border-radius: 50px;
-  padding: 2px;
-  -webkit-mask: 
-    linear-gradient(#fff 0 0) content-box, 
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  overflow: hidden;
-}
-.navbar-animated-border::before {
-  content: '';
-  position: absolute;
-  top: -200%;
-  left: -200%;
-  width: 500%;
-  height: 500%;
-  background: conic-gradient(transparent, transparent, transparent, #4f8ef7, #a78bfa);
-  animation: rotateBorder 3s linear infinite;
-}
-.updating-navbar .navbar-animated-border::before {
-  background: conic-gradient(transparent, transparent, transparent, #ff4757, #ffa502);
-  animation: rotateBorder 2s linear infinite;
-}
-
-@keyframes rotateBorder {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-/* ==========================================================================
-   Light Theme Overrides
-   ========================================================================== */
-.theme-light.selections-wrapper {
-  background-color: #f1f5f9;
-  color: #0f172a;
-  transition: background-color 0.4s ease, color 0.4s ease;
-}
-
-.theme-light .navbar {
-  background: rgba(255, 255, 255, 0.82);
-  color: #0f172a;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-}
-
-.theme-light .add-border {
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.1);
-}
-
-.theme-light .titleInput {
-  color: #0f172a;
-}
-
-.theme-light ::v-deep .v-sidebar-menu {
-  background: rgba(255, 255, 255, 0.82) !important;
-  border: 1px solid rgba(0, 0, 0, 0.08) !important;
-  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
-}
-
-.theme-light ::v-deep .v-sidebar-menu .vsm--list .vsm--link {
-  color: #334155 !important;
-}
-
-.theme-light ::v-deep .v-sidebar-menu .vsm--title {
-  color: #1e293b !important;
-}
-
-.theme-light ::v-deep .v-sidebar-menu .vsm--header {
-  color: #6366f1 !important;
-}
-
-.theme-light ::v-deep .v-sidebar-menu .vsm--icon {
-  color: #6366f1 !important;
-}
-
-.theme-light ::v-deep .v-sidebar-menu .vsm--list .vsm--link_active {
-  background: linear-gradient(90deg, rgba(99, 102, 241, 0.15), transparent) !important;
-  border-left: 3px solid #6366f1 !important;
-  box-shadow: inset 20px 0 40px -20px rgba(99, 102, 241, 0.25) !important;
-}
-
-.theme-light ::v-deep .v-sidebar-menu .vsm--list .vsm--link_active .vsm--icon {
-  color: #6366f1 !important;
-}
-
-.theme-light ::v-deep .v-sidebar-menu.vsm_expanded .vsm--list .vsm--link_hover {
-  background: linear-gradient(90deg, rgba(99, 102, 241, 0.08), transparent) !important;
-}
-
-.theme-light ::v-deep .v-sidebar-menu.vsm_collapsed .vsm--list .vsm--link_hover {
-  background: linear-gradient(90deg, rgba(99, 102, 241, 0.08), transparent) !important;
-}
-
-.theme-light ::v-deep .v-sidebar-menu .vsm--link_hover .vsm--icon {
-  color: #4f46e5 !important;
-}
-
-.theme-light ::v-deep .v-sidebar-menu .vsm--toggle-btn {
-  border-top: 1px solid rgba(0, 0, 0, 0.06) !important;
-  color: #64748b !important;
-}
-
-.theme-light ::v-deep .v-sidebar-menu .vsm--toggle-btn:hover {
-  background: rgba(99, 102, 241, 0.06) !important;
-  color: #4f46e5 !important;
-}
-
-.theme-light ::v-deep .v-sidebar-menu .vsm--mobile-bg {
-  background: rgba(255, 255, 255, 0.98) !important;
-  border: 1px solid rgba(0, 0, 0, 0.08) !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12) !important;
-}
-
-.theme-light ::v-deep .v-sidebar-menu .vsm--mobile-item .vsm--title {
-  color: #0f172a !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
 }
 </style>

@@ -4,7 +4,7 @@
     <div class="timeline-top-bar">
       <div class="top-bar-left">
         <h2 class="page-title font-weight-bold">Family Timeline</h2>
-        <span class="page-subtitle">Chronicle of family milestones, births & memories</span>
+        <span class="page-subtitle">Births, memories, and important dates</span>
       </div>
 
       <div class="top-bar-right d-flex align-items-center">
@@ -180,7 +180,7 @@
             </span>
             <span class="checkbox-text-wrap">
               <span class="category-name milestone-text font-weight-bold">
-                <i class="icofont-badge mr-1"></i> Milestones
+                <i class="icofont-badge mr-1"></i> Memories
               </span>
               <span class="category-count milestone-count">{{ counts.milestones }}</span>
             </span>
@@ -420,7 +420,7 @@ export default {
     },
 
     getCategoryLabel(cat) {
-      if (cat === "milestone") return "Milestone";
+      if (cat === "milestone") return "Memory";
       if (cat === "birth") return "Birth";
       if (cat === "death") return "Memorial";
       return "Event";
@@ -515,7 +515,7 @@ export default {
   align-items: center;
   flex-wrap: wrap;
   padding: 10px 6px 18px 6px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--surface-2);
 }
 
 .theme-light .timeline-top-bar {
@@ -524,7 +524,7 @@ export default {
 
 .page-title {
   font-size: 26px;
-  color: #4f8ef7;
+  color: var(--primary);
   margin: 0;
 }
 
@@ -534,7 +534,7 @@ export default {
 
 .page-subtitle {
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--text-muted);
 }
 
 .theme-light .page-subtitle {
@@ -549,13 +549,13 @@ export default {
   border-radius: 20px;
   font-size: 13px;
   font-weight: 600;
-  backdrop-filter: blur(12px);
+  
 }
 
 .theme-dark .stats-chip {
   background: rgba(79, 142, 247, 0.12);
   border: 1px solid rgba(79, 142, 247, 0.3);
-  color: #93c5fd;
+  color: var(--primary);
 }
 
 .theme-light .stats-chip {
@@ -566,7 +566,7 @@ export default {
 
 .stats-count {
   font-weight: 800;
-  color: #4f8ef7;
+  color: var(--primary);
 }
 
 .theme-light .stats-count {
@@ -574,7 +574,7 @@ export default {
 }
 
 .btn-download-quick {
-  background: linear-gradient(135deg, #10b981, #059669);
+  background: var(--primary);
   color: white;
   border: none;
   padding: 6px 14px;
@@ -583,12 +583,12 @@ export default {
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
-  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.3);
+  
 }
 
 .btn-download-quick:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.5);
+  
 }
 
 /* ================= 2-Column Layout: Center Timeline + Right Panel ================= */
@@ -631,13 +631,13 @@ export default {
   display: inline-block;
   padding: 4px 12px;
   border-radius: 20px;
-  background: linear-gradient(135deg, rgba(79, 142, 247, 0.2), rgba(167, 139, 250, 0.2));
+  background: var(--surface-2);
   border: 1px solid rgba(79, 142, 247, 0.4);
-  color: #4f8ef7;
+  color: var(--primary);
   font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.5px;
-  box-shadow: 0 0 12px rgba(79, 142, 247, 0.2);
+  
 }
 
 .theme-light .year-pill-sticky {
@@ -663,13 +663,13 @@ export default {
   transform: translateX(-50%);
   width: 3px;
   background: rgba(79, 142, 247, 0.4);
-  box-shadow: 0 0 10px rgba(79, 142, 247, 0.25);
+  
   border-radius: 2px;
 }
 
 .theme-light .spine-line {
   background: rgba(59, 130, 246, 0.35);
-  box-shadow: none;
+  
 }
 
 .year-timeline-row:last-child .spine-line {
@@ -726,10 +726,10 @@ export default {
   align-items: center;
   justify-content: center;
   font-size: 17px;
-  color: #ffffff;
+  color: var(--text);
   z-index: 5;
   border: 3px solid #0f1123;
-  box-shadow: 0 0 14px rgba(79, 142, 247, 0.4);
+  
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -742,30 +742,30 @@ export default {
 }
 
 .node-milestone {
-  background: linear-gradient(135deg, #f59e0b, #d97706);
-  box-shadow: 0 0 14px rgba(245, 158, 11, 0.7);
+  background: var(--primary);
+  
 }
 
 .timeline-card-item:hover .node-milestone {
-  box-shadow: 0 0 22px rgba(245, 158, 11, 0.95);
+  
 }
 
 .node-birth {
-  background: linear-gradient(135deg, #3b82f6, #2563eb);
-  box-shadow: 0 0 14px rgba(59, 130, 246, 0.7);
+  background: var(--primary);
+  
 }
 
 .timeline-card-item:hover .node-birth {
-  box-shadow: 0 0 22px rgba(59, 130, 246, 0.95);
+  
 }
 
 .node-death {
-  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
-  box-shadow: 0 0 14px rgba(139, 92, 246, 0.7);
+  background: var(--primary);
+  
 }
 
 .timeline-card-item:hover .node-death {
-  box-shadow: 0 0 22px rgba(139, 92, 246, 0.95);
+  
 }
 
 /* Event Card Design */
@@ -776,39 +776,39 @@ export default {
 }
 
 .glass-card {
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  
+  
 }
 
 .theme-dark .glass-card {
-  background: rgba(15, 17, 35, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-  color: #f1f5f9;
+  background: var(--surface);
+  border: 1px solid var(--surface-2);
+  
+  color: var(--text);
 }
 
 .theme-light .glass-card {
   background: rgba(255, 255, 255, 0.9);
   border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+  
   color: #1e293b;
 }
 
 .event-card:hover {
   transform: translateX(4px);
-  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.3) !important;
+  
 }
 
 .category-milestone .event-card {
-  border-left: 3px solid #f59e0b !important;
+  border-left: 3px solid var(--primary) !important;
 }
 
 .category-birth .event-card {
-  border-left: 3px solid #3b82f6 !important;
+  border-left: 3px solid var(--primary) !important;
 }
 
 .category-death .event-card {
-  border-left: 3px solid #8b5cf6 !important;
+  border-left: 3px solid var(--primary) !important;
 }
 
 /* Card Meta Row */
@@ -822,7 +822,7 @@ export default {
 .date-chip {
   font-size: 12px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--text-muted);
 }
 
 .theme-light .date-chip {
@@ -840,19 +840,19 @@ export default {
 
 .pill-milestone {
   background: rgba(245, 158, 11, 0.15);
-  color: #f59e0b;
+  color: var(--primary);
   border: 1px solid rgba(245, 158, 11, 0.35);
 }
 
 .pill-birth {
   background: rgba(59, 130, 246, 0.15);
-  color: #60a5fa;
+  color: var(--primary);
   border: 1px solid rgba(59, 130, 246, 0.35);
 }
 
 .pill-death {
   background: rgba(139, 92, 246, 0.15);
-  color: #c084fc;
+  color: var(--primary);
   border: 1px solid rgba(139, 92, 246, 0.35);
 }
 
@@ -863,8 +863,8 @@ export default {
   gap: 12px;
   padding: 8px 12px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--surface-2);
+  border: 1px solid var(--surface-2);
   margin-bottom: 12px;
   transition: all 0.2s ease;
 }
@@ -884,17 +884,17 @@ export default {
   height: 42px;
   border-radius: 50%;
   overflow: hidden;
-  border: 2px solid #4f8ef7;
+  border: 2px solid var(--primary);
   flex-shrink: 0;
-  box-shadow: 0 0 10px rgba(79, 142, 247, 0.3);
+  
 }
 
 .dp-milestone {
-  border-color: #f59e0b;
+  border-color: var(--primary);
 }
 
 .dp-death {
-  border-color: #8b5cf6;
+  border-color: var(--primary);
 }
 
 .person-dp img {
@@ -905,7 +905,7 @@ export default {
 
 .person-name {
   font-size: 14.5px;
-  color: #f8fafc;
+  color: var(--text);
 }
 
 .theme-light .person-name {
@@ -919,18 +919,18 @@ export default {
 
 .person-subtext {
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.45);
+  color: var(--text-muted);
 }
 
 .theme-light .person-subtext {
-  color: #94a3b8;
+  color: var(--text-subtle);
 }
 
 /* Event Details */
 .event-headline {
   font-size: 16px;
   margin: 0 0 6px 0;
-  color: #f1f5f9;
+  color: var(--text);
 }
 
 .theme-light .event-headline {
@@ -938,17 +938,17 @@ export default {
 }
 
 .category-milestone .event-headline {
-  color: #fbbf24;
+  color: var(--primary);
 }
 
 .theme-light .category-milestone .event-headline {
-  color: #d97706;
+  color: var(--primary);
 }
 
 .event-desc {
   font-size: 13.5px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-muted);
   margin: 0;
 }
 
@@ -971,25 +971,25 @@ export default {
 }
 
 .glass-panel {
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  
+  
 }
 
 .theme-dark .glass-panel {
-  background: rgba(15, 17, 35, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+  background: var(--surface);
+  border: 1px solid var(--surface-2);
+  
 }
 
 .theme-light .glass-panel {
   background: rgba(255, 255, 255, 0.88);
   border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+  
 }
 
 .panel-title {
   font-size: 16px;
-  color: #4f8ef7;
+  color: var(--primary);
 }
 
 .theme-light .panel-title {
@@ -997,7 +997,7 @@ export default {
 }
 
 .btn-download-full {
-  background: linear-gradient(135deg, #10b981, #059669);
+  background: var(--primary);
   color: white;
   border: none;
   padding: 10px 14px;
@@ -1006,12 +1006,12 @@ export default {
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
-  box-shadow: 0 3px 12px rgba(16, 185, 129, 0.3);
+  
 }
 
 .btn-download-full:hover {
   transform: translateY(-2px);
-  box-shadow: 0 5px 16px rgba(16, 185, 129, 0.5);
+  
 }
 
 .control-label {
@@ -1019,7 +1019,7 @@ export default {
   font-size: 11.5px;
   text-transform: uppercase;
   letter-spacing: 0.8px;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--text-muted);
   margin-bottom: 10px;
 }
 
@@ -1039,7 +1039,7 @@ export default {
 }
 
 .checkbox-row:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--surface-2);
 }
 
 .theme-light .checkbox-row:hover {
@@ -1059,23 +1059,23 @@ export default {
   justify-content: center;
   margin-right: 10px;
   font-size: 12px;
-  color: white;
+  color: var(--text);
   transition: all 0.2s ease;
 }
 
 .milestone-box {
-  background: linear-gradient(135deg, #f59e0b, #d97706);
-  box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+  background: var(--primary);
+  
 }
 
 .birth-box {
-  background: #3b82f6;
-  box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+  background: var(--primary);
+  
 }
 
 .death-box {
-  background: #8b5cf6;
-  box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+  background: var(--primary);
+  
 }
 
 .checkbox-text-wrap {
@@ -1090,7 +1090,7 @@ export default {
 }
 
 .milestone-text {
-  color: #f59e0b;
+  color: var(--primary);
 }
 
 .category-count {
@@ -1098,7 +1098,7 @@ export default {
   padding: 2px 7px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--text-muted);
 }
 
 .theme-light .category-count {
@@ -1108,7 +1108,7 @@ export default {
 
 .milestone-count {
   background: rgba(245, 158, 11, 0.2);
-  color: #f59e0b;
+  color: var(--primary);
   font-weight: 700;
 }
 
@@ -1122,17 +1122,17 @@ export default {
 .search-icon {
   position: absolute;
   left: 12px;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--text-muted);
 }
 
 .theme-light .search-icon {
-  color: #94a3b8;
+  color: var(--text-subtle);
 }
 
 .clear-icon {
   position: absolute;
   right: 12px;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--text-muted);
 }
 
 .search-input {
@@ -1145,13 +1145,13 @@ export default {
 }
 
 .theme-dark .search-input {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #f1f5f9;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
 }
 
 .theme-dark .search-input:focus {
-  border-color: #4f8ef7;
+  border-color: var(--primary);
   background: rgba(255, 255, 255, 0.1);
 }
 
@@ -1184,13 +1184,13 @@ export default {
 }
 
 .theme-dark .sort-btn {
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.7);
-  border-color: rgba(255, 255, 255, 0.1);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border-color: var(--border);
 }
 
 .theme-dark .sort-btn.active {
-  background: linear-gradient(135deg, #4f8ef7, #a78bfa);
+  background: var(--primary);
   color: white;
   border-color: transparent;
 }
@@ -1214,8 +1214,8 @@ export default {
   font-size: 12px;
   font-weight: 600;
   background: transparent;
-  border: 1px dashed #4f8ef7;
-  color: #4f8ef7;
+  border: 1px dashed var(--primary);
+  color: var(--primary);
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -1235,7 +1235,7 @@ export default {
 
 .loading-text {
   font-size: 14px;
-  color: #a78bfa;
+  color: var(--primary);
 }
 
 .empty-state {
@@ -1246,7 +1246,7 @@ export default {
 
 .empty-icon {
   font-size: 46px;
-  color: #4f8ef7;
+  color: var(--primary);
 }
 
 /* ================= Responsive ================= */
@@ -1273,7 +1273,7 @@ export default {
     border-radius: 20px;
     font-size: 13px;
     font-weight: 600;
-    background: linear-gradient(135deg, #4f8ef7, #a78bfa);
+    background: var(--primary);
     color: white;
     border: none;
   }

@@ -130,10 +130,10 @@ export default {
   height: 100vh;
   position: fixed;
   top: 0;
-  background: #0f1424;
+  background: var(--surface);
   border-radius: 24px 24px 0 0;
-  border-top: 1px solid rgba(255,255,255,0.1);
-  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.5);
+  border-top: 1px solid var(--border);
+  
   left: 0;
   will-change: transform;
   z-index: 1001 !important;
@@ -141,11 +141,11 @@ export default {
 
 .card[data-state="open"],
 .card[data-state="close"] {
-  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .card[data-state="close"] {
-  box-shadow: none;
+  
 }
 
 .bar {
