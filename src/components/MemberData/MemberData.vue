@@ -252,6 +252,15 @@
                 <i class="icofont-id-card mr-1"></i>
                 <span>Details</span>
               </button>
+              <button
+                class="segmented-btn"
+                :class="{ active: currentTab === 'thoughts' }"
+                @click="currentTab = 'thoughts'"
+              >
+                <i class="icofont-quote-left mr-1"></i>
+                <span>Thoughts</span>
+                <span v-if="thoughts.length" class="tab-count">{{ thoughts.length }}</span>
+              </button>
             </div>
 
             <!-- Tab Panels -->
@@ -271,6 +280,20 @@
                 </div>
                 <div v-else-if="currentTab === 'info'" key="info" class="tab-pane">
                   <MoreInfo :id="id" :data="data"></MoreInfo>
+                </div>
+                <div v-else-if="currentTab === 'thoughts'" key="thoughts" class="tab-pane">
+                  <MemberThoughts
+                    :surname="surname"
+                    :personId="id"
+                    :personName="data.short_name || data.name || 'this person'"
+                    :thoughts="thoughts"
+                    :loading="thoughtsLoading"
+                    :loadError="thoughtsError"
+                    v-on:added="onThoughtAdded"
+                    v-on:updated="onThoughtUpdated"
+                    v-on:deleted="onThoughtDeleted"
+                    v-on:retry="fetchThoughts"
+                  ></MemberThoughts>
                 </div>
               </transition>
             </div>
@@ -311,6 +334,7 @@ import Vue from "vue";
 import VModal from "vue-js-modal";
 import ProdData from "@/data.js";
 import MoreInfo from "./MoreInfo";
+import MemberThoughts from "./MemberThoughts";
 import DualPage from "../../modals/DualPage";
 import Actions from "./Actions";
 import Algos from "@/algos/analytics/relation-finder";
@@ -340,6 +364,7 @@ export default {
     Drawer,
     "my-upload": myUpload,
     MoreInfo,
+    MemberThoughts,
     DualPage,
     Actions
   },
@@ -382,7 +407,10 @@ export default {
       relationLang: loadRelationLang(),
       relationLangs: RELATION_LANGS,
       showRelLangMenu: false,
-      relationReqSeq: 0
+      relationReqSeq: 0,
+      thoughts: [],
+      thoughtsLoading: false,
+      thoughtsError: ""
     };
   },
   watch: {
@@ -395,6 +423,7 @@ export default {
     },
     viewerId() {
       this.computeViewerRelation();
+    this.fetchThoughts();
     },
     viewerMember(newVal, oldVal) {
       const newId = newVal ? String(newVal.value) : null;
@@ -509,6 +538,44 @@ export default {
     document.removeEventListener("click", this.closeRelLangMenu);
   },
   methods: {
+    fetchThoughts() {
+      if (!this.surname || !this.id) return;
+      this.thoughtsLoading = true;
+      this.thoughtsError = "";
+      axios
+        .get(
+          ProdData.getHostURL() +
+            "/tree/" +
+            encodeURIComponent(this.surname) +
+            "/person/" +
+            encodeURIComponent(this.id) +
+            "/thoughts"
+        )
+        .then(res => {
+          this.thoughts = Array.isArray(res.data) ? res.data : [];
+        })
+        .catch(err => {
+          this.thoughtsError =
+            err && err.response && typeof err.response.data === "string"
+              ? err.response.data
+              : "Could not load thoughts";
+        })
+        .finally(() => {
+          this.thoughtsLoading = false;
+        });
+    },
+    onThoughtAdded(thought) {
+      if (thought) {
+        this.thoughts = [thought, ...this.thoughts];
+      }
+    },
+    onThoughtUpdated(updated) {
+      if (!updated) return;
+      this.thoughts = this.thoughts.map(t => (t._id === updated._id ? updated : t));
+    },
+    onThoughtDeleted(id) {
+      this.thoughts = this.thoughts.filter(t => t._id !== id);
+    },
     closeRelLangMenu() {
       if (this.showRelLangMenu) {
         this.showRelLangMenu = false;
@@ -1340,18 +1407,30 @@ export default {
 
 .segmented-btn {
   flex: 1;
-  padding: 9px 16px;
+  padding: 9px 8px;
   border: none;
   border-radius: 10px;
   background: transparent;
   color: var(--text-subtle);
   font-weight: 600;
-  font-size: 13.5px;
+  font-size: 13px;
+  white-space: nowrap;
   transition: all 0.25s ease;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+}
+
+.tab-count {
+  margin-left: 5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--primary-soft);
+  color: var(--primary);
+  line-height: 1.3;
 }
 
 .segmented-btn:hover {
