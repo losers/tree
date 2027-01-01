@@ -1,7 +1,13 @@
 <template>
   <div class="thoughts-wrapper">
+    <!-- Read-only notice for demo families -->
+    <div v-if="isDemoFamily" class="demo-readonly-banner">
+      <i class="icofont-lock"></i>
+      <span>This is a demo family. Adding or editing thoughts is disabled.</span>
+    </div>
+
     <!-- Simple Input Form -->
-    <form class="thought-form-card" @submit.prevent="submitThought">
+    <form v-else class="thought-form-card" @submit.prevent="submitThought">
       <div class="form-field">
         <label class="field-label" for="thought-author-select">Your Name</label>
         <vSelect
@@ -69,7 +75,8 @@
     <div v-else-if="thoughts.length === 0" class="thoughts-empty">
       <i class="icofont-quote-left empty-icon"></i>
       <p class="empty-title">No thoughts yet</p>
-      <p class="empty-sub">Be the first to share a memory about {{ personName }}.</p>
+      <p class="empty-sub" v-if="isDemoFamily">No memories have been shared for this demo family yet.</p>
+      <p class="empty-sub" v-else>Be the first to share a memory about {{ personName }}.</p>
     </div>
 
     <!-- List of Everybody's Writings -->
@@ -259,7 +266,12 @@ export default {
       return Store.getters.getViewerMember;
     },
     canSubmit() {
-      return !!(this.selectedAuthor && this.selectedAuthor.value && this.content.trim());
+      return !this.isDemoFamily && !!(this.selectedAuthor && this.selectedAuthor.value && this.content.trim());
+    },
+    isDemoFamily() {
+      const meta = Store.getters.getMetaData;
+      const metaDoc = Array.isArray(meta) ? meta[0] : meta;
+      return !!(metaDoc && metaDoc.celeb);
     },
   },
   watch: {
@@ -286,7 +298,7 @@ export default {
       this.formError = "";
     },
     canEdit(thought) {
-      return !!this.viewerId && !!thought && String(thought.author_id) === String(this.viewerId);
+      return !this.isDemoFamily && !!this.viewerId && !!thought && String(thought.author_id) === String(this.viewerId);
     },
     getAuthorDisplayName(thought) {
       if (!thought) return "Family Member";
@@ -332,6 +344,7 @@ export default {
       );
     },
     submitThought() {
+      if (this.isDemoFamily) return;
       this.formError = "";
       if (!this.selectedAuthor || !this.selectedAuthor.value) {
         this.formError = "Please select your name.";
@@ -378,6 +391,7 @@ export default {
       this.confirmDeleteId = null;
     },
     saveEdit(thought) {
+      if (this.isDemoFamily) return;
       const trimmed = this.editContent.trim();
       if (!trimmed) {
         this.editError = "Thought cannot be empty.";
@@ -402,6 +416,7 @@ export default {
         });
     },
     confirmDelete(thought) {
+      if (this.isDemoFamily) return;
       this.savingEdit = true;
       this.editError = "";
       axios
@@ -430,6 +445,19 @@ export default {
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+.demo-readonly-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: left;
 }
 
 .thought-form-card {
